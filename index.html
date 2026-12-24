@@ -1,0 +1,893 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>劳动教育 · 带记忆刷题本</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="topbar-inner">
+          <div class="brand">
+            <div class="brand-title-row">
+              <h1>劳动教育刷题本</h1>
+              <span class="progress-pill" id="header-progress-pill" title="已刷唯一题数 / 总题数">
+                已刷 <strong id="hdr-seen">0</strong> / <span id="hdr-total">221</span>
+              </span>
+            </div>
+            <div class="header-progress-track" aria-hidden="true">
+              <div class="header-progress-fill" id="hdr-progress-fill" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <nav class="nav-tabs" aria-label="主功能导航">
+            <button type="button" class="nav-tab is-active" data-view="practice">
+              刷题
+            </button>
+            <button type="button" class="nav-tab" data-view="wrongbook">
+              错题本
+              <span class="badge-count" id="nav-wrong-badge">0</span>
+            </button>
+            <button type="button" class="nav-tab" data-view="anki">
+              闪卡
+              <span class="badge-count badge-anki" id="nav-anki-badge">0</span>
+            </button>
+            <button type="button" class="nav-tab" data-view="stats">
+              统计
+            </button>
+            <button type="button" class="nav-tab" data-view="bank">
+              题库
+            </button>
+          </nav>
+
+          <div class="topbar-actions">
+            <button type="button" class="btn btn-outline btn-sm" id="btn-open-search-modal" title="快速搜索全部题目 (/ 或 Cmd+K)">
+              搜题 <kbd>/</kbd>
+            </button>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-open-shortcut-modal" title="查看快捷键 (?)">
+              快捷键 ?
+            </button>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-theme-toggle" title="切换浅色/深色主题 (T)">
+              深色
+            </button>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-open-data-modal">
+              数据与设置
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <!-- 视图 1：刷题 -->
+        <section class="view is-active" id="view-practice" aria-label="刷题模式">
+          <div class="control-bar">
+            <div class="segmented" role="group" aria-label="刷题模式">
+              <button type="button" class="seg-btn is-active" data-mode="unseen">仅刷未做新题</button>
+              <button type="button" class="seg-btn" data-mode="wrong">错题本专刷</button>
+              <button type="button" class="seg-btn" data-mode="all">全题库重刷</button>
+            </div>
+
+            <div class="control-filters">
+              <label class="select-wrap">
+                <span>单元</span>
+                <select id="practice-unit-filter">
+                  <option value="all">全部单元</option>
+                  <option value="1">习题1 · 身心健康</option>
+                  <option value="2">习题2 · 安全伦理与能力</option>
+                  <option value="3">习题3 · 能力法律与劳动观</option>
+                  <option value="4">习题4 · 劳动与医学发展</option>
+                </select>
+              </label>
+
+              <label class="select-wrap">
+                <span>题型</span>
+                <select id="practice-type-filter">
+                  <option value="all">全部题型</option>
+                  <option value="single">仅单选题</option>
+                  <option value="multi">仅多选题</option>
+                  <option value="judge">仅判断题</option>
+                  <option value="blank">仅填空题</option>
+                </select>
+              </label>
+
+              <label class="select-wrap">
+                <span>顺序</span>
+                <select id="practice-order">
+                  <option value="seq">原题号顺序</option>
+                  <option value="random">随机乱序</option>
+                </select>
+              </label>
+
+              <label class="toggle-chip" title="每道选择/多选题随机打乱选项位置，防止只背字母不背内容（判断题固定对/错顺序）">
+                <input type="checkbox" id="practice-shuffle-options" />
+                <span>打乱选项</span>
+              </label>
+
+              <button
+                type="button"
+                class="btn btn-outline btn-sm btn-reshuffle"
+                id="btn-practice-reshuffle"
+                title="一键打乱题序与选项，或重新洗牌"
+              >
+                一键乱序
+              </button>
+
+              <span class="queue-counter" id="practice-queue-info">剩余 221 题</span>
+            </div>
+          </div>
+
+          <div class="practice-stage">
+            <article class="question-card" id="question-card">
+              <div class="review-banner" id="review-banner" hidden>
+                <div class="review-banner-info" id="review-banner-info">正在回看历史题</div>
+                <div class="review-banner-actions">
+                  <button type="button" class="btn btn-outline btn-sm" id="btn-review-redo">
+                    重做这题
+                  </button>
+                  <button type="button" class="btn btn-primary btn-sm" id="btn-review-back">
+                    返回当前题
+                  </button>
+                </div>
+              </div>
+
+              <div class="q-meta">
+                <div class="q-meta-left">
+                  <span class="q-type-tag" id="q-type-tag">单选题</span>
+                  <span class="q-num-tag" id="q-num-tag">第 1 题</span>
+                  <span class="unit-badge" id="q-unit-badge">习题1</span>
+                  <span class="merged-badge" id="q-merged-badge" hidden></span>
+                  <span class="q-queue-pos" id="q-queue-pos"></span>
+                </div>
+                <div class="q-history-tag" id="q-history-tag">未刷</div>
+              </div>
+
+              <h2 class="q-stem" id="q-stem">加载题库中...</h2>
+
+              <div class="options-list" id="options-list"></div>
+
+              <div class="blank-inputs" id="blank-inputs" hidden></div>
+
+              <div class="submit-row" id="submit-row" hidden>
+                <div class="submit-row-actions">
+                  <button type="button" class="btn btn-primary" id="btn-submit-answer" disabled>
+                    提交答案
+                  </button>
+                  <button type="button" class="btn btn-outline btn-sm" id="btn-give-up-blank" hidden>
+                    不会 / 看答案
+                  </button>
+                </div>
+                <span class="shortcut-hint" id="submit-shortcut-hint">快捷键：A-D / 1-4 选择，Enter 提交</span>
+              </div>
+
+              <div class="card-pre-nav" id="card-pre-nav">
+                <button type="button" class="btn btn-outline btn-sm" id="btn-prev-question-pre">
+                  ← 上一题（←）
+                </button>
+                <span class="muted" id="pre-nav-hint"></span>
+              </div>
+
+              <div class="feedback-panel" id="feedback-panel" hidden>
+                <div class="feedback-banner" id="feedback-banner"></div>
+
+                <div class="answer-compare">
+                  <div class="compare-box compare-yours" id="compare-yours-box">
+                    <div class="compare-label">你的作答</div>
+                    <div class="compare-value" id="compare-yours-val">—</div>
+                  </div>
+                  <div class="compare-box compare-correct">
+                    <div class="compare-label">正确答案</div>
+                    <div class="compare-value" id="compare-correct-val">—</div>
+                  </div>
+                </div>
+
+                <div class="blank-override-row" id="blank-override-row" hidden>
+                  <span class="muted">填空表述相近但被判错？若确认意思等价可手动改判：</span>
+                  <button type="button" class="btn btn-outline btn-sm btn-mark-equivalent" id="btn-mark-equivalent">
+                    意思等价，改判为对
+                  </button>
+                </div>
+
+                <div class="q-memory-summary" id="q-memory-summary"></div>
+
+                <div class="q-tip-box" id="q-tip-box" hidden></div>
+
+                <div class="note-editor">
+                  <label for="q-note-input">本题个人笔记（按 <kbd>N</kbd> 编辑，<kbd>Esc</kbd> 退出，自动记忆）</label>
+                  <textarea
+                    id="q-note-input"
+                    rows="2"
+                    placeholder="记下易混关键词、法条数字或错因..."
+                  ></textarea>
+                </div>
+
+                <div class="feedback-actions">
+                  <div class="feedback-actions-left">
+                    <button type="button" class="btn btn-outline btn-sm" id="btn-prev-question">
+                      ← 上一题
+                    </button>
+                    <button type="button" class="btn btn-outline btn-sm" id="btn-toggle-wrongbook">
+                      加入错题本（M）
+                    </button>
+                  </div>
+                  <div class="feedback-actions-right">
+                    <button type="button" class="btn btn-outline btn-sm" id="btn-review-return-bottom" hidden>
+                      返回当前题
+                    </button>
+                    <button type="button" class="btn btn-primary" id="btn-next-question">
+                      下一题（Enter / →）
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <div class="shortcut-bar" id="shortcut-footer-bar" aria-label="快捷键提示">
+              <span><kbd>1</kbd>–<kbd>4</kbd> / <kbd>A</kbd>–<kbd>D</kbd> 选选项（判断 <kbd>1</kbd>对 <kbd>2</kbd>错）</span>
+              <span><kbd>Enter</kbd> 跳空 / 提交 / 下一题</span>
+              <span><kbd>←</kbd> 上一题</span>
+              <span><kbd>M</kbd> 掌握/错题本</span>
+              <span><kbd>N</kbd> 记笔记</span>
+              <span><kbd>/</kbd> 搜题</span>
+              <span><kbd>?</kbd> 全部快捷键</span>
+            </div>
+
+            <div class="empty-card" id="practice-empty" hidden>
+              <div class="empty-icon" id="empty-icon">✓</div>
+              <h2 id="empty-title">太棒了！当前队列已全部刷完</h2>
+              <p id="empty-desc"></p>
+              <div class="empty-stats-row" id="empty-stats-row"></div>
+              <div class="empty-actions" id="empty-actions"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 视图 2：错题本 -->
+        <section class="view" id="view-wrongbook" aria-label="错题本">
+          <div class="wb-header-grid">
+            <div class="kpi-card">
+              <div class="kpi-label">当前待消灭错题</div>
+              <div class="kpi-value text-danger" id="wb-kpi-active">0</div>
+              <div class="kpi-sub">错题本专刷将优先出现这些题</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">累计曾错题数</div>
+              <div class="kpi-value" id="wb-kpi-ever">0</div>
+              <div class="kpi-sub">含已消灭的历史错题记录</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">累计答错总人次</div>
+              <div class="kpi-value" id="wb-kpi-wrong-attempts">0</div>
+              <div class="kpi-sub">每题详细记录错选或错填内容</div>
+            </div>
+            <div class="kpi-card wb-cta-card">
+              <button type="button" class="btn btn-primary btn-block" id="btn-wb-open-anki">
+                Anki 闪卡背这些错题
+              </button>
+              <button type="button" class="btn btn-outline btn-block" id="btn-wb-practice-all">
+                立即重刷当前错题（0 题）
+              </button>
+              <div class="wb-cta-split">
+                <button type="button" class="btn btn-outline btn-sm" id="btn-wb-open-import">
+                  从之前几次导入错题
+                </button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-export-wb-md">
+                  导出 Markdown
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="wb-toolbar">
+            <div class="wb-filters">
+              <select id="wb-scope">
+                <option value="active">待消灭错题</option>
+                <option value="ever">全部历史曾错题</option>
+              </select>
+              <select id="wb-session-filter">
+                <option value="all">全部刷题轮次</option>
+              </select>
+              <select id="wb-unit">
+                <option value="all">全部单元</option>
+                <option value="1">习题1 · 身心健康</option>
+                <option value="2">习题2 · 安全伦理与能力</option>
+                <option value="3">习题3 · 能力法律与劳动观</option>
+                <option value="4">习题4 · 劳动与医学发展</option>
+              </select>
+              <select id="wb-type">
+                <option value="all">全部题型</option>
+                <option value="single">仅单选题</option>
+                <option value="multi">仅多选题</option>
+                <option value="judge">仅判断题</option>
+                <option value="blank">仅填空题</option>
+              </select>
+              <select id="wb-sort">
+                <option value="num">按原题号</option>
+                <option value="wrongDesc">错次最多优先</option>
+                <option value="recent">最近出错优先</option>
+              </select>
+              <input
+                type="search"
+                id="wb-search"
+                class="search-input"
+                placeholder="搜索题干、错选/错填内容、笔记或题号..."
+              />
+            </div>
+
+            <label class="select-wrap" title="重刷错题答对后何时自动移出待消灭错题本">
+              <span>移出规则</span>
+              <select id="wb-remove-policy">
+                <option value="1">重刷答对 1 次移出</option>
+                <option value="2">连续答对 2 次移出</option>
+                <option value="manual">仅手动标为已掌握</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="wb-list" id="wb-list"></div>
+        </section>
+
+        <!-- 视图 2.5：Anki 错题记忆闪卡 -->
+        <section class="view" id="view-anki" aria-label="Anki 错题记忆闪卡">
+          <div class="anki-controls">
+            <div class="anki-filters">
+              <select id="anki-deck-select">
+                <option value="activeWrong">卡组：当前错题本</option>
+                <option value="everWrong">卡组：全部历史曾错题</option>
+                <option value="all">卡组：全部题库</option>
+              </select>
+              <select id="anki-unit-filter">
+                <option value="all">全部单元</option>
+                <option value="1">习题1 · 身心健康</option>
+                <option value="2">习题2 · 安全伦理与能力</option>
+                <option value="3">习题3 · 能力法律与劳动观</option>
+                <option value="4">习题4 · 劳动与医学发展</option>
+              </select>
+              <select id="anki-type-filter">
+                <option value="all">全部题型</option>
+                <option value="single">仅单选题</option>
+                <option value="multi">仅多选题</option>
+                <option value="judge">仅判断题</option>
+                <option value="blank">仅填空题</option>
+              </select>
+              <select id="anki-order" title="切换闪卡出题顺序">
+                <option value="smart">顺序：错次/曲线优先</option>
+                <option value="random">顺序：随机乱序</option>
+              </select>
+              <label class="toggle-chip" title="随机打乱闪卡选项位置（与刷题页同步，判断与填空题除外）">
+                <input type="checkbox" id="anki-shuffle-options" />
+                <span>打乱选项</span>
+              </label>
+              <button
+                type="button"
+                class="btn btn-outline btn-sm btn-reshuffle"
+                id="btn-anki-reshuffle"
+                title="一键打乱卡片与选项，或重新洗牌"
+              >
+                一键乱序
+              </button>
+              <label class="toggle-chip" title="正面是否展示选项 (按 O 切换，填空题自动隐藏选项)">
+                <input type="checkbox" id="anki-show-options" checked />
+                <span>显示选项 (O)</span>
+              </label>
+              <label class="toggle-chip" title="对错题本中的卡片按「简单」且记住≥2次时，自动移出待消灭错题本">
+                <input type="checkbox" id="anki-auto-master" checked />
+                <span>简单自动移出错题本</span>
+              </label>
+            </div>
+
+            <div class="anki-status-bar">
+              <span class="anki-pill is-new" title="尚未用闪卡背过">新卡 <b id="anki-cnt-new">0</b></span>
+              <span class="anki-pill is-learn" title="刚重来或短间隔学习中">学习中 <b id="anki-cnt-learn">0</b></span>
+              <span class="anki-pill is-due" title="已到记忆曲线复习时间">待复习 <b id="anki-cnt-due">0</b></span>
+              <span class="muted">今日已背 <strong id="anki-today-count">0</strong> 张</span>
+              <button type="button" class="btn btn-outline btn-sm" id="btn-anki-undo" disabled title="撤回上一张卡片评分 (Z)">
+                撤回 (Z)
+              </button>
+            </div>
+          </div>
+
+          <div class="anki-stage">
+            <article class="question-card anki-card" id="anki-card">
+              <div class="q-meta">
+                <div class="q-meta-left">
+                  <span class="q-type-tag" id="anki-type-tag">单选题</span>
+                  <span class="q-num-tag" id="anki-num-tag">第 1 题</span>
+                  <span class="unit-badge" id="anki-unit-badge">习题1</span>
+                  <span class="merged-badge" id="anki-merged-badge" hidden></span>
+                  <span class="anki-srs-pill" id="anki-srs-pill">新卡</span>
+                </div>
+                <div class="q-history-tag" id="anki-history-tag">错 0 次</div>
+              </div>
+
+              <div class="anki-retention-row" id="anki-retention-row" hidden></div>
+
+              <div class="q-stem anki-stem" id="anki-stem">加载闪卡中...</div>
+
+              <div class="options-list anki-options" id="anki-options-list"></div>
+
+              <div class="anki-reveal-row" id="anki-reveal-row">
+                <button type="button" class="btn btn-primary anki-reveal-btn" id="btn-anki-reveal">
+                  显示答案（Space）
+                </button>
+                <span class="muted" id="anki-reveal-hint">先回忆再翻面；选择/判断题也可点选项直接翻面核对</span>
+              </div>
+
+              <div class="anki-back" id="anki-back" hidden>
+                <div class="anki-answer-hero" id="anki-answer-hero"></div>
+                <div class="anki-guess-banner" id="anki-guess-banner" hidden></div>
+                <div class="q-memory-summary" id="anki-wrong-compare"></div>
+                <div class="q-tip-box" id="anki-tip-box" hidden></div>
+
+                <div class="note-editor">
+                  <label for="anki-note-input">记忆口诀 / 错因笔记（按 <kbd>N</kbd> 编辑，<kbd>Esc</kbd> 退出，自动保存）</label>
+                  <textarea
+                    id="anki-note-input"
+                    rows="2"
+                    placeholder="写下帮助记忆的口诀或关键词..."
+                  ></textarea>
+                </div>
+
+                <div class="anki-rating-section">
+                  <div class="anki-rating-label">根据回忆熟练度选择，Anki 算法将自动安排下次复习时间：</div>
+                  <div class="anki-rating-grid" id="anki-rating-grid">
+                    <button type="button" class="anki-rate-btn is-again" data-anki-rate="again">
+                      <span class="rate-title">重来 <kbd>1</kbd></span>
+                      <span class="rate-sub" id="anki-iv-again">1分钟</span>
+                    </button>
+                    <button type="button" class="anki-rate-btn is-hard" data-anki-rate="hard">
+                      <span class="rate-title">困难 <kbd>2</kbd></span>
+                      <span class="rate-sub" id="anki-iv-hard">6分钟</span>
+                    </button>
+                    <button type="button" class="anki-rate-btn is-good" data-anki-rate="good">
+                      <span class="rate-title">良好 <kbd>3</kbd></span>
+                      <span class="rate-sub" id="anki-iv-good">10分钟</span>
+                    </button>
+                    <button type="button" class="anki-rate-btn is-easy" data-anki-rate="easy">
+                      <span class="rate-title">简单 <kbd>4</kbd></span>
+                      <span class="rate-sub" id="anki-iv-easy">4天</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="anki-back-actions">
+                  <button type="button" class="btn btn-outline btn-sm" id="btn-anki-toggle-wb">
+                    标为已掌握（M）
+                  </button>
+                  <div class="btn-row">
+                    <button type="button" class="btn btn-ghost btn-sm" id="btn-anki-reset-card">
+                      重置本卡曲线
+                    </button>
+                    <button type="button" class="btn btn-outline btn-sm" id="btn-anki-jump-quiz">
+                      回刷题页精练
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <div class="empty-card" id="anki-empty" hidden>
+              <div class="empty-icon">✓</div>
+              <h2 id="anki-empty-title">当前到期闪卡已全部背完！</h2>
+              <p id="anki-empty-desc"></p>
+              <div class="empty-actions" id="anki-empty-actions"></div>
+            </div>
+
+            <div class="shortcut-bar" aria-label="闪卡快捷键提示">
+              <span><kbd>Space</kbd> 翻面 / 良好</span>
+              <span><kbd>1</kbd> 重来</span>
+              <span><kbd>2</kbd> 困难</span>
+              <span><kbd>3</kbd> 良好</span>
+              <span><kbd>4</kbd> 简单</span>
+              <span><kbd>Z</kbd> 撤回</span>
+              <span><kbd>O</kbd> 显隐选项</span>
+              <span><kbd>M</kbd> 移出错题本</span>
+              <span><kbd>N</kbd> 记笔记</span>
+            </div>
+
+            <div class="stats-section-card anki-forecast-card">
+              <div class="section-head">
+                <h3>未来 7 天记忆曲线复习排期</h3>
+                <span class="muted" id="anki-forecast-sub">按当前卡组统计</span>
+              </div>
+              <div class="anki-forecast-grid" id="anki-forecast-grid"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 视图 3：学习统计 -->
+        <section class="view" id="view-stats" aria-label="学习统计">
+          <div class="stats-kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-label">刷题总进度</div>
+              <div class="kpi-value" id="st-seen">0 / 221</div>
+              <div class="kpi-sub" id="st-seen-pct">已完成 0.0% · 剩余 221 题未刷</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">累计刷题总次数</div>
+              <div class="kpi-value" id="st-total-attempts">0</div>
+              <div class="kpi-sub" id="st-attempt-split">答对 0 次 · 答错 0 次</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">总体准确率（按作答人次）</div>
+              <div class="kpi-value text-success" id="st-accuracy">—</div>
+              <div class="kpi-sub" id="st-accuracy-sub">首刷准确率：— · 当前掌握率：—</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">错题消灭情况</div>
+              <div class="kpi-value" id="st-wrong-summary">0 待消灭</div>
+              <div class="kpi-sub" id="st-wrong-sub">累计曾错 0 题 · 已消灭 0 题</div>
+            </div>
+          </div>
+
+          <div class="stats-charts-grid">
+            <div class="stats-section-card chart-card">
+              <div class="section-head">
+                <h3>总体掌握分布</h3>
+                <span class="muted" id="chart-donut-sub">221 题</span>
+              </div>
+              <div class="donut-wrap" id="chart-donut"></div>
+            </div>
+
+            <div class="stats-section-card chart-card">
+              <div class="section-head">
+                <h3>历次刷题准确率趋势</h3>
+                <span class="muted">柱高=刷题量 · 折线=准确率</span>
+              </div>
+              <div class="svg-chart-box" id="chart-trend"></div>
+            </div>
+
+            <div class="stats-section-card chart-card">
+              <div class="section-head">
+                <h3>分单元准确率</h3>
+                <span class="muted">快速定位薄弱课后习题单元</span>
+              </div>
+              <div class="svg-chart-box" id="chart-sections"></div>
+            </div>
+          </div>
+
+          <div class="stats-section-card">
+            <div class="section-head">
+              <div>
+                <h3>历次刷题记录</h3>
+                <span class="muted" id="st-sessions-meta">点击任意一次展开查看当时刷了哪些题、对错明细</span>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" id="btn-new-session">
+                另起新一次记录
+              </button>
+            </div>
+            <div id="st-sessions-list" class="sessions-list"></div>
+          </div>
+
+          <div class="stats-section-card">
+            <h3>分题型进度与准确率</h3>
+            <div class="type-breakdown-grid" id="st-type-breakdown"></div>
+          </div>
+
+          <div class="stats-two-col">
+            <div class="stats-section-card">
+              <div class="section-head">
+                <h3>高频易错题榜（Top 15）</h3>
+                <span class="muted">按累计答错次数排序</span>
+              </div>
+              <div id="st-top-wrong" class="top-wrong-list"></div>
+            </div>
+
+            <div class="stats-section-card">
+              <div class="section-head">
+                <h3>最近作答记录（最近 50 条）</h3>
+                <span class="muted">完整回溯每次选了/填了什么、是否答对</span>
+              </div>
+              <div id="st-recent-log" class="recent-log-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 视图 4：题库总览 -->
+        <section class="view" id="view-bank" aria-label="题库总览">
+          <div class="wb-toolbar">
+            <div class="wb-filters">
+              <select id="bank-status">
+                <option value="all">全部状态</option>
+                <option value="unseen">仅未刷</option>
+                <option value="mastered">已刷且当前掌握</option>
+                <option value="wrong">当前错题本</option>
+              </select>
+              <select id="bank-unit">
+                <option value="all">全部单元</option>
+                <option value="1">习题1 · 身心健康</option>
+                <option value="2">习题2 · 安全伦理与能力</option>
+                <option value="3">习题3 · 能力法律与劳动观</option>
+                <option value="4">习题4 · 劳动与医学发展</option>
+              </select>
+              <select id="bank-type">
+                <option value="all">全部题型</option>
+                <option value="single">单选题 (94)</option>
+                <option value="multi">多选题 (37)</option>
+                <option value="judge">判断题 (55)</option>
+                <option value="blank">填空题 (35)</option>
+              </select>
+              <input
+                type="search"
+                id="bank-search"
+                class="search-input"
+                placeholder="搜索题干、选项、填空答案或题号..."
+              />
+            </div>
+
+            <label class="toggle-chip">
+              <input type="checkbox" id="bank-show-answers" />
+              <span>显示参考答案</span>
+            </label>
+          </div>
+
+          <div class="bank-summary-bar" id="bank-summary-bar"></div>
+          <div class="bank-list" id="bank-list"></div>
+        </section>
+      </main>
+    </div>
+
+    <!-- 数据管理与设置弹窗 -->
+    <div class="modal-backdrop" id="data-modal" hidden>
+      <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-head">
+          <h3 id="modal-title">记忆存储、备份与设置</h3>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-close-modal">关闭</button>
+        </div>
+
+        <div class="modal-body">
+          <div class="setting-row">
+            <div>
+              <div class="setting-title">单选/判断题点击选项即自动判题</div>
+              <div class="setting-desc">开启后点击单选或判断选项立刻出结果；关闭后需点击提交按钮确认</div>
+            </div>
+            <input type="checkbox" id="setting-auto-submit" checked />
+          </div>
+
+          <hr class="divider" />
+
+          <div class="setting-row">
+            <div>
+              <div class="setting-title">打乱选项顺序（防背选项位置）</div>
+              <div class="setting-desc">开启后刷题页与 Anki 闪卡将随机重排单/多选选项字母位置（判断题固定对/错顺序）</div>
+            </div>
+            <input type="checkbox" id="setting-shuffle-options" />
+          </div>
+
+          <hr class="divider" />
+
+          <div class="modal-action-group">
+            <h4>题库来源与去重说明</h4>
+            <p class="muted" id="modal-bank-meta-desc">
+              整合 2026 劳动教育课程课后习题 1–4（共 224 原题），已自动核验并合并 3 道完全重复题，去重后共 221 道唯一题（94 单选 + 37 多选 + 55 判断 + 35 填空），完整覆盖 2025 PDF 题库。
+            </p>
+            <div class="dedup-summary-list" id="modal-dedup-list"></div>
+          </div>
+
+          <hr class="divider" />
+
+          <div class="modal-action-group">
+            <h4>进度备份与恢复（LocalStorage 本地记忆）</h4>
+            <p class="muted">所有刷题次数、准确率、错题本、闪卡曲线与笔记自动保存在本机浏览器（与军事理论刷题本独立存储）。建议定期导出 JSON 备份。</p>
+            <div class="btn-row">
+              <button type="button" class="btn btn-outline btn-sm" id="btn-export-json">
+                导出进度备份 (.json)
+              </button>
+              <label class="btn btn-outline btn-sm file-btn">
+                导入进度备份 (.json)
+                <input type="file" id="input-import-json" accept="application/json,.json" hidden />
+              </label>
+            </div>
+          </div>
+
+          <hr class="divider" />
+
+          <div class="modal-action-group">
+            <h4 class="text-danger">危险操作</h4>
+            <div class="btn-row">
+              <button type="button" class="btn btn-danger-outline btn-sm" id="btn-reset-all">
+                清空全部刷题记忆与错题本
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 快捷键速查弹窗 -->
+    <div class="modal-backdrop" id="shortcut-modal" hidden>
+      <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="shortcut-modal-title">
+        <div class="modal-head">
+          <h3 id="shortcut-modal-title">键盘快捷键速查</h3>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-close-shortcut-modal">关闭</button>
+        </div>
+
+        <div class="modal-body">
+          <div class="shortcut-group">
+            <h4>刷题页面</h4>
+            <div class="shortcut-list">
+              <div class="shortcut-item">
+                <span>选择 / 勾选选项（单选、多选、判断；支持中文输入法与小键盘）</span>
+                <span class="shortcut-keys"><kbd>A</kbd>–<kbd>F</kbd> / <kbd>1</kbd>–<kbd>6</kbd></span>
+              </div>
+              <div class="shortcut-item">
+                <span>填空题输入框内跳转下一空或提交答案</span>
+                <span class="shortcut-keys"><kbd>Enter</kbd></span>
+              </div>
+              <div class="shortcut-item">
+                <span>提交答案（多选或关闭自动提交时） / 下一题</span>
+                <span class="shortcut-keys"><kbd>Enter</kbd> / <kbd>Space</kbd></span>
+              </div>
+              <div class="shortcut-item">
+                <span>查看上一题 / 回到更早历史题</span>
+                <span class="shortcut-keys"><kbd>←</kbd></span>
+              </div>
+              <div class="shortcut-item">
+                <span>判题后或回看时前往下一题</span>
+                <span class="shortcut-keys"><kbd>→</kbd></span>
+              </div>
+              <div class="shortcut-item">
+                <span>判题或回看时切换「标为已掌握 / 加入错题本」</span>
+                <span class="shortcut-keys"><kbd>M</kbd></span>
+              </div>
+              <div class="shortcut-item">
+                <span>判题或回看时聚焦本题笔记框</span>
+                <span class="shortcut-keys"><kbd>N</kbd></span>
+              </div>
+            </div>
+          </div>
+
+          <hr class="divider" />
+
+          <div class="shortcut-group">
+            <h4>Anki 错题闪卡页面</h4>
+            <div class="shortcut-list">
+              <div class="shortcut-item">
+                <span>翻面显示答案 / 已翻面时评为「良好」</span>
+                <span class="shortcut-keys"><kbd>Space</kbd> / <kbd>Enter</kbd></span>
+              </div>
+              <div class="shortcut-item">
+                <span>翻面后按记忆曲线评分：重来 / 困难 / 良好 / 简单</span>
+                <span class="shortcut-keys"><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd></span>
+              </div>
+              <div class="shortcut-item">
+                <span>撤回上一张卡片评分</span>
+                <span class="shortcut-keys"><kbd>Z</kbd></span>
+              </div>
+              <div class="shortcut-item">
+                <span>切换正面是否显示选项（盲背模式）</span>
+                <span class="shortcut-keys"><kbd>O</kbd></span>
+              </div>
+              <div class="shortcut-item">
+                <span>翻面后标为已掌握 / 留在错题本 · 记笔记</span>
+                <span class="shortcut-keys"><kbd>M</kbd> · <kbd>N</kbd></span>
+              </div>
+            </div>
+          </div>
+
+          <hr class="divider" />
+
+          <div class="shortcut-group">
+            <h4>全局控制</h4>
+            <div class="shortcut-list">
+              <div class="shortcut-item">
+                <span>打开全题库快速搜题（支持关键词与题号/原题号）</span>
+                <span class="shortcut-keys"><kbd>/</kbd> 或 <kbd>Cmd/Ctrl</kbd>+<kbd>K</kbd></span>
+              </div>
+              <div class="shortcut-item">
+                <span>退出输入框焦点 / 关闭当前弹窗</span>
+                <span class="shortcut-keys"><kbd>Esc</kbd></span>
+              </div>
+              <div class="shortcut-item">
+                <span>切换浅色 / 深色主题</span>
+                <span class="shortcut-keys"><kbd>T</kbd></span>
+              </div>
+              <div class="shortcut-item">
+                <span>打开 / 关闭本快捷键速查表</span>
+                <span class="shortcut-keys"><kbd>?</kbd></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 全局搜题弹窗 -->
+    <div class="modal-backdrop" id="search-modal" hidden>
+      <div class="modal-dialog search-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="search-modal-title">
+        <div class="modal-head">
+          <h3 id="search-modal-title">全题库快速搜题（共 221 题）</h3>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-close-search-modal">关闭</button>
+        </div>
+
+        <div class="search-modal-controls">
+          <div class="search-input-row">
+            <input
+              type="search"
+              id="global-search-input"
+              class="global-search-input"
+              placeholder="输入关键词（如：民法典、不伤害原则、职业倦怠）或题号（如：判断12、填空5、习题4 #5）"
+              autocomplete="off"
+            />
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-clear-global-search">清空</button>
+          </div>
+          <div class="search-filter-row">
+            <div class="search-filter-left">
+              <select id="global-search-type">
+                <option value="all">全部题型</option>
+                <option value="single">仅单选题</option>
+                <option value="multi">仅多选题</option>
+                <option value="judge">仅判断题</option>
+                <option value="blank">仅填空题</option>
+              </select>
+              <label class="toggle-chip">
+                <input type="checkbox" id="global-search-show-ans" checked />
+                <span>显示参考答案</span>
+              </label>
+            </div>
+            <span class="muted" id="global-search-meta">输入关键词或题号即时检索</span>
+          </div>
+        </div>
+
+        <div class="search-modal-results" id="global-search-results"></div>
+      </div>
+    </div>
+
+    <!-- 从之前几次刷题 / 备份导入错题弹窗 -->
+    <div class="modal-backdrop" id="wb-import-modal" hidden>
+      <div class="modal-dialog wb-import-dialog" role="dialog" aria-modal="true" aria-labelledby="wb-import-title">
+        <div class="modal-head">
+          <h3 id="wb-import-title">从之前几次记录 / 备份导入错题</h3>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-close-wb-import">关闭</button>
+        </div>
+
+        <div class="modal-body">
+          <div class="modal-action-group">
+            <div class="section-head">
+              <h4>1. 从之前刷过的场次勾选导入</h4>
+              <div class="btn-row">
+                <button type="button" class="btn btn-ghost btn-sm" id="btn-wb-imp-all">全选有错题</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="btn-wb-imp-recent2">仅选最近2次</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="btn-wb-imp-none">清空勾选</button>
+              </div>
+            </div>
+            <p class="muted">勾选任意一次或多次刷题记录，把那几次做错的题导入到当前错题本（不影响原有的作答次数和历史统计）。</p>
+            <div class="wb-imp-sessions-list" id="wb-imp-sessions-list"></div>
+            <div class="wb-imp-summary" id="wb-imp-summary">请选择要导入的刷题场次</div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary btn-sm" id="btn-wb-imp-append" disabled>
+                追加导入到当前错题本
+              </button>
+              <button type="button" class="btn btn-outline btn-sm" id="btn-wb-imp-replace" disabled>
+                仅保留所选这几次的错题
+              </button>
+            </div>
+          </div>
+
+          <hr class="divider" />
+
+          <div class="modal-action-group">
+            <h4>2. 从之前导出的进度备份（.json）合并错题</h4>
+            <p class="muted">
+              可一次选择 1 个或多个以前导出的 <code>.json</code> 进度备份文件，仅把里面的错题、错选/错填记录和笔记追加合并到当前错题本（不覆盖当前已刷记录）。
+            </p>
+            <div class="btn-row">
+              <label class="btn btn-outline btn-sm file-btn">
+                选择 1 个或多个 .json 备份合并错题
+                <input type="file" id="input-wb-import-json" accept="application/json,.json" multiple hidden />
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+    <script src="data/questions.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

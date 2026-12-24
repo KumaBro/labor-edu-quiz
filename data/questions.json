@@ -1,0 +1,7174 @@
+{
+  "meta": {
+    "title": "2026劳动教育课程综合题库（已去重）",
+    "total": 221,
+    "rawTotal": 224,
+    "mergedCount": 3,
+    "singleCount": 94,
+    "multiCount": 37,
+    "judgeCount": 55,
+    "blankCount": 35,
+    "units": [
+      {
+        "id": 1,
+        "name": "习题1 · 身心健康",
+        "fullName": "职业健康与医学生身心健康",
+        "rawCount": 50,
+        "dedupCount": 50,
+        "mergedCount": 0
+      },
+      {
+        "id": 2,
+        "name": "习题2 · 安全伦理与能力",
+        "fullName": "劳动安全、医学伦理与职业能力",
+        "rawCount": 70,
+        "dedupCount": 70,
+        "mergedCount": 0
+      },
+      {
+        "id": 3,
+        "name": "习题3 · 能力法律与劳动观",
+        "fullName": "医学职业能力、法律保障与劳动观",
+        "rawCount": 80,
+        "dedupCount": 80,
+        "mergedCount": 0
+      },
+      {
+        "id": 4,
+        "name": "习题4 · 劳动与医学发展",
+        "fullName": "劳动与医学发展",
+        "rawCount": 24,
+        "dedupCount": 21,
+        "mergedCount": 3
+      }
+    ],
+    "duplicates": [
+      {
+        "duplicate": "习题4 #5",
+        "keptAs": "single-81",
+        "keptSource": "习题4 #1",
+        "type": "single",
+        "stem": "医学劳动的特点不包括下列哪一个?( )"
+      },
+      {
+        "duplicate": "习题4 #6",
+        "keptAs": "single-82",
+        "keptSource": "习题4 #2",
+        "type": "single",
+        "stem": "下列哪一条不属于医学劳动与医学生劳动的共性?(  )"
+      },
+      {
+        "duplicate": "习题4 #7",
+        "keptAs": "single-84",
+        "keptSource": "习题4 #4",
+        "type": "single",
+        "stem": "医学起源于( )"
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "single-1",
+      "index": 1,
+      "type": "single",
+      "num": 1,
+      "unit": 1,
+      "unitName": "习题1 · 身心健康",
+      "unitFullName": "职业健康与医学生身心健康",
+      "sourceSet": 1,
+      "sourceNum": 1,
+      "sourceLabel": "习题1 #1",
+      "stem": "以下关于劳动和医学生心理健康的说法错误的是(  )",
+      "options": [
+        {
+          "key": "A",
+          "text": "劳动可以磨练吃苦耐劳的意志品格。"
+        },
+        {
+          "key": "B",
+          "text": "医学劳动具有艰苦的属性。"
+        },
+        {
+          "key": "C",
+          "text": "临床劳动大多单调枯燥且重复性强，这于医学生心理健康无益。"
+        },
+        {
+          "key": "D",
+          "text": "医学劳动可以培养医学生积极乐观的心态。"
+        }
+      ],
+      "answer": "C",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-2",
+      "index": 2,
+      "type": "single",
+      "num": 2,
+      "unit": 1,
+      "unitName": "习题1 · 身心健康",
+      "unitFullName": "职业健康与医学生身心健康",
+      "sourceSet": 1,
+      "sourceNum": 2,
+      "sourceLabel": "习题1 #2",
+      "stem": "以下不属于促进卫生健康工作者心理健康措施的是(  )",
+      "options": [
+        {
+          "key": "A",
+          "text": "提升心理弹性"
+        },
+        {
+          "key": "B",
+          "text": "提升沟通素养"
+        },
+        {
+          "key": "C",
+          "text": "正视心理咨询"
+        },
+        {
+          "key": "D",
+          "text": "管理情绪与压力"
+        }
+      ],
+      "answer": "B",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-3",
+      "index": 3,
+      "type": "single",
+      "num": 3,
+      "unit": 1,
+      "unitName": "习题1 · 身心健康",
+      "unitFullName": "职业健康与医学生身心健康",
+      "sourceSet": 1,
+      "sourceNum": 3,
+      "sourceLabel": "习题1 #3",
+      "stem": "卫生健康工作者在职业发展中必须关注的心理素质是(  )",
+      "options": [
+        {
+          "key": "A",
+          "text": "复原力"
+        },
+        {
+          "key": "B",
+          "text": "自信"
+        },
+        {
+          "key": "C",
+          "text": "乐观"
+        },
+        {
+          "key": "D",
+          "text": "情绪管理"
+        }
+      ],
+      "answer": "A",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-4",
+      "index": 4,
+      "type": "single",
+      "num": 4,
+      "unit": 1,
+      "unitName": "习题1 · 身心健康",
+      "unitFullName": "职业健康与医学生身心健康",
+      "sourceSet": 1,
+      "sourceNum": 4,
+      "sourceLabel": "习题1 #4",
+      "stem": "关于促进卫生健康工作者心理健康，以下说法正确的是(  )",
+      "options": [
+        {
+          "key": "A",
+          "text": "卫生健康工作者也是普通人，他们的心理需求与其他人群一样。"
+        },
+        {
+          "key": "B",
+          "text": "放松训练、心理讲座等都对促进卫生健康工作者心理健康有帮助。"
+        },
+        {
+          "key": "C",
+          "text": "只要管理好情绪就不会出现心理问题。"
+        },
+        {
+          "key": "D",
+          "text": "可以对所有卫生健康工作者进行统一普适的心理健康服务。"
+        }
+      ],
+      "answer": "B",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-5",
+      "index": 5,
+      "type": "single",
+      "num": 5,
+      "unit": 1,
+      "unitName": "习题1 · 身心健康",
+      "unitFullName": "职业健康与医学生身心健康",
+      "sourceSet": 1,
+      "sourceNum": 5,
+      "sourceLabel": "习题1 #5",
+      "stem": "劳动促进医学生动作协调的原理不包括(  )",
+      "options": [
+        {
+          "key": "A",
+          "text": "引起的肌肉收缩和放松"
+        },
+        {
+          "key": "B",
+          "text": "改善骨骼肌血液供给"
+        },
+        {
+          "key": "C",
+          "text": "提高肌肉的工作能力"
+        },
+        {
+          "key": "D",
+          "text": "促进呼吸运动"
+        }
+      ],
+      "answer": "D",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-6",
+      "index": 6,
+      "type": "single",
+      "num": 6,
+      "unit": 1,
+      "unitName": "习题1 · 身心健康",
+      "unitFullName": "职业健康与医学生身心健康",
+      "sourceSet": 1,
+      "sourceNum": 6,
+      "sourceLabel": "习题1 #6",
+      "stem": "劳动对医学的健康的益处不包括(  )",
+      "options": [
+        {
+          "key": "A",
+          "text": "促进医学生动作协调"
+        },
+        {
+          "key": "B",
+          "text": "有助于平衡医学生身体机能"
+        },
+        {
+          "key": "C",
+          "text": "促进医学生学业进步"
+        },
+        {
+          "key": "D",
+          "text": "有助于调节医学生精神状态"
+        }
+      ],
+      "answer": "C",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-7",
+      "index": 7,
+      "type": "single",
+      "num": 7,
+      "unit": 1,
+      "unitName": "习题1 · 身心健康",
+      "unitFullName": "职业健康与医学生身心健康",
+      "sourceSet": 1,
+      "sourceNum": 7,
+      "sourceLabel": "习题1 #7",
+      "stem": "劳动对医学生的心理健康的益处不包括(  )",
+      "options": [
+        {
+          "key": "A",
+          "text": "锻炼医学生意志力"
+        },
+        {
+          "key": "B",
+          "text": "促进医学生身体发育"
+        },
+        {
+          "key": "C",
+          "text": "增强医学生自信心"
+        },
+        {
+          "key": "D",
+          "text": "强化医学生乐观精神"
+        }
+      ],
+      "answer": "B",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-8",
+      "index": 8,
+      "type": "single",
+      "num": 8,
+      "unit": 1,
+      "unitName": "习题1 · 身心健康",
+      "unitFullName": "职业健康与医学生身心健康",
+      "sourceSet": 1,
+      "sourceNum": 8,
+      "sourceLabel": "习题1 #8",
+      "stem": "良好的社会适应性不包括(  )",
+      "options": [
+        {
+          "key": "A",
+          "text": "精神处于良好的状态"
+        },
+        {
+          "key": "B",
+          "text": "情绪处于良好的状态"
+        },
+        {
+          "key": "C",
+          "text": "意识处于良好的状态"
+        },
+        {
+          "key": "D",
+          "text": "体力处于良好的状态"
+        }
+      ],
+      "answer": "D",
+      "tip": "初答 C。平台将体力状态排除在本题所问的社会适应性表现之外。",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-9",
+      "index": 9,
+      "type": "single",
+      "num": 9,
+      "unit": 1,
+      "unitName": "习题1 · 身心健康",
+      "unitFullName": "职业健康与医学生身心健康",
+      "sourceSet": 1,
+      "sourceNum": 9,
+      "sourceLabel": "习题1 #9",
+      "stem": "下列哪种类型的劳动，最能够提高医学生人际交往能力(  )",
+      "options": [
+        {
+          "key": "A",
+          "text": "参加社区医学劳动"
+        },
+        {
+          "key": "B",
+          "text": "开展文献阅读"
+        },
+        {
+          "key": "C",
+          "text": "开展实验研究"
+        },
+        {
+          "key": "D",
+          "text": "参与大创训练"
+        }
+      ],
+      "answer": "A",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-10",
+      "index": 10,
+      "type": "single",
+      "num": 10,
+      "unit": 1,
+      "unitName": "习题1 · 身心健康",
+      "unitFullName": "职业健康与医学生身心健康",
+      "sourceSet": 1,
+      "sourceNum": 10,
+      "sourceLabel": "习题1 #10",
+      "stem": "下列哪项不是医学生劳动的形式(  )",
+      "options": [
+        {
+          "key": "A",
+          "text": "日常生活劳动"
+        },
+        {
+          "key": "B",
+          "text": "生产劳动"
+        },
+        {
+          "key": "C",
+          "text": "开展外科手术"
+        },
+        {
+          "key": "D",
+          "text": "服务性劳动"
+        }
+      ],
+      "answer": "C",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-11",
+      "index": 11,
+      "type": "single",
+      "num": 11,
+      "unit": 1,
+      "unitName": "习题1 · 身心健康",
+      "unitFullName": "职业健康与医学生身心健康",
+      "sourceSet": 1,
+      "sourceNum": 11,
+      "sourceLabel": "习题1 #11",
+      "stem": "促进卫生健康工作者身体健康的措施不包括(  )",
+      "options": [
+        {
+          "key": "A",
+          "text": "开展健康管理"
+        },
+        {
+          "key": "B",
+          "text": "加强体育锻炼"
+        },
+        {
+          "key": "C",
+          "text": "控制劳动强度"
+        },
+        {
+          "key": "D",
+          "text": "开展户外拓展"
+        }
+      ],
+      "answer": "D",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-12",
+      "index": 12,
+      "type": "single",
+      "num": 12,
+      "unit": 1,
+      "unitName": "习题1 · 身心健康",
+      "unitFullName": "职业健康与医学生身心健康",
+      "sourceSet": 1,
+      "sourceNum": 12,
+      "sourceLabel": "习题1 #12",
+      "stem": "体育锻炼对身体健康的益处不包括(  )",
+      "options": [
+        {
+          "key": "A",
+          "text": "强身体素质和肌肉力量"
+        },
+        {
+          "key": "B",
+          "text": "加强人际沟通能力"
+        },
+        {
+          "key": "C",
+          "text": "提高免疫力"
+        },
+        {
+          "key": "D",
+          "text": "提高身体协调能力、反应力"
+        }
+      ],
+      "answer": "B",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-13",
+      "index": 13,
+      "type": "single",
+      "num": 13,
+      "unit": 1,
+      "unitName": "习题1 · 身心健康",
+      "unitFullName": "职业健康与医学生身心健康",
+      "sourceSet": 1,
+      "sourceNum": 13,
+      "sourceLabel": "习题1 #13",
+      "stem": "医学生需要控制的劳动强度为(  )",
+      "options": [
+        {
+          "key": "A",
+          "text": "适宜的劳动强度"
+        },
+        {
+          "key": "B",
+          "text": "超负荷的劳动强度"
+        },
+        {
+          "key": "C",
+          "text": "负荷不足的劳动强度"
+        },
+        {
+          "key": "D",
+          "text": "根据自身意愿的劳动强度"
+        }
+      ],
+      "answer": "A",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-14",
+      "index": 14,
+      "type": "single",
+      "num": 14,
+      "unit": 1,
+      "unitName": "习题1 · 身心健康",
+      "unitFullName": "职业健康与医学生身心健康",
+      "sourceSet": 1,
+      "sourceNum": 14,
+      "sourceLabel": "习题1 #14",
+      "stem": "促进卫生健康工作者心理健康的措施不包括(  )",
+      "options": [
+        {
+          "key": "A",
+          "text": "正视心理咨询"
+        },
+        {
+          "key": "B",
+          "text": "管理情绪与压力"
+        },
+        {
+          "key": "C",
+          "text": "提升心理韧性"
+        },
+        {
+          "key": "D",
+          "text": "开展同伴教育"
+        }
+      ],
+      "answer": "D",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-15",
+      "index": 15,
+      "type": "single",
+      "num": 15,
+      "unit": 1,
+      "unitName": "习题1 · 身心健康",
+      "unitFullName": "职业健康与医学生身心健康",
+      "sourceSet": 1,
+      "sourceNum": 15,
+      "sourceLabel": "习题1 #15",
+      "stem": "提高卫生健康工作者社会适应性的措施不包括(  )",
+      "options": [
+        {
+          "key": "A",
+          "text": "提高专业素养"
+        },
+        {
+          "key": "B",
+          "text": "提升沟通素养"
+        },
+        {
+          "key": "C",
+          "text": "夯实人文素养"
+        },
+        {
+          "key": "D",
+          "text": "提高医学技能"
+        }
+      ],
+      "answer": "D",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-16",
+      "index": 16,
+      "type": "single",
+      "num": 16,
+      "unit": 1,
+      "unitName": "习题1 · 身心健康",
+      "unitFullName": "职业健康与医学生身心健康",
+      "sourceSet": 1,
+      "sourceNum": 16,
+      "sourceLabel": "习题1 #16",
+      "stem": "医学生长期坐姿工作可能导致的健康问题主要包括:",
+      "options": [
+        {
+          "key": "A",
+          "text": "颈椎疼痛"
+        },
+        {
+          "key": "B",
+          "text": "频繁感冒"
+        },
+        {
+          "key": "C",
+          "text": "腹泻"
+        },
+        {
+          "key": "D",
+          "text": "手指骨折"
+        }
+      ],
+      "answer": "A",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-17",
+      "index": 17,
+      "type": "single",
+      "num": 17,
+      "unit": 1,
+      "unitName": "习题1 · 身心健康",
+      "unitFullName": "职业健康与医学生身心健康",
+      "sourceSet": 1,
+      "sourceNum": 17,
+      "sourceLabel": "习题1 #17",
+      "stem": "下列哪项措施最能帮助医学生缓解工作压力?",
+      "options": [
+        {
+          "key": "A",
+          "text": "长时间熬夜"
+        },
+        {
+          "key": "B",
+          "text": "不规律的饮食习惯"
+        },
+        {
+          "key": "C",
+          "text": "每天进行适度的运动"
+        },
+        {
+          "key": "D",
+          "text": "缺乏社交生活"
+        }
+      ],
+      "answer": "C",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-18",
+      "index": 18,
+      "type": "single",
+      "num": 18,
+      "unit": 1,
+      "unitName": "习题1 · 身心健康",
+      "unitFullName": "职业健康与医学生身心健康",
+      "sourceSet": 1,
+      "sourceNum": 18,
+      "sourceLabel": "习题1 #18",
+      "stem": "医学生经常面临的心理健康问题通常包括:",
+      "options": [
+        {
+          "key": "A",
+          "text": "长期睡眠过多"
+        },
+        {
+          "key": "B",
+          "text": "抑郁和焦虑"
+        },
+        {
+          "key": "C",
+          "text": "身体过度肥胖"
+        },
+        {
+          "key": "D",
+          "text": "社交活动过度"
+        }
+      ],
+      "answer": "B",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-19",
+      "index": 19,
+      "type": "single",
+      "num": 19,
+      "unit": 1,
+      "unitName": "习题1 · 身心健康",
+      "unitFullName": "职业健康与医学生身心健康",
+      "sourceSet": 1,
+      "sourceNum": 19,
+      "sourceLabel": "习题1 #19",
+      "stem": "下列哪种行为最有可能增加医学生的心理压力?",
+      "options": [
+        {
+          "key": "A",
+          "text": "寻求帮助和支持"
+        },
+        {
+          "key": "B",
+          "text": "积极解决问题"
+        },
+        {
+          "key": "C",
+          "text": "避免沟通和交流"
+        },
+        {
+          "key": "D",
+          "text": "保持积极乐观的态度"
+        }
+      ],
+      "answer": "C",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-20",
+      "index": 20,
+      "type": "single",
+      "num": 20,
+      "unit": 1,
+      "unitName": "习题1 · 身心健康",
+      "unitFullName": "职业健康与医学生身心健康",
+      "sourceSet": 1,
+      "sourceNum": 20,
+      "sourceLabel": "习题1 #20",
+      "stem": "下列哪项措施有助于减轻医学生的身体劳累?",
+      "options": [
+        {
+          "key": "A",
+          "text": "长时间不休息"
+        },
+        {
+          "key": "B",
+          "text": "定期进行身体活动"
+        },
+        {
+          "key": "C",
+          "text": "忽视饮食健康"
+        },
+        {
+          "key": "D",
+          "text": "每天熬夜工作"
+        }
+      ],
+      "answer": "B",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-21",
+      "index": 21,
+      "type": "single",
+      "num": 21,
+      "unit": 1,
+      "unitName": "习题1 · 身心健康",
+      "unitFullName": "职业健康与医学生身心健康",
+      "sourceSet": 1,
+      "sourceNum": 21,
+      "sourceLabel": "习题1 #21",
+      "stem": "下列哪种行为有助于医学生缓解工作压力?",
+      "options": [
+        {
+          "key": "A",
+          "text": "避免休息"
+        },
+        {
+          "key": "B",
+          "text": "不与同学交流"
+        },
+        {
+          "key": "C",
+          "text": "寻求支持和建议"
+        },
+        {
+          "key": "D",
+          "text": "忽视身体健康问题"
+        }
+      ],
+      "answer": "C",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-22",
+      "index": 22,
+      "type": "single",
+      "num": 22,
+      "unit": 1,
+      "unitName": "习题1 · 身心健康",
+      "unitFullName": "职业健康与医学生身心健康",
+      "sourceSet": 1,
+      "sourceNum": 22,
+      "sourceLabel": "习题1 #22",
+      "stem": "以下哪种行为对缓解医学生的工作压力最为有效?",
+      "options": [
+        {
+          "key": "A",
+          "text": "不断加班"
+        },
+        {
+          "key": "B",
+          "text": "拒绝帮助"
+        },
+        {
+          "key": "C",
+          "text": "孤立自己"
+        },
+        {
+          "key": "D",
+          "text": "与同学合作"
+        }
+      ],
+      "answer": "D",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-23",
+      "index": 23,
+      "type": "single",
+      "num": 23,
+      "unit": 2,
+      "unitName": "习题2 · 安全伦理与能力",
+      "unitFullName": "劳动安全、医学伦理与职业能力",
+      "sourceSet": 2,
+      "sourceNum": 1,
+      "sourceLabel": "习题2 #1",
+      "stem": "下列哪种行为可能会导致医学生的心理压力增加?",
+      "options": [
+        {
+          "key": "A",
+          "text": "寻求支持和建议"
+        },
+        {
+          "key": "B",
+          "text": "积极解决问题"
+        },
+        {
+          "key": "C",
+          "text": "忽视个人情感"
+        },
+        {
+          "key": "D",
+          "text": "保持积极乐观的态度"
+        }
+      ],
+      "answer": "C",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-24",
+      "index": 24,
+      "type": "single",
+      "num": 24,
+      "unit": 2,
+      "unitName": "习题2 · 安全伦理与能力",
+      "unitFullName": "劳动安全、医学伦理与职业能力",
+      "sourceSet": 2,
+      "sourceNum": 2,
+      "sourceLabel": "习题2 #2",
+      "stem": "以下哪项措施对医学生维持良好的心理健康最有帮助?",
+      "options": [
+        {
+          "key": "A",
+          "text": "参加心理健康培训"
+        },
+        {
+          "key": "B",
+          "text": "不与同学互动"
+        },
+        {
+          "key": "C",
+          "text": "长时间独处"
+        },
+        {
+          "key": "D",
+          "text": "忽视个人情感"
+        }
+      ],
+      "answer": "A",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-25",
+      "index": 25,
+      "type": "single",
+      "num": 25,
+      "unit": 2,
+      "unitName": "习题2 · 安全伦理与能力",
+      "unitFullName": "劳动安全、医学伦理与职业能力",
+      "sourceSet": 2,
+      "sourceNum": 3,
+      "sourceLabel": "习题2 #3",
+      "stem": "对于医学生而言，哪种生活习惯有助于提高免疫力?",
+      "options": [
+        {
+          "key": "A",
+          "text": "长时间坐姿不动"
+        },
+        {
+          "key": "B",
+          "text": "规律的作息时间"
+        },
+        {
+          "key": "C",
+          "text": "频繁过度用眼"
+        },
+        {
+          "key": "D",
+          "text": "忽视饮食营养"
+        }
+      ],
+      "answer": "B",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-26",
+      "index": 26,
+      "type": "single",
+      "num": 26,
+      "unit": 2,
+      "unitName": "习题2 · 安全伦理与能力",
+      "unitFullName": "劳动安全、医学伦理与职业能力",
+      "sourceSet": 2,
+      "sourceNum": 4,
+      "sourceLabel": "习题2 #4",
+      "stem": "长时间使用电子设备可能导致的健康问题主要包括",
+      "options": [
+        {
+          "key": "A",
+          "text": "腹泻"
+        },
+        {
+          "key": "B",
+          "text": "心脏病"
+        },
+        {
+          "key": "C",
+          "text": "颈椎疼痛"
+        },
+        {
+          "key": "D",
+          "text": "头晕目眩"
+        }
+      ],
+      "answer": "C",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-27",
+      "index": 27,
+      "type": "single",
+      "num": 27,
+      "unit": 2,
+      "unitName": "习题2 · 安全伦理与能力",
+      "unitFullName": "劳动安全、医学伦理与职业能力",
+      "sourceSet": 2,
+      "sourceNum": 5,
+      "sourceLabel": "习题2 #5",
+      "stem": "哪种饮食习惯最有助于医学生维持良好的身体健康?",
+      "options": [
+        {
+          "key": "A",
+          "text": "经常食用高糖高脂食品"
+        },
+        {
+          "key": "B",
+          "text": "规律进食"
+        },
+        {
+          "key": "C",
+          "text": "忽视正餐"
+        },
+        {
+          "key": "D",
+          "text": "大量饮用碳酸饮料"
+        }
+      ],
+      "answer": "B",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-28",
+      "index": 28,
+      "type": "single",
+      "num": 28,
+      "unit": 2,
+      "unitName": "习题2 · 安全伦理与能力",
+      "unitFullName": "劳动安全、医学伦理与职业能力",
+      "sourceSet": 2,
+      "sourceNum": 6,
+      "sourceLabel": "习题2 #6",
+      "stem": "医学生长时间熬夜可能会导致的身体健康问题是:",
+      "options": [
+        {
+          "key": "A",
+          "text": "肌肉萎缩"
+        },
+        {
+          "key": "B",
+          "text": "免疫力下降"
+        },
+        {
+          "key": "C",
+          "text": "眼睛视力提高"
+        },
+        {
+          "key": "D",
+          "text": "心脏健康"
+        }
+      ],
+      "answer": "B",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-29",
+      "index": 29,
+      "type": "single",
+      "num": 29,
+      "unit": 2,
+      "unitName": "习题2 · 安全伦理与能力",
+      "unitFullName": "劳动安全、医学伦理与职业能力",
+      "sourceSet": 2,
+      "sourceNum": 7,
+      "sourceLabel": "习题2 #7",
+      "stem": "下列关于劳动维权法律意识不强表述错误的是(      )",
+      "options": [
+        {
+          "key": "A",
+          "text": "不敢维:缺乏维权的法治观念"
+        },
+        {
+          "key": "B",
+          "text": "不想维:缺乏维权的法律知识"
+        },
+        {
+          "key": "C",
+          "text": "不懂维:不了解维权的途径"
+        },
+        {
+          "key": "D",
+          "text": "不会维:维权能力有待提高"
+        }
+      ],
+      "answer": "B",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-30",
+      "index": 30,
+      "type": "single",
+      "num": 30,
+      "unit": 2,
+      "unitName": "习题2 · 安全伦理与能力",
+      "unitFullName": "劳动安全、医学伦理与职业能力",
+      "sourceSet": 2,
+      "sourceNum": 8,
+      "sourceLabel": "习题2 #8",
+      "stem": "下列关于尊重劳动成果，表述错误的是()",
+      "options": [
+        {
+          "key": "A",
+          "text": "尊重劳动成果不是对劳动毫无原则的神圣化"
+        },
+        {
+          "key": "B",
+          "text": "我们应当尊重创造性劳动，并不包括重复性劳动"
+        },
+        {
+          "key": "C",
+          "text": "医学生应当发自内心地尊重劳动者及其辛勤付出"
+        },
+        {
+          "key": "D",
+          "text": "无论体力劳动还是脑力劳动，都值得尊重和鼓励"
+        }
+      ],
+      "answer": "B",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-31",
+      "index": 31,
+      "type": "single",
+      "num": 31,
+      "unit": 2,
+      "unitName": "习题2 · 安全伦理与能力",
+      "unitFullName": "劳动安全、医学伦理与职业能力",
+      "sourceSet": 2,
+      "sourceNum": 9,
+      "sourceLabel": "习题2 #9",
+      "stem": "下列关于尊重自主原则，表述正确的是(      )",
+      "options": [
+        {
+          "key": "A",
+          "text": "尊重自主原则是来源于西方，并不适合中国国情"
+        },
+        {
+          "key": "B",
+          "text": "尊重自主原则是现代生物-心理-社会医学模式的必然要求和具体体现"
+        },
+        {
+          "key": "C",
+          "text": "是主动-被动型医患关系模式的现实要求"
+        },
+        {
+          "key": "D",
+          "text": "患者的自主权是绝对的，应尊重患者的一切需求"
+        }
+      ],
+      "answer": "B",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-32",
+      "index": 32,
+      "type": "single",
+      "num": 32,
+      "unit": 2,
+      "unitName": "习题2 · 安全伦理与能力",
+      "unitFullName": "劳动安全、医学伦理与职业能力",
+      "sourceSet": 2,
+      "sourceNum": 10,
+      "sourceLabel": "习题2 #10",
+      "stem": "下列关于有利原则，表述正确的是(      )",
+      "options": [
+        {
+          "key": "A",
+          "text": "有利原则要求医学劳动行为的动机有利于患者，并不包含结果"
+        },
+        {
+          "key": "B",
+          "text": "有利原则要求医学劳动行为的结果有利于患者，并不包含动机"
+        },
+        {
+          "key": "C",
+          "text": "有利原则是指医学劳动行为的动机和结果均应有利于患者"
+        },
+        {
+          "key": "D",
+          "text": "当医学劳动行为的结果有利于医院，可以不有利于患者"
+        }
+      ],
+      "answer": "C",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-33",
+      "index": 33,
+      "type": "single",
+      "num": 33,
+      "unit": 2,
+      "unitName": "习题2 · 安全伦理与能力",
+      "unitFullName": "劳动安全、医学伦理与职业能力",
+      "sourceSet": 2,
+      "sourceNum": 11,
+      "sourceLabel": "习题2 #11",
+      "stem": "下列关于不伤害原则，表述正确的是(      )",
+      "options": [
+        {
+          "key": "A",
+          "text": "不伤害原则是指任何情况下都不能伤害患者的身体"
+        },
+        {
+          "key": "B",
+          "text": "不伤害原则既包括不伤害患者的身体，也包括患者精神上不受伤害"
+        },
+        {
+          "key": "C",
+          "text": "不伤害原则并非医学伦理原则"
+        },
+        {
+          "key": "D",
+          "text": "不伤害原则要求医学行为的结果应避免伤害患者，并不包含动机"
+        }
+      ],
+      "answer": "B",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-34",
+      "index": 34,
+      "type": "single",
+      "num": 34,
+      "unit": 2,
+      "unitName": "习题2 · 安全伦理与能力",
+      "unitFullName": "劳动安全、医学伦理与职业能力",
+      "sourceSet": 2,
+      "sourceNum": 12,
+      "sourceLabel": "习题2 #12",
+      "stem": "下列关于公正原则，表述正确的是(      )",
+      "options": [
+        {
+          "key": "A",
+          "text": "公正是指所有的医疗资源都应平均分配"
+        },
+        {
+          "key": "B",
+          "text": "医患交往公正是指在医疗服务中要平等待患，一视同仁"
+        },
+        {
+          "key": "C",
+          "text": "形式公正要求相同的人同样对待，不同的人也同样对待"
+        },
+        {
+          "key": "D",
+          "text": "内容公正则要求同等分配，不考虑年龄、贡献和社会价值"
+        }
+      ],
+      "answer": "B",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-35",
+      "index": 35,
+      "type": "single",
+      "num": 35,
+      "unit": 2,
+      "unitName": "习题2 · 安全伦理与能力",
+      "unitFullName": "劳动安全、医学伦理与职业能力",
+      "sourceSet": 2,
+      "sourceNum": 13,
+      "sourceLabel": "习题2 #13",
+      "stem": "医学创新是医学生劳动创新的重要组成部分，遵循的首要原则是(      )",
+      "options": [
+        {
+          "key": "A",
+          "text": "医学目的原则"
+        },
+        {
+          "key": "B",
+          "text": "维护受试者利益原则"
+        },
+        {
+          "key": "C",
+          "text": "知情同意原则"
+        },
+        {
+          "key": "D",
+          "text": "伦理监督原则"
+        }
+      ],
+      "answer": "A",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-36",
+      "index": 36,
+      "type": "single",
+      "num": 36,
+      "unit": 2,
+      "unitName": "习题2 · 安全伦理与能力",
+      "unitFullName": "劳动安全、医学伦理与职业能力",
+      "sourceSet": 2,
+      "sourceNum": 14,
+      "sourceLabel": "习题2 #14",
+      "stem": "医生眼中不仅要看见“病”，更要看见“人”，强调了医学职业能力的特征是",
+      "options": [
+        {
+          "key": "A",
+          "text": "实践性"
+        },
+        {
+          "key": "B",
+          "text": "整体性"
+        },
+        {
+          "key": "C",
+          "text": "发展性"
+        },
+        {
+          "key": "D",
+          "text": "可评价性"
+        }
+      ],
+      "answer": "B",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-37",
+      "index": 37,
+      "type": "single",
+      "num": 37,
+      "unit": 2,
+      "unitName": "习题2 · 安全伦理与能力",
+      "unitFullName": "劳动安全、医学伦理与职业能力",
+      "sourceSet": 2,
+      "sourceNum": 15,
+      "sourceLabel": "习题2 #15",
+      "stem": "通过问答题评价学生的医学职业能力是",
+      "options": [
+        {
+          "key": "A",
+          "text": "完成定向性任务的能力"
+        },
+        {
+          "key": "B",
+          "text": "完成程序化任务的能力"
+        },
+        {
+          "key": "C",
+          "text": "处理蕴含问题特殊任务的能力"
+        },
+        {
+          "key": "D",
+          "text": "完成不可预见的未知任务的能力"
+        }
+      ],
+      "answer": "A",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-38",
+      "index": 38,
+      "type": "single",
+      "num": 38,
+      "unit": 2,
+      "unitName": "习题2 · 安全伦理与能力",
+      "unitFullName": "劳动安全、医学伦理与职业能力",
+      "sourceSet": 2,
+      "sourceNum": 16,
+      "sourceLabel": "习题2 #16",
+      "stem": "医学生从事临床诊疗活动体现的医学职业能力特征是",
+      "options": [
+        {
+          "key": "A",
+          "text": "整体性"
+        },
+        {
+          "key": "B",
+          "text": "实践性"
+        },
+        {
+          "key": "C",
+          "text": "发展性"
+        },
+        {
+          "key": "D",
+          "text": "可评价性"
+        }
+      ],
+      "answer": "B",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-39",
+      "index": 39,
+      "type": "single",
+      "num": 39,
+      "unit": 2,
+      "unitName": "习题2 · 安全伦理与能力",
+      "unitFullName": "劳动安全、医学伦理与职业能力",
+      "sourceSet": 2,
+      "sourceNum": 17,
+      "sourceLabel": "习题2 #17",
+      "stem": "接诊标准化患者评价学生的医学职业能力是",
+      "options": [
+        {
+          "key": "A",
+          "text": "完成定向性任务的能力"
+        },
+        {
+          "key": "B",
+          "text": "完成程序化任务的能力"
+        },
+        {
+          "key": "C",
+          "text": "处理蕴含问题特殊任务的能力"
+        },
+        {
+          "key": "D",
+          "text": "完成不可预见的未知任务的能力"
+        }
+      ],
+      "answer": "C",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-40",
+      "index": 40,
+      "type": "single",
+      "num": 40,
+      "unit": 3,
+      "unitName": "习题3 · 能力法律与劳动观",
+      "unitFullName": "医学职业能力、法律保障与劳动观",
+      "sourceSet": 3,
+      "sourceNum": 1,
+      "sourceLabel": "习题3 #1",
+      "stem": "医疗记录评价学生的医学职业能力是",
+      "options": [
+        {
+          "key": "A",
+          "text": "完成定向性任务的能力"
+        },
+        {
+          "key": "B",
+          "text": "完成程序化任务的能力"
+        },
+        {
+          "key": "C",
+          "text": "处理蕴含问题特殊任务的能力"
+        },
+        {
+          "key": "D",
+          "text": "完成不可预见的未知任务的能力"
+        }
+      ],
+      "answer": "D",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-41",
+      "index": 41,
+      "type": "single",
+      "num": 41,
+      "unit": 3,
+      "unitName": "习题3 · 能力法律与劳动观",
+      "unitFullName": "医学职业能力、法律保障与劳动观",
+      "sourceSet": 3,
+      "sourceNum": 2,
+      "sourceLabel": "习题3 #2",
+      "stem": "当疾病谱在变化时需要展现的医学职业能力特征是",
+      "options": [
+        {
+          "key": "A",
+          "text": "整体性"
+        },
+        {
+          "key": "B",
+          "text": "实践性"
+        },
+        {
+          "key": "C",
+          "text": "发展性"
+        },
+        {
+          "key": "D",
+          "text": "可评价性"
+        }
+      ],
+      "answer": "B",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-42",
+      "index": 42,
+      "type": "single",
+      "num": 42,
+      "unit": 3,
+      "unitName": "习题3 · 能力法律与劳动观",
+      "unitFullName": "医学职业能力、法律保障与劳动观",
+      "sourceSet": 3,
+      "sourceNum": 3,
+      "sourceLabel": "习题3 #3",
+      "stem": "心肺复苏等技能测试的医学职业能力维度是",
+      "options": [
+        {
+          "key": "A",
+          "text": "知识"
+        },
+        {
+          "key": "B",
+          "text": "技能"
+        },
+        {
+          "key": "C",
+          "text": "态度"
+        },
+        {
+          "key": "D",
+          "text": "目标"
+        }
+      ],
+      "answer": "B",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-43",
+      "index": 43,
+      "type": "single",
+      "num": 43,
+      "unit": 3,
+      "unitName": "习题3 · 能力法律与劳动观",
+      "unitFullName": "医学职业能力、法律保障与劳动观",
+      "sourceSet": 3,
+      "sourceNum": 4,
+      "sourceLabel": "习题3 #4",
+      "stem": "临床试验是医学科学发展和医疗技术突破必不可少的步骤，展现的医学职业能力特征是",
+      "options": [
+        {
+          "key": "A",
+          "text": "整体性"
+        },
+        {
+          "key": "B",
+          "text": "实践性"
+        },
+        {
+          "key": "C",
+          "text": "发展性"
+        },
+        {
+          "key": "D",
+          "text": "可评价性"
+        }
+      ],
+      "answer": "B",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-44",
+      "index": 44,
+      "type": "single",
+      "num": 44,
+      "unit": 3,
+      "unitName": "习题3 · 能力法律与劳动观",
+      "unitFullName": "医学职业能力、法律保障与劳动观",
+      "sourceSet": 3,
+      "sourceNum": 5,
+      "sourceLabel": "习题3 #5",
+      "stem": "选择题、问答题等测试的医学职业能力维度是",
+      "options": [
+        {
+          "key": "A",
+          "text": "知识"
+        },
+        {
+          "key": "B",
+          "text": "技能"
+        },
+        {
+          "key": "C",
+          "text": "态度"
+        },
+        {
+          "key": "D",
+          "text": "目标"
+        }
+      ],
+      "answer": "A",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-45",
+      "index": 45,
+      "type": "single",
+      "num": 45,
+      "unit": 3,
+      "unitName": "习题3 · 能力法律与劳动观",
+      "unitFullName": "医学职业能力、法律保障与劳动观",
+      "sourceSet": 3,
+      "sourceNum": 6,
+      "sourceLabel": "习题3 #6",
+      "stem": "模拟诊疗医患沟通测试的医学职业能力维度是",
+      "options": [
+        {
+          "key": "A",
+          "text": "知识"
+        },
+        {
+          "key": "B",
+          "text": "技能"
+        },
+        {
+          "key": "C",
+          "text": "态度"
+        },
+        {
+          "key": "D",
+          "text": "目标"
+        }
+      ],
+      "answer": "C",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-46",
+      "index": 46,
+      "type": "single",
+      "num": 46,
+      "unit": 3,
+      "unitName": "习题3 · 能力法律与劳动观",
+      "unitFullName": "医学职业能力、法律保障与劳动观",
+      "sourceSet": 3,
+      "sourceNum": 7,
+      "sourceLabel": "习题3 #7",
+      "stem": "加强医学生临床技能训练的原因是",
+      "options": [
+        {
+          "key": "A",
+          "text": "知识在专业劳动实践中内化"
+        },
+        {
+          "key": "B",
+          "text": "医学技能通过实践训练纯熟"
+        },
+        {
+          "key": "C",
+          "text": "职业道德在健康服务中扎根"
+        },
+        {
+          "key": "D",
+          "text": "心理素质通过劳动实践强化"
+        }
+      ],
+      "answer": "B",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-47",
+      "index": 47,
+      "type": "single",
+      "num": 47,
+      "unit": 3,
+      "unitName": "习题3 · 能力法律与劳动观",
+      "unitFullName": "医学职业能力、法律保障与劳动观",
+      "sourceSet": 3,
+      "sourceNum": 8,
+      "sourceLabel": "习题3 #8",
+      "stem": "“有术先有仁”强调的是",
+      "options": [
+        {
+          "key": "A",
+          "text": "知识在专业劳动实践中内化"
+        },
+        {
+          "key": "B",
+          "text": "医学技能通过实践训练纯熟"
+        },
+        {
+          "key": "C",
+          "text": "职业道德在健康服务中扎根"
+        },
+        {
+          "key": "D",
+          "text": "心理素质通过劳动实践强化"
+        }
+      ],
+      "answer": "C",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-48",
+      "index": 48,
+      "type": "single",
+      "num": 48,
+      "unit": 3,
+      "unitName": "习题3 · 能力法律与劳动观",
+      "unitFullName": "医学职业能力、法律保障与劳动观",
+      "sourceSet": 3,
+      "sourceNum": 9,
+      "sourceLabel": "习题3 #9",
+      "stem": "通过模拟诊疗训练自信心是展现",
+      "options": [
+        {
+          "key": "A",
+          "text": "知识在专业劳动实践中内化"
+        },
+        {
+          "key": "B",
+          "text": "医学技能通过实践训练纯熟"
+        },
+        {
+          "key": "C",
+          "text": "职业道德在健康服务中扎根"
+        },
+        {
+          "key": "D",
+          "text": "心理素质通过劳动实践强化"
+        }
+      ],
+      "answer": "B",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-49",
+      "index": 49,
+      "type": "single",
+      "num": 49,
+      "unit": 3,
+      "unitName": "习题3 · 能力法律与劳动观",
+      "unitFullName": "医学职业能力、法律保障与劳动观",
+      "sourceSet": 3,
+      "sourceNum": 10,
+      "sourceLabel": "习题3 #10",
+      "stem": "为改善医学生“理论多、实践少 ”的问题，需要",
+      "options": [
+        {
+          "key": "A",
+          "text": "知识在专业劳动实践中内化"
+        },
+        {
+          "key": "B",
+          "text": "医学技能通过实践训练纯熟"
+        },
+        {
+          "key": "C",
+          "text": "职业道德在健康服务中扎根"
+        },
+        {
+          "key": "D",
+          "text": "心理素质通过劳动实践强化"
+        }
+      ],
+      "answer": "A",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-50",
+      "index": 50,
+      "type": "single",
+      "num": 50,
+      "unit": 3,
+      "unitName": "习题3 · 能力法律与劳动观",
+      "unitFullName": "医学职业能力、法律保障与劳动观",
+      "sourceSet": 3,
+      "sourceNum": 11,
+      "sourceLabel": "习题3 #11",
+      "stem": "通过“医学模拟教学”、“床旁教学”等方式，提高学生医患沟通的能力，体现的是",
+      "options": [
+        {
+          "key": "A",
+          "text": "知识在专业劳动实践中内化"
+        },
+        {
+          "key": "B",
+          "text": "医学技能通过实践训练纯熟"
+        },
+        {
+          "key": "C",
+          "text": "职业道德在健康服务中扎根"
+        },
+        {
+          "key": "D",
+          "text": "心理素质通过劳动实践强化"
+        }
+      ],
+      "answer": "B",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-51",
+      "index": 51,
+      "type": "single",
+      "num": 51,
+      "unit": 3,
+      "unitName": "习题3 · 能力法律与劳动观",
+      "unitFullName": "医学职业能力、法律保障与劳动观",
+      "sourceSet": 3,
+      "sourceNum": 12,
+      "sourceLabel": "习题3 #12",
+      "stem": "在医学实践中发现，所学的医学知识与临床实践存在差距。此时需要重视的是",
+      "options": [
+        {
+          "key": "A",
+          "text": "知识在专业劳动实践中内化"
+        },
+        {
+          "key": "B",
+          "text": "医学技能通过实践训练纯熟"
+        },
+        {
+          "key": "C",
+          "text": "职业道德在健康服务中扎根"
+        },
+        {
+          "key": "D",
+          "text": "心理素质通过劳动实践强化"
+        }
+      ],
+      "answer": "A",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-52",
+      "index": 52,
+      "type": "single",
+      "num": 52,
+      "unit": 3,
+      "unitName": "习题3 · 能力法律与劳动观",
+      "unitFullName": "医学职业能力、法律保障与劳动观",
+      "sourceSet": 3,
+      "sourceNum": 13,
+      "sourceLabel": "习题3 #13",
+      "stem": "到人群现场开展流行病学调查，体现的专业技能的是",
+      "options": [
+        {
+          "key": "A",
+          "text": "实际操作能力"
+        },
+        {
+          "key": "B",
+          "text": "分析及解决问题的能力"
+        },
+        {
+          "key": "C",
+          "text": "团队合作能力"
+        },
+        {
+          "key": "D",
+          "text": "沟通交流能力"
+        }
+      ],
+      "answer": "A",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-53",
+      "index": 53,
+      "type": "single",
+      "num": 53,
+      "unit": 3,
+      "unitName": "习题3 · 能力法律与劳动观",
+      "unitFullName": "医学职业能力、法律保障与劳动观",
+      "sourceSet": 3,
+      "sourceNum": 14,
+      "sourceLabel": "习题3 #14",
+      "stem": "医学生的下列行为体现了自愿原则        ()",
+      "options": [
+        {
+          "key": "A",
+          "text": "医学生不想签合同就不签合同"
+        },
+        {
+          "key": "B",
+          "text": "不想做实验就不做实验"
+        },
+        {
+          "key": "C",
+          "text": "不想听课就不去教室听课"
+        },
+        {
+          "key": "D",
+          "text": "不想交作业就不交作业"
+        }
+      ],
+      "answer": "A",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-54",
+      "index": 54,
+      "type": "single",
+      "num": 54,
+      "unit": 3,
+      "unitName": "习题3 · 能力法律与劳动观",
+      "unitFullName": "医学职业能力、法律保障与劳动观",
+      "sourceSet": 3,
+      "sourceNum": 15,
+      "sourceLabel": "习题3 #15",
+      "stem": "下列不属于民法保护的民事权利是()",
+      "options": [
+        {
+          "key": "A",
+          "text": "健康权"
+        },
+        {
+          "key": "B",
+          "text": "著作权"
+        },
+        {
+          "key": "C",
+          "text": "环境权"
+        },
+        {
+          "key": "D",
+          "text": "婚姻自主权"
+        }
+      ],
+      "answer": "C",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-55",
+      "index": 55,
+      "type": "single",
+      "num": 55,
+      "unit": 3,
+      "unitName": "习题3 · 能力法律与劳动观",
+      "unitFullName": "医学职业能力、法律保障与劳动观",
+      "sourceSet": 3,
+      "sourceNum": 16,
+      "sourceLabel": "习题3 #16",
+      "stem": "不属于民事权利的是()",
+      "options": [
+        {
+          "key": "A",
+          "text": "物权"
+        },
+        {
+          "key": "B",
+          "text": "人身权"
+        },
+        {
+          "key": "C",
+          "text": "债权"
+        },
+        {
+          "key": "D",
+          "text": "选举权"
+        }
+      ],
+      "answer": "D",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-56",
+      "index": 56,
+      "type": "single",
+      "num": 56,
+      "unit": 3,
+      "unitName": "习题3 · 能力法律与劳动观",
+      "unitFullName": "医学职业能力、法律保障与劳动观",
+      "sourceSet": 3,
+      "sourceNum": 17,
+      "sourceLabel": "习题3 #17",
+      "stem": "下列选项中,不属于我国民法规定的承担民事责任方式的是()",
+      "options": [
+        {
+          "key": "A",
+          "text": "继续履行"
+        },
+        {
+          "key": "B",
+          "text": "赔礼道歉"
+        },
+        {
+          "key": "C",
+          "text": "罚款"
+        },
+        {
+          "key": "D",
+          "text": "消除危险"
+        }
+      ],
+      "answer": "C",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-57",
+      "index": 57,
+      "type": "single",
+      "num": 57,
+      "unit": 3,
+      "unitName": "习题3 · 能力法律与劳动观",
+      "unitFullName": "医学职业能力、法律保障与劳动观",
+      "sourceSet": 3,
+      "sourceNum": 18,
+      "sourceLabel": "习题3 #18",
+      "stem": "关于违约责任,下列说法正确的是()",
+      "options": [
+        {
+          "key": "A",
+          "text": "在缔约过程中产生"
+        },
+        {
+          "key": "B",
+          "text": "以违反合同义务为前提"
+        },
+        {
+          "key": "C",
+          "text": "归责原则是过错责任原则"
+        },
+        {
+          "key": "D",
+          "text": "任何时候都不可请求精神损害赔偿"
+        }
+      ],
+      "answer": "B",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-58",
+      "index": 58,
+      "type": "single",
+      "num": 58,
+      "unit": 3,
+      "unitName": "习题3 · 能力法律与劳动观",
+      "unitFullName": "医学职业能力、法律保障与劳动观",
+      "sourceSet": 3,
+      "sourceNum": 19,
+      "sourceLabel": "习题3 #19",
+      "stem": "有关医学生参加临床实践活动的权益保障，说法错误的是()",
+      "options": [
+        {
+          "key": "A",
+          "text": "任何时候都不可能有薪酬"
+        },
+        {
+          "key": "B",
+          "text": "休息休假权"
+        },
+        {
+          "key": "C",
+          "text": "临床实践保障权"
+        },
+        {
+          "key": "D",
+          "text": "人格权"
+        }
+      ],
+      "answer": "A",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-59",
+      "index": 59,
+      "type": "single",
+      "num": 59,
+      "unit": 3,
+      "unitName": "习题3 · 能力法律与劳动观",
+      "unitFullName": "医学职业能力、法律保障与劳动观",
+      "sourceSet": 3,
+      "sourceNum": 20,
+      "sourceLabel": "习题3 #20",
+      "stem": "就医学生临床实践活动涉及的规范要求，以下说法正确的是(  )",
+      "options": [
+        {
+          "key": "A",
+          "text": "可以独立进行医学诊查"
+        },
+        {
+          "key": "B",
+          "text": "可以独立进行疾病调查"
+        },
+        {
+          "key": "C",
+          "text": "可以独立选择合理的保健方案"
+        },
+        {
+          "key": "D",
+          "text": "应当尊重患者的知情同意权"
+        }
+      ],
+      "answer": "D",
+      "tip": "原题括号内已印有 D。\n原题干括号内误印有 D，刷题时已隐藏。",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-60",
+      "index": 60,
+      "type": "single",
+      "num": 60,
+      "unit": 3,
+      "unitName": "习题3 · 能力法律与劳动观",
+      "unitFullName": "医学职业能力、法律保障与劳动观",
+      "sourceSet": 3,
+      "sourceNum": 21,
+      "sourceLabel": "习题3 #21",
+      "stem": "医学生参加临床实践活动涉及的注意事项，说法错误的是()",
+      "options": [
+        {
+          "key": "A",
+          "text": "遵循临床诊疗指南"
+        },
+        {
+          "key": "B",
+          "text": "遵守临床技术操作规范"
+        },
+        {
+          "key": "C",
+          "text": "遵守医学伦理规范"
+        },
+        {
+          "key": "D",
+          "text": "满足患者的一切要求"
+        }
+      ],
+      "answer": "D",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-61",
+      "index": 61,
+      "type": "single",
+      "num": 61,
+      "unit": 3,
+      "unitName": "习题3 · 能力法律与劳动观",
+      "unitFullName": "医学职业能力、法律保障与劳动观",
+      "sourceSet": 3,
+      "sourceNum": 22,
+      "sourceLabel": "习题3 #22",
+      "stem": "在实践活动中有下列情形之一的，医学生不需要向带教执业医师、所在医疗卫生机构或者有关部门、机构报告:()",
+      "options": [
+        {
+          "key": "A",
+          "text": "发现传染病"
+        },
+        {
+          "key": "B",
+          "text": "发现医疗事故"
+        },
+        {
+          "key": "C",
+          "text": "发现患者离婚了"
+        },
+        {
+          "key": "D",
+          "text": "发现药品有关的不良反应"
+        }
+      ],
+      "answer": "C",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-62",
+      "index": 62,
+      "type": "single",
+      "num": 62,
+      "unit": 3,
+      "unitName": "习题3 · 能力法律与劳动观",
+      "unitFullName": "医学职业能力、法律保障与劳动观",
+      "sourceSet": 3,
+      "sourceNum": 23,
+      "sourceLabel": "习题3 #23",
+      "stem": "有关医学生临床实践活动违法涉及的法律责任，说法正确的是()",
+      "options": [
+        {
+          "key": "A",
+          "text": "医学生的任何行为都不承担医疗事故责任"
+        },
+        {
+          "key": "B",
+          "text": "医学生的任何行为都不承担医疗损害责任"
+        },
+        {
+          "key": "C",
+          "text": "医学生的任何临床诊疗活动，不利后果都是由医院承担"
+        },
+        {
+          "key": "D",
+          "text": "医学生在临床带教教师和指导下参与的医学教育临床实践活动具有合法性"
+        }
+      ],
+      "answer": "D",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-63",
+      "index": 63,
+      "type": "single",
+      "num": 63,
+      "unit": 3,
+      "unitName": "习题3 · 能力法律与劳动观",
+      "unitFullName": "医学职业能力、法律保障与劳动观",
+      "sourceSet": 3,
+      "sourceNum": 24,
+      "sourceLabel": "习题3 #24",
+      "stem": "用人单位()，劳动者可以立即解除劳动合同，不需事先告知用人单位。",
+      "options": [
+        {
+          "key": "A",
+          "text": "未按照劳动合同约定提供劳动保护或者劳动条件的"
+        },
+        {
+          "key": "B",
+          "text": "未及时足额支付劳动报酬的"
+        },
+        {
+          "key": "C",
+          "text": "以暴力、威胁或者非法限制人身自由的手段强迫劳动者劳动的"
+        },
+        {
+          "key": "D",
+          "text": "规章制度违反法律、法规的规定，损害劳动者权益的"
+        }
+      ],
+      "answer": "C",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-64",
+      "index": 64,
+      "type": "single",
+      "num": 64,
+      "unit": 3,
+      "unitName": "习题3 · 能力法律与劳动观",
+      "unitFullName": "医学职业能力、法律保障与劳动观",
+      "sourceSet": 3,
+      "sourceNum": 25,
+      "sourceLabel": "习题3 #25",
+      "stem": "订立劳动合同，应当遵守合法、()、平等自愿、协商一致、诚实信用原则。",
+      "options": [
+        {
+          "key": "A",
+          "text": "公道"
+        },
+        {
+          "key": "B",
+          "text": "公认"
+        },
+        {
+          "key": "C",
+          "text": "公开"
+        },
+        {
+          "key": "D",
+          "text": "公平"
+        }
+      ],
+      "answer": "D",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-65",
+      "index": 65,
+      "type": "single",
+      "num": 65,
+      "unit": 3,
+      "unitName": "习题3 · 能力法律与劳动观",
+      "unitFullName": "医学职业能力、法律保障与劳动观",
+      "sourceSet": 3,
+      "sourceNum": 26,
+      "sourceLabel": "习题3 #26",
+      "stem": "用人单位招用劳动者，()扣押劳动者的居民身份证和其他证件，不得要求劳动者提供担保或者以其他名义向劳动者收取财物。",
+      "options": [
+        {
+          "key": "A",
+          "text": "可以"
+        },
+        {
+          "key": "B",
+          "text": "不应"
+        },
+        {
+          "key": "C",
+          "text": "应当"
+        },
+        {
+          "key": "D",
+          "text": "不得"
+        }
+      ],
+      "answer": "D",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-66",
+      "index": 66,
+      "type": "single",
+      "num": 66,
+      "unit": 3,
+      "unitName": "习题3 · 能力法律与劳动观",
+      "unitFullName": "医学职业能力、法律保障与劳动观",
+      "sourceSet": 3,
+      "sourceNum": 27,
+      "sourceLabel": "习题3 #27",
+      "stem": "《劳动合同法》规定，建立劳动关系，()订立书面劳动合同。",
+      "options": [
+        {
+          "key": "A",
+          "text": "可以"
+        },
+        {
+          "key": "B",
+          "text": "应当"
+        },
+        {
+          "key": "C",
+          "text": "需要"
+        },
+        {
+          "key": "D",
+          "text": "无须"
+        }
+      ],
+      "answer": "B",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-67",
+      "index": 67,
+      "type": "single",
+      "num": 67,
+      "unit": 3,
+      "unitName": "习题3 · 能力法律与劳动观",
+      "unitFullName": "医学职业能力、法律保障与劳动观",
+      "sourceSet": 3,
+      "sourceNum": 28,
+      "sourceLabel": "习题3 #28",
+      "stem": "以下属于劳动合同必备条款的是()",
+      "options": [
+        {
+          "key": "A",
+          "text": "劳动报酬"
+        },
+        {
+          "key": "B",
+          "text": "试用期"
+        },
+        {
+          "key": "C",
+          "text": "保守商业秘密"
+        },
+        {
+          "key": "D",
+          "text": "福利待遇"
+        }
+      ],
+      "answer": "A",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-68",
+      "index": 68,
+      "type": "single",
+      "num": 68,
+      "unit": 3,
+      "unitName": "习题3 · 能力法律与劳动观",
+      "unitFullName": "医学职业能力、法律保障与劳动观",
+      "sourceSet": 3,
+      "sourceNum": 29,
+      "sourceLabel": "习题3 #29",
+      "stem": "劳动者拒绝用人单位管理人员违章指挥、强令冒险作业的，()违反劳动合同。",
+      "options": [
+        {
+          "key": "A",
+          "text": "视为"
+        },
+        {
+          "key": "B",
+          "text": "有时视为"
+        },
+        {
+          "key": "C",
+          "text": "不视为"
+        },
+        {
+          "key": "D",
+          "text": "部分视为"
+        }
+      ],
+      "answer": "C",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-69",
+      "index": 69,
+      "type": "single",
+      "num": 69,
+      "unit": 3,
+      "unitName": "习题3 · 能力法律与劳动观",
+      "unitFullName": "医学职业能力、法律保障与劳动观",
+      "sourceSet": 3,
+      "sourceNum": 30,
+      "sourceLabel": "习题3 #30",
+      "stem": "劳动者()，用人单位不可以解除劳动合同。",
+      "options": [
+        {
+          "key": "A",
+          "text": "在试用期间被证明不符合录用条件的"
+        },
+        {
+          "key": "B",
+          "text": "患病或非因工负伤，在规定的医疗期内的"
+        },
+        {
+          "key": "C",
+          "text": "严重违反用人单位的规章制度的"
+        },
+        {
+          "key": "D",
+          "text": "被依法追究刑事责任的"
+        }
+      ],
+      "answer": "B",
+      "tip": "《劳动合同法》第 42 条列明不得依第 40、41 条解除的情形。",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-70",
+      "index": 70,
+      "type": "single",
+      "num": 70,
+      "unit": 3,
+      "unitName": "习题3 · 能力法律与劳动观",
+      "unitFullName": "医学职业能力、法律保障与劳动观",
+      "sourceSet": 3,
+      "sourceNum": 31,
+      "sourceLabel": "习题3 #31",
+      "stem": "以下哪种思想反映了艰苦劳动不仅有助于社会发展，而且对于个人的身体、思想和道德发展也具有积极影响。",
+      "options": [
+        {
+          "key": "A",
+          "text": "君子之处世也，甘恶衣粗食，甘艰苦劳动，斯可以无失矣"
+        },
+        {
+          "key": "B",
+          "text": "民生在勤，勤则不匮"
+        },
+        {
+          "key": "C",
+          "text": "赖其力者生，不赖其力者不生"
+        },
+        {
+          "key": "D",
+          "text": "劳心者治人，劳力者治于人"
+        }
+      ],
+      "answer": "A",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-71",
+      "index": 71,
+      "type": "single",
+      "num": 71,
+      "unit": 3,
+      "unitName": "习题3 · 能力法律与劳动观",
+      "unitFullName": "医学职业能力、法律保障与劳动观",
+      "sourceSet": 3,
+      "sourceNum": 32,
+      "sourceLabel": "习题3 #32",
+      "stem": "到了近代，韦伯则将劳动视为荣耀上帝的天职，这一变化内在地反映了( )",
+      "options": [
+        {
+          "key": "A",
+          "text": "理论思考比生产劳动要更高级"
+        },
+        {
+          "key": "B",
+          "text": "劳动力水平的进步必然立即带来社会的发展与进步"
+        },
+        {
+          "key": "C",
+          "text": "理论沉思也是一种劳动"
+        },
+        {
+          "key": "D",
+          "text": "劳动决定和制约着社会结构，影响着社会意识"
+        }
+      ],
+      "answer": "D",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-72",
+      "index": 72,
+      "type": "single",
+      "num": 72,
+      "unit": 3,
+      "unitName": "习题3 · 能力法律与劳动观",
+      "unitFullName": "医学职业能力、法律保障与劳动观",
+      "sourceSet": 3,
+      "sourceNum": 33,
+      "sourceLabel": "习题3 #33",
+      "stem": "习近平总书记在全国教育大会上指出，“要在学生中弘扬劳动精神,教育引导学生崇尚劳动、尊重劳动,懂得劳动最光荣、劳动最崇高、劳动最伟大、劳动最美丽的道理，长大后能够( )。”",
+      "options": [
+        {
+          "key": "A",
+          "text": "诚实劳动、辛勤劳动、智慧劳动"
+        },
+        {
+          "key": "B",
+          "text": "诚实劳动、辛勤劳动、创造性劳动"
+        },
+        {
+          "key": "C",
+          "text": "诚实劳动、积极劳动、创造性劳动"
+        },
+        {
+          "key": "D",
+          "text": "诚实劳动、积极劳动、智慧劳动"
+        }
+      ],
+      "answer": "B",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-73",
+      "index": 73,
+      "type": "single",
+      "num": 73,
+      "unit": 3,
+      "unitName": "习题3 · 能力法律与劳动观",
+      "unitFullName": "医学职业能力、法律保障与劳动观",
+      "sourceSet": 3,
+      "sourceNum": 34,
+      "sourceLabel": "习题3 #34",
+      "stem": "马克思主义劳动价值论的核心观点是()。",
+      "options": [
+        {
+          "key": "A",
+          "text": "劳动是使用价值的惟一源泉"
+        },
+        {
+          "key": "B",
+          "text": "劳动是物质财富的惟一源泉"
+        },
+        {
+          "key": "C",
+          "text": "劳动是价值创造的惟一源泉"
+        },
+        {
+          "key": "D",
+          "text": "劳动的惟一目的是获得剩余价值"
+        }
+      ],
+      "answer": "C",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-74",
+      "index": 74,
+      "type": "single",
+      "num": 74,
+      "unit": 3,
+      "unitName": "习题3 · 能力法律与劳动观",
+      "unitFullName": "医学职业能力、法律保障与劳动观",
+      "sourceSet": 3,
+      "sourceNum": 35,
+      "sourceLabel": "习题3 #35",
+      "stem": "马克思在劳动价值论中提出了“对象化劳动”的概念，“对象化劳动”又被成为()。",
+      "options": [
+        {
+          "key": "A",
+          "text": "自主劳动"
+        },
+        {
+          "key": "B",
+          "text": "异化劳动"
+        },
+        {
+          "key": "C",
+          "text": "“活”劳动"
+        },
+        {
+          "key": "D",
+          "text": "“死”劳动"
+        }
+      ],
+      "answer": "D",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-75",
+      "index": 75,
+      "type": "single",
+      "num": 75,
+      "unit": 3,
+      "unitName": "习题3 · 能力法律与劳动观",
+      "unitFullName": "医学职业能力、法律保障与劳动观",
+      "sourceSet": 3,
+      "sourceNum": 36,
+      "sourceLabel": "习题3 #36",
+      "stem": "马克思的劳动解放理论包含着自然和____两个层面。()",
+      "options": [
+        {
+          "key": "A",
+          "text": "社会"
+        },
+        {
+          "key": "B",
+          "text": "生产"
+        },
+        {
+          "key": "C",
+          "text": "历史"
+        },
+        {
+          "key": "D",
+          "text": "精神"
+        }
+      ],
+      "answer": "A",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-76",
+      "index": 76,
+      "type": "single",
+      "num": 76,
+      "unit": 3,
+      "unitName": "习题3 · 能力法律与劳动观",
+      "unitFullName": "医学职业能力、法律保障与劳动观",
+      "sourceSet": 3,
+      "sourceNum": 37,
+      "sourceLabel": "习题3 #37",
+      "stem": "人的本质，是通过人在____中自由自觉的活动，即劳动来体现的。()",
+      "options": [
+        {
+          "key": "A",
+          "text": "生产"
+        },
+        {
+          "key": "B",
+          "text": "社会"
+        },
+        {
+          "key": "C",
+          "text": "生活"
+        },
+        {
+          "key": "D",
+          "text": "自然"
+        }
+      ],
+      "answer": "B",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-77",
+      "index": 77,
+      "type": "single",
+      "num": 77,
+      "unit": 3,
+      "unitName": "习题3 · 能力法律与劳动观",
+      "unitFullName": "医学职业能力、法律保障与劳动观",
+      "sourceSet": 3,
+      "sourceNum": 38,
+      "sourceLabel": "习题3 #38",
+      "stem": "马克思在《资本论》中提出，劳动首先是人和___之间的物质交换的过程。()",
+      "options": [
+        {
+          "key": "A",
+          "text": "社会"
+        },
+        {
+          "key": "B",
+          "text": "人"
+        },
+        {
+          "key": "C",
+          "text": "物"
+        },
+        {
+          "key": "D",
+          "text": "自然"
+        }
+      ],
+      "answer": "D",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-78",
+      "index": 78,
+      "type": "single",
+      "num": 78,
+      "unit": 3,
+      "unitName": "习题3 · 能力法律与劳动观",
+      "unitFullName": "医学职业能力、法律保障与劳动观",
+      "sourceSet": 3,
+      "sourceNum": 39,
+      "sourceLabel": "习题3 #39",
+      "stem": "劳动价值论在____的理论体系中得到了初步的系统化，其在人类物质生活中的基础地位和支撑作用首次得到了论证。()",
+      "options": [
+        {
+          "key": "A",
+          "text": "威廉·配第"
+        },
+        {
+          "key": "B",
+          "text": "黑格尔"
+        },
+        {
+          "key": "C",
+          "text": "亚当·斯密"
+        },
+        {
+          "key": "D",
+          "text": "马克思"
+        }
+      ],
+      "answer": "C",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-79",
+      "index": 79,
+      "type": "single",
+      "num": 79,
+      "unit": 3,
+      "unitName": "习题3 · 能力法律与劳动观",
+      "unitFullName": "医学职业能力、法律保障与劳动观",
+      "sourceSet": 3,
+      "sourceNum": 40,
+      "sourceLabel": "习题3 #40",
+      "stem": "马克思的异化劳动理论中，人与人相异化的表现是()。",
+      "options": [
+        {
+          "key": "A",
+          "text": "资本家对工人的剥削与压迫"
+        },
+        {
+          "key": "B",
+          "text": "劳动成为被迫的强制劳动"
+        },
+        {
+          "key": "C",
+          "text": "劳动者成为机器的“一部分”"
+        },
+        {
+          "key": "D",
+          "text": "无产阶级对资产阶级的抗争"
+        }
+      ],
+      "answer": "A",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-80",
+      "index": 80,
+      "type": "single",
+      "num": 80,
+      "unit": 3,
+      "unitName": "习题3 · 能力法律与劳动观",
+      "unitFullName": "医学职业能力、法律保障与劳动观",
+      "sourceSet": 3,
+      "sourceNum": 41,
+      "sourceLabel": "习题3 #41",
+      "stem": "下列哪些行为不属于医学劳动?(   )",
+      "options": [
+        {
+          "key": "A",
+          "text": "针灸"
+        },
+        {
+          "key": "B",
+          "text": "手术"
+        },
+        {
+          "key": "C",
+          "text": "医学研究"
+        },
+        {
+          "key": "D",
+          "text": "打扫"
+        }
+      ],
+      "answer": "D",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-81",
+      "index": 81,
+      "type": "single",
+      "num": 81,
+      "unit": 4,
+      "unitName": "习题4 · 劳动与医学发展",
+      "unitFullName": "劳动与医学发展",
+      "sourceSet": 4,
+      "sourceNum": 1,
+      "sourceLabel": "习题4 #1",
+      "stem": "医学劳动的特点不包括下列哪一个?(     )",
+      "options": [
+        {
+          "key": "A",
+          "text": "精确性"
+        },
+        {
+          "key": "B",
+          "text": "持续性"
+        },
+        {
+          "key": "C",
+          "text": "探索性"
+        },
+        {
+          "key": "D",
+          "text": "社会性"
+        }
+      ],
+      "answer": "B",
+      "tip": "",
+      "mergedSources": [
+        "习题4 #5"
+      ],
+      "mergedIds": [
+        "s4-q5"
+      ]
+    },
+    {
+      "id": "single-82",
+      "index": 82,
+      "type": "single",
+      "num": 82,
+      "unit": 4,
+      "unitName": "习题4 · 劳动与医学发展",
+      "unitFullName": "劳动与医学发展",
+      "sourceSet": 4,
+      "sourceNum": 2,
+      "sourceLabel": "习题4 #2",
+      "stem": "下列哪一条不属于医学劳动与医学生劳动的共性?(   )",
+      "options": [
+        {
+          "key": "A",
+          "text": "都具有复杂性的特点"
+        },
+        {
+          "key": "B",
+          "text": "两者所包含的各种性质的劳动中共同的是由医学生参与的并与医学相关的劳动"
+        },
+        {
+          "key": "C",
+          "text": "医学劳动的所有特点在两者中都有所体现"
+        },
+        {
+          "key": "D",
+          "text": "两者均属劳动这一概念的下属概念"
+        }
+      ],
+      "answer": "A",
+      "tip": "",
+      "mergedSources": [
+        "习题4 #6"
+      ],
+      "mergedIds": [
+        "s4-q6"
+      ]
+    },
+    {
+      "id": "single-83",
+      "index": 83,
+      "type": "single",
+      "num": 83,
+      "unit": 4,
+      "unitName": "习题4 · 劳动与医学发展",
+      "unitFullName": "劳动与医学发展",
+      "sourceSet": 4,
+      "sourceNum": 3,
+      "sourceLabel": "习题4 #3",
+      "stem": "医学劳动与医学生劳动的关系是?(   )",
+      "options": [
+        {
+          "key": "A",
+          "text": "医学劳动完全包含医学生劳动"
+        },
+        {
+          "key": "B",
+          "text": "医学生劳动中完全包含医学劳动"
+        },
+        {
+          "key": "C",
+          "text": "医学劳动与医学生劳动是并列关系"
+        },
+        {
+          "key": "D",
+          "text": "医学劳动与医学生劳动的关系有交叉与重合"
+        }
+      ],
+      "answer": "D",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-84",
+      "index": 84,
+      "type": "single",
+      "num": 84,
+      "unit": 4,
+      "unitName": "习题4 · 劳动与医学发展",
+      "unitFullName": "劳动与医学发展",
+      "sourceSet": 4,
+      "sourceNum": 4,
+      "sourceLabel": "习题4 #4",
+      "stem": "医学起源于(   )",
+      "options": [
+        {
+          "key": "A",
+          "text": "动物本能"
+        },
+        {
+          "key": "B",
+          "text": "巫术"
+        },
+        {
+          "key": "C",
+          "text": "劳动"
+        },
+        {
+          "key": "D",
+          "text": "爱"
+        }
+      ],
+      "answer": "C",
+      "tip": "",
+      "mergedSources": [
+        "习题4 #7"
+      ],
+      "mergedIds": [
+        "s4-q7"
+      ]
+    },
+    {
+      "id": "single-85",
+      "index": 85,
+      "type": "single",
+      "num": 85,
+      "unit": 4,
+      "unitName": "习题4 · 劳动与医学发展",
+      "unitFullName": "劳动与医学发展",
+      "sourceSet": 4,
+      "sourceNum": 8,
+      "sourceLabel": "习题4 #8",
+      "stem": "与西医相比，中国传统医学更擅长于什么?(  )",
+      "options": [
+        {
+          "key": "A",
+          "text": "分析"
+        },
+        {
+          "key": "B",
+          "text": "观察"
+        },
+        {
+          "key": "C",
+          "text": "综合"
+        },
+        {
+          "key": "D",
+          "text": "试验"
+        }
+      ],
+      "answer": "C",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-86",
+      "index": 86,
+      "type": "single",
+      "num": 86,
+      "unit": 4,
+      "unitName": "习题4 · 劳动与医学发展",
+      "unitFullName": "劳动与医学发展",
+      "sourceSet": 4,
+      "sourceNum": 9,
+      "sourceLabel": "习题4 #9",
+      "stem": "哪位科学家提出的人体血液循环理论，奠定了近代生理科学发展的基础?( )",
+      "options": [
+        {
+          "key": "A",
+          "text": "维萨里"
+        },
+        {
+          "key": "B",
+          "text": "哈勒"
+        },
+        {
+          "key": "C",
+          "text": "布尔哈维"
+        },
+        {
+          "key": "D",
+          "text": "哈维"
+        }
+      ],
+      "answer": "D",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-87",
+      "index": 87,
+      "type": "single",
+      "num": 87,
+      "unit": 4,
+      "unitName": "习题4 · 劳动与医学发展",
+      "unitFullName": "劳动与医学发展",
+      "sourceSet": 4,
+      "sourceNum": 10,
+      "sourceLabel": "习题4 #10",
+      "stem": "循证医学的概念于哪一年第一次提出?( )",
+      "options": [
+        {
+          "key": "A",
+          "text": "1992"
+        },
+        {
+          "key": "B",
+          "text": "2002"
+        },
+        {
+          "key": "C",
+          "text": "2012"
+        },
+        {
+          "key": "D",
+          "text": "1982"
+        }
+      ],
+      "answer": "A",
+      "tip": "选项以 1992 年 JAMA 正式发表工作组论文为口径。该术语在此前已有使用记录。",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-88",
+      "index": 88,
+      "type": "single",
+      "num": 88,
+      "unit": 4,
+      "unitName": "习题4 · 劳动与医学发展",
+      "unitFullName": "劳动与医学发展",
+      "sourceSet": 4,
+      "sourceNum": 11,
+      "sourceLabel": "习题4 #11",
+      "stem": "转化医学最初是从新的研究方式开始的，这种新的研究方式即“”从实验室到临床，从临床到实验室”，它被缩写为什么?( )",
+      "options": [
+        {
+          "key": "A",
+          "text": "L2B"
+        },
+        {
+          "key": "B",
+          "text": "B2L"
+        },
+        {
+          "key": "C",
+          "text": "B2B"
+        },
+        {
+          "key": "D",
+          "text": "C2B"
+        }
+      ],
+      "answer": "C",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-89",
+      "index": 89,
+      "type": "single",
+      "num": 89,
+      "unit": 4,
+      "unitName": "习题4 · 劳动与医学发展",
+      "unitFullName": "劳动与医学发展",
+      "sourceSet": 4,
+      "sourceNum": 12,
+      "sourceLabel": "习题4 #12",
+      "stem": "医学人才在专业兴趣与社会需要发生矛盾时，首先应服从什么?( )",
+      "options": [
+        {
+          "key": "A",
+          "text": "社会需要"
+        },
+        {
+          "key": "B",
+          "text": "专业兴趣"
+        },
+        {
+          "key": "C",
+          "text": "经济利益"
+        },
+        {
+          "key": "D",
+          "text": "内心需求"
+        }
+      ],
+      "answer": "A",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-90",
+      "index": 90,
+      "type": "single",
+      "num": 90,
+      "unit": 4,
+      "unitName": "习题4 · 劳动与医学发展",
+      "unitFullName": "劳动与医学发展",
+      "sourceSet": 4,
+      "sourceNum": 13,
+      "sourceLabel": "习题4 #13",
+      "stem": "精准医疗需要做到观察精确、实验精确、诊断精确，体现了医学劳动什么特点?( )",
+      "options": [
+        {
+          "key": "A",
+          "text": "不确定性"
+        },
+        {
+          "key": "B",
+          "text": "探索性"
+        },
+        {
+          "key": "C",
+          "text": "协作性"
+        },
+        {
+          "key": "D",
+          "text": "精确性"
+        }
+      ],
+      "answer": "D",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-91",
+      "index": 91,
+      "type": "single",
+      "num": 91,
+      "unit": 4,
+      "unitName": "习题4 · 劳动与医学发展",
+      "unitFullName": "劳动与医学发展",
+      "sourceSet": 4,
+      "sourceNum": 14,
+      "sourceLabel": "习题4 #14",
+      "stem": "英国著名内科医生和临床流行病学家，科克伦(Cochrane)系统评价的倡导者，被公认为循证医学的创始人之一的是哪一位学者?( )",
+      "options": [
+        {
+          "key": "A",
+          "text": "伊恩·查尔莫斯"
+        },
+        {
+          "key": "B",
+          "text": "戴维·萨基特"
+        },
+        {
+          "key": "C",
+          "text": "阿奇·科克伦"
+        },
+        {
+          "key": "D",
+          "text": "戈登·盖亚特"
+        }
+      ],
+      "answer": "C",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-92",
+      "index": 92,
+      "type": "single",
+      "num": 92,
+      "unit": 4,
+      "unitName": "习题4 · 劳动与医学发展",
+      "unitFullName": "劳动与医学发展",
+      "sourceSet": 4,
+      "sourceNum": 15,
+      "sourceLabel": "习题4 #15",
+      "stem": "(    )确立了“以促进健康为中心”的大健康观和大卫生观。医学劳动有助于青年学生加深对大健康的认知，更好地把握时代要求。",
+      "options": [
+        {
+          "key": "A",
+          "text": "“健康中国2030”规划纲要"
+        },
+        {
+          "key": "B",
+          "text": "打造人类卫生健康共同体倡议"
+        },
+        {
+          "key": "C",
+          "text": "在全球健康峰会上的讲话"
+        },
+        {
+          "key": "D",
+          "text": "“十四五”规划和2035年远景目标纲要"
+        }
+      ],
+      "answer": "A",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-93",
+      "index": 93,
+      "type": "single",
+      "num": 93,
+      "unit": 4,
+      "unitName": "习题4 · 劳动与医学发展",
+      "unitFullName": "劳动与医学发展",
+      "sourceSet": 4,
+      "sourceNum": 16,
+      "sourceLabel": "习题4 #16",
+      "stem": "下列选项中错误的是(    )",
+      "options": [
+        {
+          "key": "A",
+          "text": "劳动是培养新时代社会主义建设者和接班人的基本要求"
+        },
+        {
+          "key": "B",
+          "text": "劳动是主动适应现代医学模式转变的重要途径"
+        },
+        {
+          "key": "C",
+          "text": "劳动是卫生健康人才发展规划的生动实践"
+        },
+        {
+          "key": "D",
+          "text": "劳动是医学生强身心、重人文的必修课堂"
+        }
+      ],
+      "answer": "C",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "single-94",
+      "index": 94,
+      "type": "single",
+      "num": 94,
+      "unit": 4,
+      "unitName": "习题4 · 劳动与医学发展",
+      "unitFullName": "劳动与医学发展",
+      "sourceSet": 4,
+      "sourceNum": 17,
+      "sourceLabel": "习题4 #17",
+      "stem": "劳动实践是认识的(  )下列选项中错误的是:",
+      "options": [
+        {
+          "key": "A",
+          "text": "来源"
+        },
+        {
+          "key": "B",
+          "text": "目的"
+        },
+        {
+          "key": "C",
+          "text": "动力"
+        },
+        {
+          "key": "D",
+          "text": "结果"
+        }
+      ],
+      "answer": "D",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "multi-1",
+      "index": 95,
+      "type": "multi",
+      "num": 1,
+      "unit": 1,
+      "unitName": "习题1 · 身心健康",
+      "unitFullName": "职业健康与医学生身心健康",
+      "sourceSet": 1,
+      "sourceNum": 23,
+      "sourceLabel": "习题1 #23",
+      "stem": "下列哪项是身体健康的表现()",
+      "options": [
+        {
+          "key": "A",
+          "text": "运动量大"
+        },
+        {
+          "key": "B",
+          "text": "抵抗力强"
+        },
+        {
+          "key": "C",
+          "text": "主要脏器无疾病"
+        },
+        {
+          "key": "D",
+          "text": "身体形态发育良好"
+        }
+      ],
+      "answer": "BCD",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "multi-2",
+      "index": 96,
+      "type": "multi",
+      "num": 2,
+      "unit": 1,
+      "unitName": "习题1 · 身心健康",
+      "unitFullName": "职业健康与医学生身心健康",
+      "sourceSet": 1,
+      "sourceNum": 24,
+      "sourceLabel": "习题1 #24",
+      "stem": "下列哪项不是卫生健康工作者因为作息不规律引起的健康问题(  )",
+      "options": [
+        {
+          "key": "A",
+          "text": "肌肉酸痛"
+        },
+        {
+          "key": "B",
+          "text": "静脉曲张"
+        },
+        {
+          "key": "C",
+          "text": "血栓形成"
+        },
+        {
+          "key": "D",
+          "text": "激素紊乱"
+        }
+      ],
+      "answer": "ABC",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "multi-3",
+      "index": 97,
+      "type": "multi",
+      "num": 3,
+      "unit": 1,
+      "unitName": "习题1 · 身心健康",
+      "unitFullName": "职业健康与医学生身心健康",
+      "sourceSet": 1,
+      "sourceNum": 25,
+      "sourceLabel": "习题1 #25",
+      "stem": "下列哪项不是卫生健康工作者因为长期站立引起的健康问题(  )",
+      "options": [
+        {
+          "key": "A",
+          "text": "免疫力低下"
+        },
+        {
+          "key": "B",
+          "text": "胃肠道疾病"
+        },
+        {
+          "key": "C",
+          "text": "肌肉萎缩"
+        },
+        {
+          "key": "D",
+          "text": "内分泌紊乱"
+        }
+      ],
+      "answer": "ABD",
+      "tip": "初答 ABCD。平台题库列 ABD。",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "multi-4",
+      "index": 98,
+      "type": "multi",
+      "num": 4,
+      "unit": 1,
+      "unitName": "习题1 · 身心健康",
+      "unitFullName": "职业健康与医学生身心健康",
+      "sourceSet": 1,
+      "sourceNum": 26,
+      "sourceLabel": "习题1 #26",
+      "stem": "促进卫生健康工作者身体健康的措施包括(  )",
+      "options": [
+        {
+          "key": "A",
+          "text": "管理情绪与压力"
+        },
+        {
+          "key": "B",
+          "text": "加强体育锻炼"
+        },
+        {
+          "key": "C",
+          "text": "控制劳动强度"
+        },
+        {
+          "key": "D",
+          "text": "规律生活作息"
+        }
+      ],
+      "answer": "BCD",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "multi-5",
+      "index": 99,
+      "type": "multi",
+      "num": 5,
+      "unit": 1,
+      "unitName": "习题1 · 身心健康",
+      "unitFullName": "职业健康与医学生身心健康",
+      "sourceSet": 1,
+      "sourceNum": 27,
+      "sourceLabel": "习题1 #27",
+      "stem": "下列哪项是劳动促进医学生身体健康的主要方面(  )",
+      "options": [
+        {
+          "key": "A",
+          "text": "促进动作协调"
+        },
+        {
+          "key": "B",
+          "text": "提高人际交往"
+        },
+        {
+          "key": "C",
+          "text": "平衡身体机能"
+        },
+        {
+          "key": "D",
+          "text": "调节精神状态"
+        }
+      ],
+      "answer": "ACD",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "multi-6",
+      "index": 100,
+      "type": "multi",
+      "num": 6,
+      "unit": 1,
+      "unitName": "习题1 · 身心健康",
+      "unitFullName": "职业健康与医学生身心健康",
+      "sourceSet": 1,
+      "sourceNum": 28,
+      "sourceLabel": "习题1 #28",
+      "stem": "下列关于身体健康、心理健康和社会适应性描述正确的是(  )",
+      "options": [
+        {
+          "key": "A",
+          "text": "心理健康是身体健康的精神支柱"
+        },
+        {
+          "key": "B",
+          "text": "身体健康导致心理健康"
+        },
+        {
+          "key": "C",
+          "text": "身体健康是心理健康的物质基础"
+        },
+        {
+          "key": "D",
+          "text": "社会适应性取决于生理和心理素质"
+        }
+      ],
+      "answer": "ACD",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "multi-7",
+      "index": 101,
+      "type": "multi",
+      "num": 7,
+      "unit": 1,
+      "unitName": "习题1 · 身心健康",
+      "unitFullName": "职业健康与医学生身心健康",
+      "sourceSet": 1,
+      "sourceNum": 29,
+      "sourceLabel": "习题1 #29",
+      "stem": "下列哪项是劳动促进身体平衡的主要原因(  )",
+      "options": [
+        {
+          "key": "A",
+          "text": "增强机体机能"
+        },
+        {
+          "key": "B",
+          "text": "调节身心状态"
+        },
+        {
+          "key": "C",
+          "text": "提高免疫力"
+        },
+        {
+          "key": "D",
+          "text": "促进血液循环"
+        }
+      ],
+      "answer": "ACD",
+      "tip": "初答 ABCD。平台列出的主要作用为增强机能、提高免疫力和促进血液循环。",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "multi-8",
+      "index": 102,
+      "type": "multi",
+      "num": 8,
+      "unit": 1,
+      "unitName": "习题1 · 身心健康",
+      "unitFullName": "职业健康与医学生身心健康",
+      "sourceSet": 1,
+      "sourceNum": 30,
+      "sourceLabel": "习题1 #30",
+      "stem": "下列哪项措施不会影响卫生健康工作者身体健康(  )",
+      "options": [
+        {
+          "key": "A",
+          "text": "长期站立工作"
+        },
+        {
+          "key": "B",
+          "text": "每天锻炼一小时"
+        },
+        {
+          "key": "C",
+          "text": "养成良好的作息习惯"
+        },
+        {
+          "key": "D",
+          "text": "规律健康饮食"
+        }
+      ],
+      "answer": "BCD",
+      "tip": "按题库理解为不会损害身体健康。规律运动、作息和饮食本身会影响健康。",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "multi-9",
+      "index": 103,
+      "type": "multi",
+      "num": 9,
+      "unit": 1,
+      "unitName": "习题1 · 身心健康",
+      "unitFullName": "职业健康与医学生身心健康",
+      "sourceSet": 1,
+      "sourceNum": 31,
+      "sourceLabel": "习题1 #31",
+      "stem": "下列哪项是劳动调节精神状态的主要原因(  )",
+      "options": [
+        {
+          "key": "A",
+          "text": "增强体能"
+        },
+        {
+          "key": "B",
+          "text": "促进神经元持续兴奋"
+        },
+        {
+          "key": "C",
+          "text": "获得成就感和幸福感"
+        },
+        {
+          "key": "D",
+          "text": "提高劳动技能"
+        }
+      ],
+      "answer": "ACD",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "multi-10",
+      "index": 104,
+      "type": "multi",
+      "num": 10,
+      "unit": 1,
+      "unitName": "习题1 · 身心健康",
+      "unitFullName": "职业健康与医学生身心健康",
+      "sourceSet": 1,
+      "sourceNum": 32,
+      "sourceLabel": "习题1 #32",
+      "stem": "以下选项属于卫生健康工作者的心理压力来源(  )",
+      "options": [
+        {
+          "key": "A",
+          "text": "期待过高"
+        },
+        {
+          "key": "B",
+          "text": "生活缺乏规律性"
+        },
+        {
+          "key": "C",
+          "text": "家庭和感情的变故"
+        },
+        {
+          "key": "D",
+          "text": "行业要求过高"
+        }
+      ],
+      "answer": "ABD",
+      "tip": "初答 ABCD。平台题库列 ABD，聚焦本节列举的压力来源。",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "multi-11",
+      "index": 105,
+      "type": "multi",
+      "num": 11,
+      "unit": 1,
+      "unitName": "习题1 · 身心健康",
+      "unitFullName": "职业健康与医学生身心健康",
+      "sourceSet": 1,
+      "sourceNum": 33,
+      "sourceLabel": "习题1 #33",
+      "stem": "以下关于卫生健康工作者心理健康的说法正确的是(  )",
+      "options": [
+        {
+          "key": "A",
+          "text": "卫生健康工作者的抑郁症罹患率高于普通人。"
+        },
+        {
+          "key": "B",
+          "text": "职业倦怠是长期压力体验下产生的极端反应。"
+        },
+        {
+          "key": "C",
+          "text": "焦虑和抑郁一般来自于压力。"
+        },
+        {
+          "key": "D",
+          "text": "抑郁状态下只要进行自我调整就不会产生自杀倾向。"
+        }
+      ],
+      "answer": "ABC",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "multi-12",
+      "index": 106,
+      "type": "multi",
+      "num": 12,
+      "unit": 1,
+      "unitName": "习题1 · 身心健康",
+      "unitFullName": "职业健康与医学生身心健康",
+      "sourceSet": 1,
+      "sourceNum": 34,
+      "sourceLabel": "习题1 #34",
+      "stem": "哪种生活方式不会导致医学生的营养不良?",
+      "options": [
+        {
+          "key": "A",
+          "text": "定期进行体检"
+        },
+        {
+          "key": "B",
+          "text": "多食蔬菜水果"
+        },
+        {
+          "key": "C",
+          "text": "频繁进食垃圾食品"
+        },
+        {
+          "key": "D",
+          "text": "规律饮食"
+        }
+      ],
+      "answer": "ABD",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "multi-13",
+      "index": 107,
+      "type": "multi",
+      "num": 13,
+      "unit": 1,
+      "unitName": "习题1 · 身心健康",
+      "unitFullName": "职业健康与医学生身心健康",
+      "sourceSet": 1,
+      "sourceNum": 35,
+      "sourceLabel": "习题1 #35",
+      "stem": "对于医学生而言，哪种睡眠习惯对提高睡眠质量没有帮助?",
+      "options": [
+        {
+          "key": "A",
+          "text": "晚餐后立即就寝"
+        },
+        {
+          "key": "B",
+          "text": "在床上使用电子设备"
+        },
+        {
+          "key": "C",
+          "text": "白天长时间睡眠"
+        },
+        {
+          "key": "D",
+          "text": "每晚保持规律的睡眠时间"
+        }
+      ],
+      "answer": "ABC",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "multi-14",
+      "index": 108,
+      "type": "multi",
+      "num": 14,
+      "unit": 1,
+      "unitName": "习题1 · 身心健康",
+      "unitFullName": "职业健康与医学生身心健康",
+      "sourceSet": 1,
+      "sourceNum": 36,
+      "sourceLabel": "习题1 #36",
+      "stem": "对医学生有利的饮食习惯是:",
+      "options": [
+        {
+          "key": "A",
+          "text": "规律进食"
+        },
+        {
+          "key": "B",
+          "text": "频繁喝咖啡"
+        },
+        {
+          "key": "C",
+          "text": "大量饮水"
+        },
+        {
+          "key": "D",
+          "text": "多食坚果水果"
+        }
+      ],
+      "answer": "ACD",
+      "tip": "平台判 ACD。饮水量应结合实际需求，题目中的“大量”不宜当作具体饮水建议。",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "multi-15",
+      "index": 109,
+      "type": "multi",
+      "num": 15,
+      "unit": 2,
+      "unitName": "习题2 · 安全伦理与能力",
+      "unitFullName": "劳动安全、医学伦理与职业能力",
+      "sourceSet": 2,
+      "sourceNum": 18,
+      "sourceLabel": "习题2 #18",
+      "stem": "下列属于民事合同关系的行为是(      )",
+      "options": [
+        {
+          "key": "A",
+          "text": "医学生出去实习闯红灯"
+        },
+        {
+          "key": "B",
+          "text": "医学生代同学去校园邮政拿快递"
+        },
+        {
+          "key": "C",
+          "text": "医学生在宿舍打扫卫生"
+        },
+        {
+          "key": "D",
+          "text": "医学生在校园售货机购买饮料"
+        }
+      ],
+      "answer": "BCD",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "multi-16",
+      "index": 110,
+      "type": "multi",
+      "num": 16,
+      "unit": 2,
+      "unitName": "习题2 · 安全伦理与能力",
+      "unitFullName": "劳动安全、医学伦理与职业能力",
+      "sourceSet": 2,
+      "sourceNum": 19,
+      "sourceLabel": "习题2 #19",
+      "stem": "下列关于劳动安全表述正确的是(      )",
+      "options": [
+        {
+          "key": "A",
+          "text": "医学生的劳动安全离不开劳动保护"
+        },
+        {
+          "key": "B",
+          "text": "在参与劳动过程中，医学生有权要求用人单位或实习单位提供安全卫生的劳动条件"
+        },
+        {
+          "key": "C",
+          "text": "实现安全劳动，保护医学生的生命和健康是各主体单位应尽的法律义务"
+        },
+        {
+          "key": "D",
+          "text": "劳动安全问题是医学生主观过错造成的"
+        }
+      ],
+      "answer": "ABC",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "multi-17",
+      "index": 111,
+      "type": "multi",
+      "num": 17,
+      "unit": 2,
+      "unitName": "习题2 · 安全伦理与能力",
+      "unitFullName": "劳动安全、医学伦理与职业能力",
+      "sourceSet": 2,
+      "sourceNum": 20,
+      "sourceLabel": "习题2 #20",
+      "stem": "下列关于医学生参加实验的安全规程，表述正确的是()",
+      "options": [
+        {
+          "key": "A",
+          "text": "实验人员在进入实验室之前应参加相应的安全教育和培训"
+        },
+        {
+          "key": "B",
+          "text": "B、每个实验室会配备管理员"
+        },
+        {
+          "key": "C",
+          "text": "实验人员应认真遵守学校及实验室的各项规章制度和仪器设备操作规程"
+        },
+        {
+          "key": "D",
+          "text": "医学生应在老师指导下进行实验研究，可以单独从事有毒、有害等危险性实验"
+        }
+      ],
+      "answer": "ABC",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "multi-18",
+      "index": 112,
+      "type": "multi",
+      "num": 18,
+      "unit": 2,
+      "unitName": "习题2 · 安全伦理与能力",
+      "unitFullName": "劳动安全、医学伦理与职业能力",
+      "sourceSet": 2,
+      "sourceNum": 21,
+      "sourceLabel": "习题2 #21",
+      "stem": "下列关于医学生参加校园劳动的劳动纪律，表述正确的是(      )",
+      "options": [
+        {
+          "key": "A",
+          "text": "掌握劳动要领，量力而行，提高劳动的速度和质量，但切忌蛮干"
+        },
+        {
+          "key": "B",
+          "text": "正确使用劳动工具，避免因方法不当造成自己或他人受伤"
+        },
+        {
+          "key": "C",
+          "text": "医学生可以自由选择劳动服装，以美观、大方为宜"
+        },
+        {
+          "key": "D",
+          "text": "了解安全常识，避免劳动中出现危险"
+        }
+      ],
+      "answer": "ABD",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "multi-19",
+      "index": 113,
+      "type": "multi",
+      "num": 19,
+      "unit": 2,
+      "unitName": "习题2 · 安全伦理与能力",
+      "unitFullName": "劳动安全、医学伦理与职业能力",
+      "sourceSet": 2,
+      "sourceNum": 22,
+      "sourceLabel": "习题2 #22",
+      "stem": "下列关于医学人文素养，表述正确的是(      )",
+      "options": [
+        {
+          "key": "A",
+          "text": "医学人文精神是医学人文素养的核心和灵魂"
+        },
+        {
+          "key": "B",
+          "text": "医学人文知识是医学人文素养的基础和前提"
+        },
+        {
+          "key": "C",
+          "text": "医学人文能力是医学人文素养的外在体现和显著特征"
+        },
+        {
+          "key": "D",
+          "text": "医学与人文无关，医学生只需掌握医学专业知识"
+        }
+      ],
+      "answer": "ABC",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "multi-20",
+      "index": 114,
+      "type": "multi",
+      "num": 20,
+      "unit": 2,
+      "unitName": "习题2 · 安全伦理与能力",
+      "unitFullName": "劳动安全、医学伦理与职业能力",
+      "sourceSet": 2,
+      "sourceNum": 23,
+      "sourceLabel": "习题2 #23",
+      "stem": "法律责任根据不同的标准有不同的分类，下列属于根据主观过错在法律责任中的地位分类的有(      )",
+      "options": [
+        {
+          "key": "A",
+          "text": "违宪责任"
+        },
+        {
+          "key": "B",
+          "text": "无过错责任"
+        },
+        {
+          "key": "C",
+          "text": "公平责任"
+        },
+        {
+          "key": "D",
+          "text": "过错责任"
+        }
+      ],
+      "answer": "BCD",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "multi-21",
+      "index": 115,
+      "type": "multi",
+      "num": 21,
+      "unit": 2,
+      "unitName": "习题2 · 安全伦理与能力",
+      "unitFullName": "劳动安全、医学伦理与职业能力",
+      "sourceSet": 2,
+      "sourceNum": 24,
+      "sourceLabel": "习题2 #24",
+      "stem": "下列不属于刑事责任中主刑的是(      )",
+      "options": [
+        {
+          "key": "A",
+          "text": "拘役"
+        },
+        {
+          "key": "B",
+          "text": "罚金"
+        },
+        {
+          "key": "C",
+          "text": "没收财产"
+        },
+        {
+          "key": "D",
+          "text": "剥夺政治权利"
+        }
+      ],
+      "answer": "BCD",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "multi-22",
+      "index": 116,
+      "type": "multi",
+      "num": 22,
+      "unit": 2,
+      "unitName": "习题2 · 安全伦理与能力",
+      "unitFullName": "劳动安全、医学伦理与职业能力",
+      "sourceSet": 2,
+      "sourceNum": 25,
+      "sourceLabel": "习题2 #25",
+      "stem": "下列不属于刑事责任中附加刑的是",
+      "options": [
+        {
+          "key": "A",
+          "text": "拘役"
+        },
+        {
+          "key": "B",
+          "text": "死刑"
+        },
+        {
+          "key": "C",
+          "text": "没收财产"
+        },
+        {
+          "key": "D",
+          "text": "无期徒刑"
+        }
+      ],
+      "answer": "ABD",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "multi-23",
+      "index": 117,
+      "type": "multi",
+      "num": 23,
+      "unit": 2,
+      "unitName": "习题2 · 安全伦理与能力",
+      "unitFullName": "劳动安全、医学伦理与职业能力",
+      "sourceSet": 2,
+      "sourceNum": 26,
+      "sourceLabel": "习题2 #26",
+      "stem": "下列关于民事证据的基本特征表述正确的是(      )",
+      "options": [
+        {
+          "key": "A",
+          "text": "法律证据应具有有效性"
+        },
+        {
+          "key": "B",
+          "text": "法律证据应具有合法性"
+        },
+        {
+          "key": "C",
+          "text": "法律证据应具有关联性"
+        },
+        {
+          "key": "D",
+          "text": "法律证据应具有客观真实性"
+        }
+      ],
+      "answer": "BCD",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "multi-24",
+      "index": 118,
+      "type": "multi",
+      "num": 24,
+      "unit": 2,
+      "unitName": "习题2 · 安全伦理与能力",
+      "unitFullName": "劳动安全、医学伦理与职业能力",
+      "sourceSet": 2,
+      "sourceNum": 27,
+      "sourceLabel": "习题2 #27",
+      "stem": "列关于医疗安全的内涵，表述正确的是()",
+      "options": [
+        {
+          "key": "A",
+          "text": "广义视角包括医务人员和医院的安全"
+        },
+        {
+          "key": "B",
+          "text": "从狭义的角度来理解，医疗安全其核心是是医疗质量"
+        },
+        {
+          "key": "C",
+          "text": "医疗安全通常有狭义和广义的理解"
+        },
+        {
+          "key": "D",
+          "text": "医疗暴力包括语言伤害、心理伤害等，不属于医疗安全的范畴"
+        }
+      ],
+      "answer": "ABC",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "multi-25",
+      "index": 119,
+      "type": "multi",
+      "num": 25,
+      "unit": 2,
+      "unitName": "习题2 · 安全伦理与能力",
+      "unitFullName": "劳动安全、医学伦理与职业能力",
+      "sourceSet": 2,
+      "sourceNum": 28,
+      "sourceLabel": "习题2 #28",
+      "stem": "下列关于尊重自主原则，表述正确的是(      )",
+      "options": [
+        {
+          "key": "A",
+          "text": "尊重与自主是不可分割的统一体"
+        },
+        {
+          "key": "B",
+          "text": "尊重自主原则是现代生物-心理-社会医学模式的必然要求和具体体现"
+        },
+        {
+          "key": "C",
+          "text": "尊重自主原则要求医务人员应尊重患者及其家属，并不包含患者对医务人员的义务"
+        },
+        {
+          "key": "D",
+          "text": "尊重自主原则认为每个人都有能力和资格决定自己的道德前景"
+        }
+      ],
+      "answer": "ABD",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "multi-26",
+      "index": 120,
+      "type": "multi",
+      "num": 26,
+      "unit": 2,
+      "unitName": "习题2 · 安全伦理与能力",
+      "unitFullName": "劳动安全、医学伦理与职业能力",
+      "sourceSet": 2,
+      "sourceNum": 29,
+      "sourceLabel": "习题2 #29",
+      "stem": "下列关于不伤害原则，表述正确的是(      )",
+      "options": [
+        {
+          "key": "A",
+          "text": "不伤害原则要求医学行为的动机应避免伤害患者，并不包含结果"
+        },
+        {
+          "key": "B",
+          "text": "在医学劳动实践中有些伤害是无法避免的"
+        },
+        {
+          "key": "C",
+          "text": "医学劳动中的不伤害原则，更多的是“两害相权取其轻”"
+        },
+        {
+          "key": "D",
+          "text": "不伤害原则，也称无伤原则"
+        }
+      ],
+      "answer": "BCD",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "multi-27",
+      "index": 121,
+      "type": "multi",
+      "num": 27,
+      "unit": 2,
+      "unitName": "习题2 · 安全伦理与能力",
+      "unitFullName": "劳动安全、医学伦理与职业能力",
+      "sourceSet": 2,
+      "sourceNum": 30,
+      "sourceLabel": "习题2 #30",
+      "stem": "属于业医学职业能力的方面是",
+      "options": [
+        {
+          "key": "A",
+          "text": "知识"
+        },
+        {
+          "key": "B",
+          "text": "技能"
+        },
+        {
+          "key": "C",
+          "text": "态度"
+        },
+        {
+          "key": "D",
+          "text": "价值"
+        }
+      ],
+      "answer": "ABC",
+      "tip": "课程 1.5 节以知识、技能、态度为三个维度。",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "multi-28",
+      "index": 122,
+      "type": "multi",
+      "num": 28,
+      "unit": 2,
+      "unitName": "习题2 · 安全伦理与能力",
+      "unitFullName": "劳动安全、医学伦理与职业能力",
+      "sourceSet": 2,
+      "sourceNum": 31,
+      "sourceLabel": "习题2 #31",
+      "stem": "有关医学职业能力描述正确的是",
+      "options": [
+        {
+          "key": "A",
+          "text": "在特定的医学活动或情境中形成"
+        },
+        {
+          "key": "B",
+          "text": "是一种实际操作能力"
+        },
+        {
+          "key": "C",
+          "text": "包含分析及解决问题的能力"
+        },
+        {
+          "key": "D",
+          "text": "是一种抽象的概念"
+        }
+      ],
+      "answer": "ABC",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "multi-29",
+      "index": 123,
+      "type": "multi",
+      "num": 29,
+      "unit": 2,
+      "unitName": "习题2 · 安全伦理与能力",
+      "unitFullName": "劳动安全、医学伦理与职业能力",
+      "sourceSet": 2,
+      "sourceNum": 32,
+      "sourceLabel": "习题2 #32",
+      "stem": "有关医学职业能力的描述正确的是",
+      "options": [
+        {
+          "key": "A",
+          "text": "医学职业能力可以被教授、被学习"
+        },
+        {
+          "key": "B",
+          "text": "必须经过后天塑造培养而成的能力"
+        },
+        {
+          "key": "C",
+          "text": "有些人先天预备医学职业能力"
+        },
+        {
+          "key": "D",
+          "text": "医学职业能力在实践中培养"
+        }
+      ],
+      "answer": "ABD",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "multi-30",
+      "index": 124,
+      "type": "multi",
+      "num": 30,
+      "unit": 3,
+      "unitName": "习题3 · 能力法律与劳动观",
+      "unitFullName": "医学职业能力、法律保障与劳动观",
+      "sourceSet": 3,
+      "sourceNum": 42,
+      "sourceLabel": "习题3 #42",
+      "stem": "医学生不仅应遵循具体的民事规范，还应遵循民事活动基本原则，以下属于民事活动基本原则的是",
+      "options": [
+        {
+          "key": "A",
+          "text": "平等原则"
+        },
+        {
+          "key": "B",
+          "text": "绿色原则"
+        },
+        {
+          "key": "C",
+          "text": "诚信原则"
+        },
+        {
+          "key": "D",
+          "text": "高效原则"
+        }
+      ],
+      "answer": "ABC",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "multi-31",
+      "index": 125,
+      "type": "multi",
+      "num": 31,
+      "unit": 3,
+      "unitName": "习题3 · 能力法律与劳动观",
+      "unitFullName": "医学职业能力、法律保障与劳动观",
+      "sourceSet": 3,
+      "sourceNum": 43,
+      "sourceLabel": "习题3 #43",
+      "stem": "以下医学生个人信息中，受法律保护的是?",
+      "options": [
+        {
+          "key": "A",
+          "text": "行踪信息"
+        },
+        {
+          "key": "B",
+          "text": "城市信息"
+        },
+        {
+          "key": "C",
+          "text": "电子邮箱"
+        },
+        {
+          "key": "D",
+          "text": "健康信息"
+        }
+      ],
+      "answer": "ACD",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "multi-32",
+      "index": 126,
+      "type": "multi",
+      "num": 32,
+      "unit": 3,
+      "unitName": "习题3 · 能力法律与劳动观",
+      "unitFullName": "医学职业能力、法律保障与劳动观",
+      "sourceSet": 3,
+      "sourceNum": 44,
+      "sourceLabel": "习题3 #44",
+      "stem": "以下医学生的临床实践活动，不正确的是",
+      "options": [
+        {
+          "key": "A",
+          "text": "可完全独立采集患者病史"
+        },
+        {
+          "key": "B",
+          "text": "任何时候不可参加有关手术"
+        },
+        {
+          "key": "C",
+          "text": "可随意查阅任何患者的有关资料"
+        },
+        {
+          "key": "D",
+          "text": "医学生在临床带教教师的监督、指导下，可填写医嘱"
+        }
+      ],
+      "answer": "ABC",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "multi-33",
+      "index": 127,
+      "type": "multi",
+      "num": 33,
+      "unit": 3,
+      "unitName": "习题3 · 能力法律与劳动观",
+      "unitFullName": "医学职业能力、法律保障与劳动观",
+      "sourceSet": 3,
+      "sourceNum": 45,
+      "sourceLabel": "习题3 #45",
+      "stem": "就医学生参与医学教育临床诊疗活动，以下不正确的是",
+      "options": [
+        {
+          "key": "A",
+          "text": "应当尊重患者的知情同意权和隐私权"
+        },
+        {
+          "key": "B",
+          "text": "任何时候个人不承担医疗纠纷责任"
+        },
+        {
+          "key": "C",
+          "text": "医学生能独自履行告知义务"
+        },
+        {
+          "key": "D",
+          "text": "可独自为患者选择合理的保健方案"
+        }
+      ],
+      "answer": "BCD",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "multi-34",
+      "index": 128,
+      "type": "multi",
+      "num": 34,
+      "unit": 3,
+      "unitName": "习题3 · 能力法律与劳动观",
+      "unitFullName": "医学职业能力、法律保障与劳动观",
+      "sourceSet": 3,
+      "sourceNum": 46,
+      "sourceLabel": "习题3 #46",
+      "stem": "有关身体权，以下说法不正确的是",
+      "options": [
+        {
+          "key": "A",
+          "text": "限制民事行为能力人可以自主无偿捐献其人体细胞"
+        },
+        {
+          "key": "B",
+          "text": "完全民事行为能力人可以买卖其人体细胞"
+        },
+        {
+          "key": "C",
+          "text": "完全民事行为能力人可以口头捐献其人体细胞"
+        },
+        {
+          "key": "D",
+          "text": "完全民事行为能力人不得被强迫捐献其人体细胞"
+        }
+      ],
+      "answer": "ABC",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "multi-35",
+      "index": 129,
+      "type": "multi",
+      "num": 35,
+      "unit": 3,
+      "unitName": "习题3 · 能力法律与劳动观",
+      "unitFullName": "医学职业能力、法律保障与劳动观",
+      "sourceSet": 3,
+      "sourceNum": 47,
+      "sourceLabel": "习题3 #47",
+      "stem": "有关医学生向患者履行告知义务事项，以下说法不正确的是()",
+      "options": [
+        {
+          "key": "A",
+          "text": "医学生可以独自履行告知义务"
+        },
+        {
+          "key": "B",
+          "text": "任何事项都要获得患方的知情及同意"
+        },
+        {
+          "key": "C",
+          "text": "必须获得患方的书面知情同意书"
+        },
+        {
+          "key": "D",
+          "text": "只能在执业医师指导下进行辅助性的告知相关事项"
+        }
+      ],
+      "answer": "ABC",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "multi-36",
+      "index": 130,
+      "type": "multi",
+      "num": 36,
+      "unit": 3,
+      "unitName": "习题3 · 能力法律与劳动观",
+      "unitFullName": "医学职业能力、法律保障与劳动观",
+      "sourceSet": 3,
+      "sourceNum": 48,
+      "sourceLabel": "习题3 #48",
+      "stem": "以下关于劳动的说法中，正确的是( )。",
+      "options": [
+        {
+          "key": "A",
+          "text": "劳动的过程不具有社会性"
+        },
+        {
+          "key": "B",
+          "text": "劳动是社会存在的基础"
+        },
+        {
+          "key": "C",
+          "text": "劳动是有目的有意识的实践活动"
+        },
+        {
+          "key": "D",
+          "text": "劳动是人的第一需要"
+        }
+      ],
+      "answer": "BCD",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "multi-37",
+      "index": 131,
+      "type": "multi",
+      "num": 37,
+      "unit": 4,
+      "unitName": "习题4 · 劳动与医学发展",
+      "unitFullName": "劳动与医学发展",
+      "sourceSet": 4,
+      "sourceNum": 18,
+      "sourceLabel": "习题4 #18",
+      "stem": "下列哪些行为 属于医学劳动?( )",
+      "options": [
+        {
+          "key": "A",
+          "text": "针灸"
+        },
+        {
+          "key": "B",
+          "text": "手术"
+        },
+        {
+          "key": "C",
+          "text": "医学研究"
+        },
+        {
+          "key": "D",
+          "text": "打扫"
+        }
+      ],
+      "answer": "ABC",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "judge-1",
+      "index": 132,
+      "type": "judge",
+      "num": 1,
+      "unit": 1,
+      "unitName": "习题1 · 身心健康",
+      "unitFullName": "职业健康与医学生身心健康",
+      "sourceSet": 1,
+      "sourceNum": 37,
+      "sourceLabel": "习题1 #37",
+      "stem": "医学劳动促进医学生动作协调的主要原因是促进肌肉收缩放松和血液循环( )",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "A",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "judge-2",
+      "index": 133,
+      "type": "judge",
+      "num": 2,
+      "unit": 1,
+      "unitName": "习题1 · 身心健康",
+      "unitFullName": "职业健康与医学生身心健康",
+      "sourceSet": 1,
+      "sourceNum": 38,
+      "sourceLabel": "习题1 #38",
+      "stem": "身体健康的精神支柱是社会适应性和心理健康( )",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "B",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "judge-3",
+      "index": 134,
+      "type": "judge",
+      "num": 3,
+      "unit": 1,
+      "unitName": "习题1 · 身心健康",
+      "unitFullName": "职业健康与医学生身心健康",
+      "sourceSet": 1,
+      "sourceNum": 39,
+      "sourceLabel": "习题1 #39",
+      "stem": "心理健康对身体健康没有作用( )",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "B",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "judge-4",
+      "index": 135,
+      "type": "judge",
+      "num": 4,
+      "unit": 1,
+      "unitName": "习题1 · 身心健康",
+      "unitFullName": "职业健康与医学生身心健康",
+      "sourceSet": 1,
+      "sourceNum": 40,
+      "sourceLabel": "习题1 #40",
+      "stem": "心理健康的物质基础是良好社会环境( )",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "B",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "judge-5",
+      "index": 136,
+      "type": "judge",
+      "num": 5,
+      "unit": 1,
+      "unitName": "习题1 · 身心健康",
+      "unitFullName": "职业健康与医学生身心健康",
+      "sourceSet": 1,
+      "sourceNum": 41,
+      "sourceLabel": "习题1 #41",
+      "stem": "社会适应性取决于心理和生理的素质状况( )",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "A",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "judge-6",
+      "index": 137,
+      "type": "judge",
+      "num": 6,
+      "unit": 1,
+      "unitName": "习题1 · 身心健康",
+      "unitFullName": "职业健康与医学生身心健康",
+      "sourceSet": 1,
+      "sourceNum": 42,
+      "sourceLabel": "习题1 #42",
+      "stem": "压力对身心的影响只有负面性。( )",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "B",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "judge-7",
+      "index": 138,
+      "type": "judge",
+      "num": 7,
+      "unit": 1,
+      "unitName": "习题1 · 身心健康",
+      "unitFullName": "职业健康与医学生身心健康",
+      "sourceSet": 1,
+      "sourceNum": 43,
+      "sourceLabel": "习题1 #43",
+      "stem": "卫生健康工作者长期背负心理压力会表现出对服务对象的冷漠。( )",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "A",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "judge-8",
+      "index": 139,
+      "type": "judge",
+      "num": 8,
+      "unit": 1,
+      "unitName": "习题1 · 身心健康",
+      "unitFullName": "职业健康与医学生身心健康",
+      "sourceSet": 1,
+      "sourceNum": 44,
+      "sourceLabel": "习题1 #44",
+      "stem": "卫生健康工作者长期背负心理压力会表现出对工作的厌倦。( )",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "A",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "judge-9",
+      "index": 140,
+      "type": "judge",
+      "num": 9,
+      "unit": 1,
+      "unitName": "习题1 · 身心健康",
+      "unitFullName": "职业健康与医学生身心健康",
+      "sourceSet": 1,
+      "sourceNum": 45,
+      "sourceLabel": "习题1 #45",
+      "stem": "卫生健康工作者长期背负心理压力会面临抑郁、焦躁不安等情绪的威胁。( )",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "A",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "judge-10",
+      "index": 141,
+      "type": "judge",
+      "num": 10,
+      "unit": 1,
+      "unitName": "习题1 · 身心健康",
+      "unitFullName": "职业健康与医学生身心健康",
+      "sourceSet": 1,
+      "sourceNum": 46,
+      "sourceLabel": "习题1 #46",
+      "stem": "具有职业倦怠的卫生健康工作者，头疼症状会持续很长时间( )",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "A",
+      "tip": "初答错。平台判对。职业倦怠可能伴随头痛，临床上并无头痛持续时间这一诊断条件。",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "judge-11",
+      "index": 142,
+      "type": "judge",
+      "num": 11,
+      "unit": 1,
+      "unitName": "习题1 · 身心健康",
+      "unitFullName": "职业健康与医学生身心健康",
+      "sourceSet": 1,
+      "sourceNum": 47,
+      "sourceLabel": "习题1 #47",
+      "stem": "焦虑是一种异常的病理性的情感反应。( )",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "B",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "judge-12",
+      "index": 143,
+      "type": "judge",
+      "num": 12,
+      "unit": 1,
+      "unitName": "习题1 · 身心健康",
+      "unitFullName": "职业健康与医学生身心健康",
+      "sourceSet": 1,
+      "sourceNum": 48,
+      "sourceLabel": "习题1 #48",
+      "stem": "卫生健康工作者的抑郁和焦虑与工作性质无关。( )",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "B",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "judge-13",
+      "index": 144,
+      "type": "judge",
+      "num": 13,
+      "unit": 1,
+      "unitName": "习题1 · 身心健康",
+      "unitFullName": "职业健康与医学生身心健康",
+      "sourceSet": 1,
+      "sourceNum": 49,
+      "sourceLabel": "习题1 #49",
+      "stem": "抑郁的体验比任何一种单一性负性情绪更强烈，持续时间更长。( )",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "A",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "judge-14",
+      "index": 145,
+      "type": "judge",
+      "num": 14,
+      "unit": 1,
+      "unitName": "习题1 · 身心健康",
+      "unitFullName": "职业健康与医学生身心健康",
+      "sourceSet": 1,
+      "sourceNum": 50,
+      "sourceLabel": "习题1 #50",
+      "stem": "抑郁对卫生健康工作者的职业能力没有影响。( )",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "B",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "judge-15",
+      "index": 146,
+      "type": "judge",
+      "num": 15,
+      "unit": 2,
+      "unitName": "习题2 · 安全伦理与能力",
+      "unitFullName": "劳动安全、医学伦理与职业能力",
+      "sourceSet": 2,
+      "sourceNum": 46,
+      "sourceLabel": "习题2 #46",
+      "stem": "医学生在医疗实习中与患者的纠纷通常表现为行政责任 ( )",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "B",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "judge-16",
+      "index": 147,
+      "type": "judge",
+      "num": 16,
+      "unit": 2,
+      "unitName": "习题2 · 安全伦理与能力",
+      "unitFullName": "劳动安全、医学伦理与职业能力",
+      "sourceSet": 2,
+      "sourceNum": 47,
+      "sourceLabel": "习题2 #47",
+      "stem": "医学生在校园的纠纷主要表现为触犯刑事法律( )",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "B",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "judge-17",
+      "index": 148,
+      "type": "judge",
+      "num": 17,
+      "unit": 2,
+      "unitName": "习题2 · 安全伦理与能力",
+      "unitFullName": "劳动安全、医学伦理与职业能力",
+      "sourceSet": 2,
+      "sourceNum": 48,
+      "sourceLabel": "习题2 #48",
+      "stem": "医学生在劳动过程中难免与他人产生争执，要有意识保留证据 ( )",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "A",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "judge-18",
+      "index": 149,
+      "type": "judge",
+      "num": 18,
+      "unit": 2,
+      "unitName": "习题2 · 安全伦理与能力",
+      "unitFullName": "劳动安全、医学伦理与职业能力",
+      "sourceSet": 2,
+      "sourceNum": 49,
+      "sourceLabel": "习题2 #49",
+      "stem": "国家对医学生有保护，所以在劳动过程中不用担心行为后果( )",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "B",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "judge-19",
+      "index": 150,
+      "type": "judge",
+      "num": 19,
+      "unit": 2,
+      "unitName": "习题2 · 安全伦理与能力",
+      "unitFullName": "劳动安全、医学伦理与职业能力",
+      "sourceSet": 2,
+      "sourceNum": 50,
+      "sourceLabel": "习题2 #50",
+      "stem": "医学生树立正确的劳动态度，应当恪守正确的劳动伦理( )",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "A",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "judge-20",
+      "index": 151,
+      "type": "judge",
+      "num": 20,
+      "unit": 2,
+      "unitName": "习题2 · 安全伦理与能力",
+      "unitFullName": "劳动安全、医学伦理与职业能力",
+      "sourceSet": 2,
+      "sourceNum": 51,
+      "sourceLabel": "习题2 #51",
+      "stem": "医学生在劳动过程中应当尊重患者的隐私，体现的职业伦理原则是尊重自主原则( )",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "A",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "judge-21",
+      "index": 152,
+      "type": "judge",
+      "num": 21,
+      "unit": 2,
+      "unitName": "习题2 · 安全伦理与能力",
+      "unitFullName": "劳动安全、医学伦理与职业能力",
+      "sourceSet": 2,
+      "sourceNum": 52,
+      "sourceLabel": "习题2 #52",
+      "stem": "医学创新绝大部分都需要进行人体试验，放在优先考虑的地位是维护受试者的利益( )",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "A",
+      "tip": "涉及人的研究应优先保护研究参与者。题干对需要人体试验的比例未提供依据。",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "judge-22",
+      "index": 153,
+      "type": "judge",
+      "num": 22,
+      "unit": 2,
+      "unitName": "习题2 · 安全伦理与能力",
+      "unitFullName": "劳动安全、医学伦理与职业能力",
+      "sourceSet": 2,
+      "sourceNum": 53,
+      "sourceLabel": "习题2 #53",
+      "stem": "在医学创新中，试验者应向受试者提供足够的信息和能理解的语言文字，体现的伦理原则是知情同意原则( )",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "A",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "judge-23",
+      "index": 154,
+      "type": "judge",
+      "num": 23,
+      "unit": 2,
+      "unitName": "习题2 · 安全伦理与能力",
+      "unitFullName": "劳动安全、医学伦理与职业能力",
+      "sourceSet": 2,
+      "sourceNum": 54,
+      "sourceLabel": "习题2 #54",
+      "stem": "医学生的劳动安全离不开劳动保护( )",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "A",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "judge-24",
+      "index": 155,
+      "type": "judge",
+      "num": 24,
+      "unit": 2,
+      "unitName": "习题2 · 安全伦理与能力",
+      "unitFullName": "劳动安全、医学伦理与职业能力",
+      "sourceSet": 2,
+      "sourceNum": 55,
+      "sourceLabel": "习题2 #55",
+      "stem": "劳动保护是指保护劳动者在劳动生产过程中的安全与健康( )",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "A",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "judge-25",
+      "index": 156,
+      "type": "judge",
+      "num": 25,
+      "unit": 2,
+      "unitName": "习题2 · 安全伦理与能力",
+      "unitFullName": "劳动安全、医学伦理与职业能力",
+      "sourceSet": 2,
+      "sourceNum": 56,
+      "sourceLabel": "习题2 #56",
+      "stem": "劳动保护的内容也包括国家为保护劳动者在劳动过程中的安全和健康而制定的法律法规( )",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "A",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "judge-26",
+      "index": 157,
+      "type": "judge",
+      "num": 26,
+      "unit": 2,
+      "unitName": "习题2 · 安全伦理与能力",
+      "unitFullName": "劳动安全、医学伦理与职业能力",
+      "sourceSet": 2,
+      "sourceNum": 57,
+      "sourceLabel": "习题2 #57",
+      "stem": "我国劳动保护一视同仁，并不对女职工和未成年工予以特殊劳动保护( )",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "B",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "judge-27",
+      "index": 158,
+      "type": "judge",
+      "num": 27,
+      "unit": 2,
+      "unitName": "习题2 · 安全伦理与能力",
+      "unitFullName": "劳动安全、医学伦理与职业能力",
+      "sourceSet": 2,
+      "sourceNum": 58,
+      "sourceLabel": "习题2 #58",
+      "stem": "“有利于患者”是医学对医务人员提出的最基本的道德要求( )",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "A",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "judge-28",
+      "index": 159,
+      "type": "judge",
+      "num": 28,
+      "unit": 2,
+      "unitName": "习题2 · 安全伦理与能力",
+      "unitFullName": "劳动安全、医学伦理与职业能力",
+      "sourceSet": 2,
+      "sourceNum": 59,
+      "sourceLabel": "习题2 #59",
+      "stem": "狭义的有利原则是指医务人员的诊治、护理行为对患者确有助益( )",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "A",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "judge-29",
+      "index": 160,
+      "type": "judge",
+      "num": 29,
+      "unit": 2,
+      "unitName": "习题2 · 安全伦理与能力",
+      "unitFullName": "劳动安全、医学伦理与职业能力",
+      "sourceSet": 2,
+      "sourceNum": 60,
+      "sourceLabel": "习题2 #60",
+      "stem": "广义的有利原则是指医务人员的诊治、护理行为不仅对患者有利，而且有利于医学事业和医学科学的发展，有利于促进人类的健康和福祉( )",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "A",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "judge-30",
+      "index": 161,
+      "type": "judge",
+      "num": 30,
+      "unit": 2,
+      "unitName": "习题2 · 安全伦理与能力",
+      "unitFullName": "劳动安全、医学伦理与职业能力",
+      "sourceSet": 2,
+      "sourceNum": 61,
+      "sourceLabel": "习题2 #61",
+      "stem": "医学劳动行为应以市场为导向，经济利益优先于患者利益( )",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "B",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "judge-31",
+      "index": 162,
+      "type": "judge",
+      "num": 31,
+      "unit": 2,
+      "unitName": "习题2 · 安全伦理与能力",
+      "unitFullName": "劳动安全、医学伦理与职业能力",
+      "sourceSet": 2,
+      "sourceNum": 62,
+      "sourceLabel": "习题2 #62",
+      "stem": "公正可以分为形式公正和内容公正两个层面( )",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "A",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "judge-32",
+      "index": 163,
+      "type": "judge",
+      "num": 32,
+      "unit": 2,
+      "unitName": "习题2 · 安全伦理与能力",
+      "unitFullName": "劳动安全、医学伦理与职业能力",
+      "sourceSet": 2,
+      "sourceNum": 63,
+      "sourceLabel": "习题2 #63",
+      "stem": "形式公正是指将有关的类似个案以同样的准则加以处理( )",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "A",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "judge-33",
+      "index": 164,
+      "type": "judge",
+      "num": 33,
+      "unit": 2,
+      "unitName": "习题2 · 安全伦理与能力",
+      "unitFullName": "劳动安全、医学伦理与职业能力",
+      "sourceSet": 2,
+      "sourceNum": 64,
+      "sourceLabel": "习题2 #64",
+      "stem": "内容公正则是指依据个人的需要、能力、对社会的贡献、家庭的角色地位、疾病的科研价值等分配相应的负担和收益( )",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "A",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "judge-34",
+      "index": 165,
+      "type": "judge",
+      "num": 34,
+      "unit": 2,
+      "unitName": "习题2 · 安全伦理与能力",
+      "unitFullName": "劳动安全、医学伦理与职业能力",
+      "sourceSet": 2,
+      "sourceNum": 65,
+      "sourceLabel": "习题2 #65",
+      "stem": "医疗资源分配公正则要求以效率优先、兼顾公平为基本原则( )",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "B",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "judge-35",
+      "index": 166,
+      "type": "judge",
+      "num": 35,
+      "unit": 2,
+      "unitName": "习题2 · 安全伦理与能力",
+      "unitFullName": "劳动安全、医学伦理与职业能力",
+      "sourceSet": 2,
+      "sourceNum": 66,
+      "sourceLabel": "习题2 #66",
+      "stem": "对无能力做出同意的受试者，可以免除知情同意( )",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "B",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "judge-36",
+      "index": 167,
+      "type": "judge",
+      "num": 36,
+      "unit": 2,
+      "unitName": "习题2 · 安全伦理与能力",
+      "unitFullName": "劳动安全、医学伦理与职业能力",
+      "sourceSet": 2,
+      "sourceNum": 67,
+      "sourceLabel": "习题2 #67",
+      "stem": "知情同意的说明过程应采用受试者或其合法代表能理解的语言和文字( )",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "A",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "judge-37",
+      "index": 168,
+      "type": "judge",
+      "num": 37,
+      "unit": 2,
+      "unitName": "习题2 · 安全伦理与能力",
+      "unitFullName": "劳动安全、医学伦理与职业能力",
+      "sourceSet": 2,
+      "sourceNum": 68,
+      "sourceLabel": "习题2 #68",
+      "stem": "试验者应向受试者提供足够的信息，包括试验目的、方法、预期效益、资金来源、研究者的身份、可能的风险与不适等( )",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "A",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "judge-38",
+      "index": 169,
+      "type": "judge",
+      "num": 38,
+      "unit": 2,
+      "unitName": "习题2 · 安全伦理与能力",
+      "unitFullName": "劳动安全、医学伦理与职业能力",
+      "sourceSet": 2,
+      "sourceNum": 69,
+      "sourceLabel": "习题2 #69",
+      "stem": "“健康服务必须以人为中心”体现医学职业能力的特点是整体性( )",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "A",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "judge-39",
+      "index": 170,
+      "type": "judge",
+      "num": 39,
+      "unit": 2,
+      "unitName": "习题2 · 安全伦理与能力",
+      "unitFullName": "劳动安全、医学伦理与职业能力",
+      "sourceSet": 2,
+      "sourceNum": 70,
+      "sourceLabel": "习题2 #70",
+      "stem": "通过病例讨论评价学生的医学职业能力是完成程序化任务的能力( )",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "A",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "judge-40",
+      "index": 171,
+      "type": "judge",
+      "num": 40,
+      "unit": 3,
+      "unitName": "习题3 · 能力法律与劳动观",
+      "unitFullName": "医学职业能力、法律保障与劳动观",
+      "sourceSet": 3,
+      "sourceNum": 67,
+      "sourceLabel": "习题3 #67",
+      "stem": "发现临床问题主动查找相关知识是因为知识在专业劳动实践中内化( )",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "A",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "judge-41",
+      "index": 172,
+      "type": "judge",
+      "num": 41,
+      "unit": 3,
+      "unitName": "习题3 · 能力法律与劳动观",
+      "unitFullName": "医学职业能力、法律保障与劳动观",
+      "sourceSet": 3,
+      "sourceNum": 68,
+      "sourceLabel": "习题3 #68",
+      "stem": "在临床实践中践行“病人至上”，体现的是职业道德在健康服务中扎根( )",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "A",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "judge-42",
+      "index": 173,
+      "type": "judge",
+      "num": 42,
+      "unit": 3,
+      "unitName": "习题3 · 能力法律与劳动观",
+      "unitFullName": "医学职业能力、法律保障与劳动观",
+      "sourceSet": 3,
+      "sourceNum": 69,
+      "sourceLabel": "习题3 #69",
+      "stem": "暑期“三下乡”义诊活动中对患者一视同仁，体现的是职业道德在健康服务中扎根( )",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "A",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "judge-43",
+      "index": 174,
+      "type": "judge",
+      "num": 43,
+      "unit": 3,
+      "unitName": "习题3 · 能力法律与劳动观",
+      "unitFullName": "医学职业能力、法律保障与劳动观",
+      "sourceSet": 3,
+      "sourceNum": 70,
+      "sourceLabel": "习题3 #70",
+      "stem": "为改善医学生“理论多、实践少 ”的问题，需要知识在专业劳动实践中内化( )",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "A",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "judge-44",
+      "index": 175,
+      "type": "judge",
+      "num": 44,
+      "unit": 3,
+      "unitName": "习题3 · 能力法律与劳动观",
+      "unitFullName": "医学职业能力、法律保障与劳动观",
+      "sourceSet": 3,
+      "sourceNum": 71,
+      "sourceLabel": "习题3 #71",
+      "stem": "带教老师向医学生强调:给病人做检查时应注意保护病人隐私。这体现的是职业道德在健康服务中扎根( )",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "A",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "judge-45",
+      "index": 176,
+      "type": "judge",
+      "num": 45,
+      "unit": 3,
+      "unitName": "习题3 · 能力法律与劳动观",
+      "unitFullName": "医学职业能力、法律保障与劳动观",
+      "sourceSet": 3,
+      "sourceNum": 72,
+      "sourceLabel": "习题3 #72",
+      "stem": "在临床科室轮转完成培养方案中的各类临床技能培训，强调的是医学技能通过实践训练纯熟( )",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "A",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "judge-46",
+      "index": 177,
+      "type": "judge",
+      "num": 46,
+      "unit": 3,
+      "unitName": "习题3 · 能力法律与劳动观",
+      "unitFullName": "医学职业能力、法律保障与劳动观",
+      "sourceSet": 3,
+      "sourceNum": 73,
+      "sourceLabel": "习题3 #73",
+      "stem": "作为临床教学基地的医疗卫生机构，应当为医学生参与临床诊疗活动提供必要的条件，但不包括购买工伤保险( )",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "A",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "judge-47",
+      "index": 178,
+      "type": "judge",
+      "num": 47,
+      "unit": 3,
+      "unitName": "习题3 · 能力法律与劳动观",
+      "unitFullName": "医学职业能力、法律保障与劳动观",
+      "sourceSet": 3,
+      "sourceNum": 74,
+      "sourceLabel": "习题3 #74",
+      "stem": "劳动者在试用期内，可以随时通知用人单位解除劳动合同( )",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "A",
+      "tip": "《劳动合同法》第 37 条规定，劳动者在试用期内提前三日通知用人单位。",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "judge-48",
+      "index": 179,
+      "type": "judge",
+      "num": 48,
+      "unit": 3,
+      "unitName": "习题3 · 能力法律与劳动观",
+      "unitFullName": "医学职业能力、法律保障与劳动观",
+      "sourceSet": 3,
+      "sourceNum": 75,
+      "sourceLabel": "习题3 #75",
+      "stem": "劳动合同法调整的劳动关系是一种人身关系和财产关系相结合的社会关系( )",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "A",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "judge-49",
+      "index": 180,
+      "type": "judge",
+      "num": 49,
+      "unit": 3,
+      "unitName": "习题3 · 能力法律与劳动观",
+      "unitFullName": "医学职业能力、法律保障与劳动观",
+      "sourceSet": 3,
+      "sourceNum": 76,
+      "sourceLabel": "习题3 #76",
+      "stem": "劳动者可以随时解除劳动合同的法定情形是，用人单位未依法为劳动者缴纳社会保险费( )",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "A",
+      "tip": "第 38 条允许因用人单位未依法缴纳社会保险费解除合同。其第二款另列无需事先告知即可立即解除的情形。",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "judge-50",
+      "index": 181,
+      "type": "judge",
+      "num": 50,
+      "unit": 3,
+      "unitName": "习题3 · 能力法律与劳动观",
+      "unitFullName": "医学职业能力、法律保障与劳动观",
+      "sourceSet": 3,
+      "sourceNum": 77,
+      "sourceLabel": "习题3 #77",
+      "stem": "马克思指出:“各种经济时代的区分，不在于生产什么，而在于怎样生产，用什么劳动资料生产。”可见，劳动过程集中反映了生产力( )",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "A",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "judge-51",
+      "index": 182,
+      "type": "judge",
+      "num": 51,
+      "unit": 3,
+      "unitName": "习题3 · 能力法律与劳动观",
+      "unitFullName": "医学职业能力、法律保障与劳动观",
+      "sourceSet": 3,
+      "sourceNum": 78,
+      "sourceLabel": "习题3 #78",
+      "stem": "马克思的劳动价值论，特别强调了在价值创造和价值形成过程中，劳动起的决定性作用，人的劳动完成以后凝结在产品中的人的劳动被称为物化劳动( )",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "A",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "judge-52",
+      "index": 183,
+      "type": "judge",
+      "num": 52,
+      "unit": 3,
+      "unitName": "习题3 · 能力法律与劳动观",
+      "unitFullName": "医学职业能力、法律保障与劳动观",
+      "sourceSet": 3,
+      "sourceNum": 79,
+      "sourceLabel": "习题3 #79",
+      "stem": "大学生在志愿参与到疫情防控之后，认识到了医务工作者的伟大与艰辛，决定向他们学习，投身到医务劳动之中，更好地服务于人民，这体现了劳动有助于提高个人精神品格( )",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "A",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "judge-53",
+      "index": 184,
+      "type": "judge",
+      "num": 53,
+      "unit": 3,
+      "unitName": "习题3 · 能力法律与劳动观",
+      "unitFullName": "医学职业能力、法律保障与劳动观",
+      "sourceSet": 3,
+      "sourceNum": 80,
+      "sourceLabel": "习题3 #80",
+      "stem": "新时代中国特色社会主义建设中的劳动主体是亿万劳动群众( )",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "A",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "judge-54",
+      "index": 185,
+      "type": "judge",
+      "num": 54,
+      "unit": 4,
+      "unitName": "习题4 · 劳动与医学发展",
+      "unitFullName": "劳动与医学发展",
+      "sourceSet": 4,
+      "sourceNum": 23,
+      "sourceLabel": "习题4 #23",
+      "stem": "医学劳动与医学生劳动的关系是医学劳动与医学生劳动的关系有交叉与重合( )",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "A",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "judge-55",
+      "index": 186,
+      "type": "judge",
+      "num": 55,
+      "unit": 4,
+      "unitName": "习题4 · 劳动与医学发展",
+      "unitFullName": "劳动与医学发展",
+      "sourceSet": 4,
+      "sourceNum": 24,
+      "sourceLabel": "习题4 #24",
+      "stem": "医学劳动区别于其他劳动的根本之处在医学劳动的客体是人( )",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "A",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": []
+    },
+    {
+      "id": "blank-1",
+      "index": 187,
+      "type": "blank",
+      "num": 1,
+      "unit": 2,
+      "unitName": "习题2 · 安全伦理与能力",
+      "unitFullName": "劳动安全、医学伦理与职业能力",
+      "sourceSet": 2,
+      "sourceNum": 33,
+      "sourceLabel": "习题2 #33",
+      "stem": "____行为可能会加重医学生的身体劳累",
+      "options": [],
+      "answer": "长时间坐姿不动",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": [],
+      "blanks": [
+        "长时间坐姿不动"
+      ],
+      "blankAliases": [
+        [
+          "长时间坐姿不动"
+        ]
+      ]
+    },
+    {
+      "id": "blank-2",
+      "index": 188,
+      "type": "blank",
+      "num": 2,
+      "unit": 2,
+      "unitName": "习题2 · 安全伦理与能力",
+      "unitFullName": "劳动安全、医学伦理与职业能力",
+      "sourceSet": 2,
+      "sourceNum": 34,
+      "sourceLabel": "习题2 #34",
+      "stem": "对于医学生而言，____行为对保持健康最为重要?",
+      "options": [],
+      "answer": "积极参与体育锻炼",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": [],
+      "blanks": [
+        "积极参与体育锻炼"
+      ],
+      "blankAliases": [
+        [
+          "积极参与体育锻炼"
+        ]
+      ]
+    },
+    {
+      "id": "blank-3",
+      "index": 189,
+      "type": "blank",
+      "num": 3,
+      "unit": 2,
+      "unitName": "习题2 · 安全伦理与能力",
+      "unitFullName": "劳动安全、医学伦理与职业能力",
+      "sourceSet": 2,
+      "sourceNum": 35,
+      "sourceLabel": "习题2 #35",
+      "stem": "法律责任中吊销许可证或执照的是 ____",
+      "options": [],
+      "answer": "行政责任",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": [],
+      "blanks": [
+        "行政责任"
+      ],
+      "blankAliases": [
+        [
+          "行政责任"
+        ]
+      ]
+    },
+    {
+      "id": "blank-4",
+      "index": 190,
+      "type": "blank",
+      "num": 4,
+      "unit": 2,
+      "unitName": "习题2 · 安全伦理与能力",
+      "unitFullName": "劳动安全、医学伦理与职业能力",
+      "sourceSet": 2,
+      "sourceNum": 36,
+      "sourceLabel": "习题2 #36",
+      "stem": "法律责任中停止侵害、赔偿损失的是 ____",
+      "options": [],
+      "answer": "民事责任",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": [],
+      "blanks": [
+        "民事责任"
+      ],
+      "blankAliases": [
+        [
+          "民事责任"
+        ]
+      ]
+    },
+    {
+      "id": "blank-5",
+      "index": 191,
+      "type": "blank",
+      "num": 5,
+      "unit": 2,
+      "unitName": "习题2 · 安全伦理与能力",
+      "unitFullName": "劳动安全、医学伦理与职业能力",
+      "sourceSet": 2,
+      "sourceNum": 37,
+      "sourceLabel": "习题2 #37",
+      "stem": "医学职业能力中专业知识包括____、____、____",
+      "options": [],
+      "answer": "基础课程知识 / 专业课程知识 / 过渡桥梁课程知识",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": [],
+      "blanks": [
+        "基础课程知识",
+        "专业课程知识",
+        "过渡桥梁课程知识"
+      ],
+      "blankAliases": [
+        [
+          "基础课程知识"
+        ],
+        [
+          "专业课程知识"
+        ],
+        [
+          "过渡桥梁课程知识"
+        ]
+      ],
+      "unorderedBlanks": true
+    },
+    {
+      "id": "blank-6",
+      "index": 192,
+      "type": "blank",
+      "num": 6,
+      "unit": 2,
+      "unitName": "习题2 · 安全伦理与能力",
+      "unitFullName": "劳动安全、医学伦理与职业能力",
+      "sourceSet": 2,
+      "sourceNum": 38,
+      "sourceLabel": "习题2 #38",
+      "stem": "医学职业能力中专业技能的是____、____、____",
+      "options": [],
+      "answer": "实际操作能力 / 团队合作能力 / 沟通交流能力",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": [],
+      "blanks": [
+        "实际操作能力",
+        "团队合作能力",
+        "沟通交流能力"
+      ],
+      "blankAliases": [
+        [
+          "实际操作能力"
+        ],
+        [
+          "团队合作能力"
+        ],
+        [
+          "沟通交流能力"
+        ]
+      ],
+      "unorderedBlanks": true
+    },
+    {
+      "id": "blank-7",
+      "index": 193,
+      "type": "blank",
+      "num": 7,
+      "unit": 2,
+      "unitName": "习题2 · 安全伦理与能力",
+      "unitFullName": "劳动安全、医学伦理与职业能力",
+      "sourceSet": 2,
+      "sourceNum": 39,
+      "sourceLabel": "习题2 #39",
+      "stem": "医学职业价值的核心是____",
+      "options": [],
+      "answer": "利他精神",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": [],
+      "blanks": [
+        "利他精神"
+      ],
+      "blankAliases": [
+        [
+          "利他精神"
+        ]
+      ]
+    },
+    {
+      "id": "blank-8",
+      "index": 194,
+      "type": "blank",
+      "num": 8,
+      "unit": 2,
+      "unitName": "习题2 · 安全伦理与能力",
+      "unitFullName": "劳动安全、医学伦理与职业能力",
+      "sourceSet": 2,
+      "sourceNum": 40,
+      "sourceLabel": "习题2 #40",
+      "stem": "“以患者为中心”体现的职业道德是____",
+      "options": [],
+      "answer": "尊重病人权利",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": [],
+      "blanks": [
+        "尊重病人权利"
+      ],
+      "blankAliases": [
+        [
+          "尊重病人权利"
+        ]
+      ]
+    },
+    {
+      "id": "blank-9",
+      "index": 195,
+      "type": "blank",
+      "num": 9,
+      "unit": 2,
+      "unitName": "习题2 · 安全伦理与能力",
+      "unitFullName": "劳动安全、医学伦理与职业能力",
+      "sourceSet": 2,
+      "sourceNum": 41,
+      "sourceLabel": "习题2 #41",
+      "stem": "医学职业能力中心理素质包括____、____、____",
+      "options": [],
+      "answer": "社会适应能力 / 养成良好性格 / 承受挫折能力",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": [],
+      "blanks": [
+        "社会适应能力",
+        "养成良好性格",
+        "承受挫折能力"
+      ],
+      "blankAliases": [
+        [
+          "社会适应能力"
+        ],
+        [
+          "养成良好性格"
+        ],
+        [
+          "承受挫折能力"
+        ]
+      ],
+      "unorderedBlanks": true
+    },
+    {
+      "id": "blank-10",
+      "index": 196,
+      "type": "blank",
+      "num": 10,
+      "unit": 2,
+      "unitName": "习题2 · 安全伦理与能力",
+      "unitFullName": "劳动安全、医学伦理与职业能力",
+      "sourceSet": 2,
+      "sourceNum": 42,
+      "sourceLabel": "习题2 #42",
+      "stem": "我国传统文化中“己欲立而立人，己欲达而达人”体现的观点是____",
+      "options": [],
+      "answer": "利他精神",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": [],
+      "blanks": [
+        "利他精神"
+      ],
+      "blankAliases": [
+        [
+          "利他精神"
+        ]
+      ]
+    },
+    {
+      "id": "blank-11",
+      "index": 197,
+      "type": "blank",
+      "num": 11,
+      "unit": 2,
+      "unitName": "习题2 · 安全伦理与能力",
+      "unitFullName": "劳动安全、医学伦理与职业能力",
+      "sourceSet": 2,
+      "sourceNum": 43,
+      "sourceLabel": "习题2 #43",
+      "stem": "医学生应该践行南丁格尔精神体现的职业道德是____",
+      "options": [],
+      "answer": "职业态度和理想",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": [],
+      "blanks": [
+        "职业态度和理想"
+      ],
+      "blankAliases": [
+        [
+          "职业态度和理想"
+        ]
+      ]
+    },
+    {
+      "id": "blank-12",
+      "index": 198,
+      "type": "blank",
+      "num": 12,
+      "unit": 2,
+      "unitName": "习题2 · 安全伦理与能力",
+      "unitFullName": "劳动安全、医学伦理与职业能力",
+      "sourceSet": 2,
+      "sourceNum": 44,
+      "sourceLabel": "习题2 #44",
+      "stem": "为了适应医学模式的变化，医学职业能力需要具备特征是____",
+      "options": [],
+      "answer": "发展性",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": [],
+      "blanks": [
+        "发展性"
+      ],
+      "blankAliases": [
+        [
+          "发展性"
+        ]
+      ]
+    },
+    {
+      "id": "blank-13",
+      "index": 199,
+      "type": "blank",
+      "num": 13,
+      "unit": 2,
+      "unitName": "习题2 · 安全伦理与能力",
+      "unitFullName": "劳动安全、医学伦理与职业能力",
+      "sourceSet": 2,
+      "sourceNum": 45,
+      "sourceLabel": "习题2 #45",
+      "stem": "医学生应始终保持终身学习的习惯体现的医学职业能力特征是____",
+      "options": [],
+      "answer": "发展性",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": [],
+      "blanks": [
+        "发展性"
+      ],
+      "blankAliases": [
+        [
+          "发展性"
+        ]
+      ]
+    },
+    {
+      "id": "blank-14",
+      "index": 200,
+      "type": "blank",
+      "num": 14,
+      "unit": 3,
+      "unitName": "习题3 · 能力法律与劳动观",
+      "unitFullName": "医学职业能力、法律保障与劳动观",
+      "sourceSet": 3,
+      "sourceNum": 49,
+      "sourceLabel": "习题3 #49",
+      "stem": "当医学生从新手转变为高级初学者时体现的医学职业能力特征是____",
+      "options": [],
+      "answer": "发展性",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": [],
+      "blanks": [
+        "发展性"
+      ],
+      "blankAliases": [
+        [
+          "发展性"
+        ]
+      ]
+    },
+    {
+      "id": "blank-15",
+      "index": 201,
+      "type": "blank",
+      "num": 15,
+      "unit": 3,
+      "unitName": "习题3 · 能力法律与劳动观",
+      "unitFullName": "医学职业能力、法律保障与劳动观",
+      "sourceSet": 3,
+      "sourceNum": 50,
+      "sourceLabel": "习题3 #50",
+      "stem": "多学科会诊体现的医学职业能力是____",
+      "options": [],
+      "answer": "团队合作能力",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": [],
+      "blanks": [
+        "团队合作能力"
+      ],
+      "blankAliases": [
+        [
+          "团队合作能力"
+        ]
+      ]
+    },
+    {
+      "id": "blank-16",
+      "index": 202,
+      "type": "blank",
+      "num": 16,
+      "unit": 3,
+      "unitName": "习题3 · 能力法律与劳动观",
+      "unitFullName": "医学职业能力、法律保障与劳动观",
+      "sourceSet": 3,
+      "sourceNum": 51,
+      "sourceLabel": "习题3 #51",
+      "stem": "被视为社会生活的百科全书的法律规范是____",
+      "options": [],
+      "answer": "中华人民共和国民法典",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": [],
+      "blanks": [
+        "中华人民共和国民法典"
+      ],
+      "blankAliases": [
+        [
+          "中华人民共和国民法典",
+          "民法典"
+        ]
+      ]
+    },
+    {
+      "id": "blank-17",
+      "index": 203,
+      "type": "blank",
+      "num": 17,
+      "unit": 3,
+      "unitName": "习题3 · 能力法律与劳动观",
+      "unitFullName": "医学职业能力、法律保障与劳动观",
+      "sourceSet": 3,
+      "sourceNum": 52,
+      "sourceLabel": "习题3 #52",
+      "stem": "按照《中华人民共和国民法典》规定,最长诉讼时效为____ 年,有特殊情况的,人民法院可以根据权利人的申请决定延长。",
+      "options": [],
+      "answer": "20年",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": [],
+      "blanks": [
+        "20年"
+      ],
+      "blankAliases": [
+        [
+          "20年",
+          "20",
+          "二十年",
+          "二十"
+        ]
+      ]
+    },
+    {
+      "id": "blank-18",
+      "index": 204,
+      "type": "blank",
+      "num": 18,
+      "unit": 3,
+      "unitName": "习题3 · 能力法律与劳动观",
+      "unitFullName": "医学职业能力、法律保障与劳动观",
+      "sourceSet": 3,
+      "sourceNum": 53,
+      "sourceLabel": "习题3 #53",
+      "stem": "人格权受到侵害的，受害人的停止侵害、排除妨碍、消除危险、消除影响、恢复名誉、赔礼道歉请求权，适用的诉讼时效是____\nA. 1年　B. 3年　C. 20年　D. 不适用诉讼时效的规定",
+      "options": [],
+      "answer": "D",
+      "tip": "对应题干所列 D。",
+      "mergedSources": [],
+      "mergedIds": [],
+      "blanks": [
+        "D"
+      ],
+      "blankAliases": [
+        [
+          "D",
+          "不适用诉讼时效的规定",
+          "不适用诉讼时效"
+        ]
+      ]
+    },
+    {
+      "id": "blank-19",
+      "index": 205,
+      "type": "blank",
+      "num": 19,
+      "unit": 3,
+      "unitName": "习题3 · 能力法律与劳动观",
+      "unitFullName": "医学职业能力、法律保障与劳动观",
+      "sourceSet": 3,
+      "sourceNum": 54,
+      "sourceLabel": "习题3 #54",
+      "stem": "依据《中华人民共和国民法典》规定,医疗机构及其医务人员应当对患者的 ____和个人信息保密。泄露患者的隐私和个人信息，或者未经患者同意公开其病历资料的, ____承担侵权责任。",
+      "options": [],
+      "answer": "隐私 / 应当",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": [],
+      "blanks": [
+        "隐私",
+        "应当"
+      ],
+      "blankAliases": [
+        [
+          "隐私"
+        ],
+        [
+          "应当"
+        ]
+      ]
+    },
+    {
+      "id": "blank-20",
+      "index": 206,
+      "type": "blank",
+      "num": 20,
+      "unit": 3,
+      "unitName": "习题3 · 能力法律与劳动观",
+      "unitFullName": "医学职业能力、法律保障与劳动观",
+      "sourceSet": 3,
+      "sourceNum": 55,
+      "sourceLabel": "习题3 #55",
+      "stem": "根据《医师法》的规定，具有高等学校医学专业本科以上学历，报考执业医师资格考试的，需要在执业医师指导下，在医疗卫生机构参加医学专业工作实践满—定年限，该年限是 ____",
+      "options": [],
+      "answer": "1年",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": [],
+      "blanks": [
+        "1年"
+      ],
+      "blankAliases": [
+        [
+          "1年",
+          "1",
+          "一年"
+        ]
+      ]
+    },
+    {
+      "id": "blank-21",
+      "index": 207,
+      "type": "blank",
+      "num": 21,
+      "unit": 3,
+      "unitName": "习题3 · 能力法律与劳动观",
+      "unitFullName": "医学职业能力、法律保障与劳动观",
+      "sourceSet": 3,
+      "sourceNum": 56,
+      "sourceLabel": "习题3 #56",
+      "stem": "劳动权的核心____",
+      "options": [],
+      "answer": "就业权和择业权",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": [],
+      "blanks": [
+        "就业权和择业权"
+      ],
+      "blankAliases": [
+        [
+          "就业权和择业权"
+        ]
+      ]
+    },
+    {
+      "id": "blank-22",
+      "index": 208,
+      "type": "blank",
+      "num": 22,
+      "unit": 3,
+      "unitName": "习题3 · 能力法律与劳动观",
+      "unitFullName": "医学职业能力、法律保障与劳动观",
+      "sourceSet": 3,
+      "sourceNum": 57,
+      "sourceLabel": "习题3 #57",
+      "stem": "劳动者违反竟业限制约定的，应当按照约定向用人单位支付 ____",
+      "options": [],
+      "answer": "违约金",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": [],
+      "blanks": [
+        "违约金"
+      ],
+      "blankAliases": [
+        [
+          "违约金"
+        ]
+      ]
+    },
+    {
+      "id": "blank-23",
+      "index": 209,
+      "type": "blank",
+      "num": 23,
+      "unit": 3,
+      "unitName": "习题3 · 能力法律与劳动观",
+      "unitFullName": "医学职业能力、法律保障与劳动观",
+      "sourceSet": 3,
+      "sourceNum": 58,
+      "sourceLabel": "习题3 #58",
+      "stem": "劳动者提前 ____日以书面形式通知用人单位，可以解除劳动合同",
+      "options": [],
+      "answer": "30",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": [],
+      "blanks": [
+        "30"
+      ],
+      "blankAliases": [
+        [
+          "30",
+          "30日",
+          "30天",
+          "三十",
+          "三十日",
+          "三十天"
+        ]
+      ]
+    },
+    {
+      "id": "blank-24",
+      "index": 210,
+      "type": "blank",
+      "num": 24,
+      "unit": 3,
+      "unitName": "习题3 · 能力法律与劳动观",
+      "unitFullName": "医学职业能力、法律保障与劳动观",
+      "sourceSet": 3,
+      "sourceNum": 59,
+      "sourceLabel": "习题3 #59",
+      "stem": "“民生在勤，勤则不匮”。习近平总书记指出:“____是财富的源泉，也是幸福的源泉。”",
+      "options": [],
+      "answer": "劳动",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": [],
+      "blanks": [
+        "劳动"
+      ],
+      "blankAliases": [
+        [
+          "劳动"
+        ]
+      ]
+    },
+    {
+      "id": "blank-25",
+      "index": 211,
+      "type": "blank",
+      "num": 25,
+      "unit": 3,
+      "unitName": "习题3 · 能力法律与劳动观",
+      "unitFullName": "医学职业能力、法律保障与劳动观",
+      "sourceSet": 3,
+      "sourceNum": 60,
+      "sourceLabel": "习题3 #60",
+      "stem": "劳动不仅创造出了人特有的生物特性，也创造了人特有的____",
+      "options": [],
+      "answer": "社会属性",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": [],
+      "blanks": [
+        "社会属性"
+      ],
+      "blankAliases": [
+        [
+          "社会属性"
+        ]
+      ]
+    },
+    {
+      "id": "blank-26",
+      "index": 212,
+      "type": "blank",
+      "num": 26,
+      "unit": 3,
+      "unitName": "习题3 · 能力法律与劳动观",
+      "unitFullName": "医学职业能力、法律保障与劳动观",
+      "sourceSet": 3,
+      "sourceNum": 61,
+      "sourceLabel": "习题3 #61",
+      "stem": "异化劳动概括为____个环节",
+      "options": [],
+      "answer": "4",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": [],
+      "blanks": [
+        "4"
+      ],
+      "blankAliases": [
+        [
+          "4",
+          "4个",
+          "四",
+          "四个"
+        ]
+      ]
+    },
+    {
+      "id": "blank-27",
+      "index": 213,
+      "type": "blank",
+      "num": 27,
+      "unit": 3,
+      "unitName": "习题3 · 能力法律与劳动观",
+      "unitFullName": "医学职业能力、法律保障与劳动观",
+      "sourceSet": 3,
+      "sourceNum": 62,
+      "sourceLabel": "习题3 #62",
+      "stem": "“劳动创造了人本身”这一概念是由____提出的",
+      "options": [],
+      "answer": "恩格斯",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": [],
+      "blanks": [
+        "恩格斯"
+      ],
+      "blankAliases": [
+        [
+          "恩格斯"
+        ]
+      ]
+    },
+    {
+      "id": "blank-28",
+      "index": 214,
+      "type": "blank",
+      "num": 28,
+      "unit": 3,
+      "unitName": "习题3 · 能力法律与劳动观",
+      "unitFullName": "医学职业能力、法律保障与劳动观",
+      "sourceSet": 3,
+      "sourceNum": 63,
+      "sourceLabel": "习题3 #63",
+      "stem": "“没有坚实的物质技术基础，就不可能全面建成社会主义现代化强国。”，所以我们要始终高度重视提高劳动者的____",
+      "options": [],
+      "answer": "综合素质",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": [],
+      "blanks": [
+        "综合素质"
+      ],
+      "blankAliases": [
+        [
+          "综合素质"
+        ]
+      ]
+    },
+    {
+      "id": "blank-29",
+      "index": 215,
+      "type": "blank",
+      "num": 29,
+      "unit": 3,
+      "unitName": "习题3 · 能力法律与劳动观",
+      "unitFullName": "医学职业能力、法律保障与劳动观",
+      "sourceSet": 3,
+      "sourceNum": 64,
+      "sourceLabel": "习题3 #64",
+      "stem": "在全民族抗日战争的相持阶段，党中央发出“自己动手，丰衣足食”的号召，在根据地开展大生产运动。为后人留下了宝贵的____精神财富",
+      "options": [],
+      "answer": "南泥湾精神",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": [],
+      "blanks": [
+        "南泥湾精神"
+      ],
+      "blankAliases": [
+        [
+          "南泥湾精神"
+        ]
+      ]
+    },
+    {
+      "id": "blank-30",
+      "index": 216,
+      "type": "blank",
+      "num": 30,
+      "unit": 3,
+      "unitName": "习题3 · 能力法律与劳动观",
+      "unitFullName": "医学职业能力、法律保障与劳动观",
+      "sourceSet": 3,
+      "sourceNum": 65,
+      "sourceLabel": "习题3 #65",
+      "stem": "强调坚持和发展马克思主义，要和作为“中华民族的基因”的____相结合，将之植根本国、本民族历史文化沃土。",
+      "options": [],
+      "answer": "中华优秀传统文化",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": [],
+      "blanks": [
+        "中华优秀传统文化"
+      ],
+      "blankAliases": [
+        [
+          "中华优秀传统文化"
+        ]
+      ]
+    },
+    {
+      "id": "blank-31",
+      "index": 217,
+      "type": "blank",
+      "num": 31,
+      "unit": 3,
+      "unitName": "习题3 · 能力法律与劳动观",
+      "unitFullName": "医学职业能力、法律保障与劳动观",
+      "sourceSet": 3,
+      "sourceNum": 66,
+      "sourceLabel": "习题3 #66",
+      "stem": "习近平总书记引用“____、____”，强调全党想取得伟大的功绩就必须志向远大，要想完成中华民族伟大复兴的中国梦就必须勤奋劳动、艰苦实干。",
+      "options": [],
+      "answer": "功崇惟志 / 业广惟勤",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": [],
+      "blanks": [
+        "功崇惟志",
+        "业广惟勤"
+      ],
+      "blankAliases": [
+        [
+          "功崇惟志"
+        ],
+        [
+          "业广惟勤"
+        ]
+      ]
+    },
+    {
+      "id": "blank-32",
+      "index": 218,
+      "type": "blank",
+      "num": 32,
+      "unit": 4,
+      "unitName": "习题4 · 劳动与医学发展",
+      "unitFullName": "劳动与医学发展",
+      "sourceSet": 4,
+      "sourceNum": 19,
+      "sourceLabel": "习题4 #19",
+      "stem": "希波克拉底的治病疗法以 ____为基础?",
+      "options": [],
+      "answer": "四体液学说",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": [],
+      "blanks": [
+        "四体液学说"
+      ],
+      "blankAliases": [
+        [
+          "四体液学说"
+        ]
+      ]
+    },
+    {
+      "id": "blank-33",
+      "index": 219,
+      "type": "blank",
+      "num": 33,
+      "unit": 4,
+      "unitName": "习题4 · 劳动与医学发展",
+      "unitFullName": "劳动与医学发展",
+      "sourceSet": 4,
+      "sourceNum": 20,
+      "sourceLabel": "习题4 #20",
+      "stem": "医学的 ____化，是现代医学走向精确性的标志",
+      "options": [],
+      "answer": "数字",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": [],
+      "blanks": [
+        "数字"
+      ],
+      "blankAliases": [
+        [
+          "数字",
+          "数字化"
+        ]
+      ]
+    },
+    {
+      "id": "blank-34",
+      "index": 220,
+      "type": "blank",
+      "num": 34,
+      "unit": 4,
+      "unitName": "习题4 · 劳动与医学发展",
+      "unitFullName": "劳动与医学发展",
+      "sourceSet": 4,
+      "sourceNum": 21,
+      "sourceLabel": "习题4 #21",
+      "stem": "新时代医学劳动教育直接影响了社会主义卫生事业接班人的____和____",
+      "options": [],
+      "answer": "劳动精神面貌 / 劳动价值取向和劳动技能水平",
+      "tip": "",
+      "mergedSources": [],
+      "mergedIds": [],
+      "blanks": [
+        "劳动精神面貌",
+        "劳动价值取向和劳动技能水平"
+      ],
+      "blankAliases": [
+        [
+          "劳动精神面貌"
+        ],
+        [
+          "劳动价值取向和劳动技能水平"
+        ]
+      ],
+      "unorderedBlanks": true
+    },
+    {
+      "id": "blank-35",
+      "index": 221,
+      "type": "blank",
+      "num": 35,
+      "unit": 4,
+      "unitName": "习题4 · 劳动与医学发展",
+      "unitFullName": "劳动与医学发展",
+      "sourceSet": 4,
+      "sourceNum": 22,
+      "sourceLabel": "习题4 #22",
+      "stem": "国务院办公厅印发的《关于深化医教协同进一步推进医学教育改革与发展的意见》中指出，“要以____为导向，加强临床实践能力培养”",
+      "options": [],
+      "answer": "岗位胜任力",
+      "tip": "教育部另有推进以胜任力为导向的教育教学改革的公开表述。",
+      "mergedSources": [],
+      "mergedIds": [],
+      "blanks": [
+        "岗位胜任力"
+      ],
+      "blankAliases": [
+        [
+          "岗位胜任力",
+          "岗位"
+        ]
+      ]
+    }
+  ],
+  "duplicateMap": {
+    "s4-q5": {
+      "target": "single-81",
+      "dupLabel": "习题4 #5",
+      "dupNum": 5,
+      "keyMap": {
+        "A": "A",
+        "B": "B",
+        "C": "C",
+        "D": "D"
+      },
+      "rawOptions": {
+        "A": "精确性",
+        "B": "持续性",
+        "C": "探索性",
+        "D": "社会性"
+      }
+    },
+    "s4-q6": {
+      "target": "single-82",
+      "dupLabel": "习题4 #6",
+      "dupNum": 6,
+      "keyMap": {
+        "A": "A",
+        "B": "B",
+        "C": "C",
+        "D": "D"
+      },
+      "rawOptions": {
+        "A": "都具有复杂性的特点",
+        "B": "两者所包含的各种性质的劳动中共同的是由医学生参与的并与医学相关的劳动",
+        "C": "医学劳动的所有特点在两者中都有所体现",
+        "D": "两者均属劳动这一概念的下属概念"
+      }
+    },
+    "s4-q7": {
+      "target": "single-84",
+      "dupLabel": "习题4 #7",
+      "dupNum": 7,
+      "keyMap": {
+        "A": "A",
+        "B": "B",
+        "C": "C",
+        "D": "D"
+      },
+      "rawOptions": {
+        "A": "动物本能",
+        "B": "巫术",
+        "C": "劳动",
+        "D": "爱"
+      }
+    }
+  }
+}
