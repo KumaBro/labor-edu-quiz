@@ -2308,3 +2308,289 @@ mark.hl {
 [data-theme="dark"] .badge-anki {
   color: #0d1915;
 }
+
+/* 九宫格数字键盘密码锁 */
+.lock-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.lock-card {
+  width: 100%;
+  max-width: 340px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 28px 24px 22px;
+  box-shadow: var(--shadow-md);
+  text-align: center;
+}
+
+.lock-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.lock-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  margin-bottom: 4px;
+}
+
+.lock-brand h1 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.lock-sub {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.pin-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 14px 0 8px;
+  min-height: 22px;
+}
+
+.pin-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  background: transparent;
+  transition: transform 0.12s ease, background 0.12s ease, border-color 0.12s ease;
+}
+
+.pin-dot.is-filled {
+  background: var(--primary);
+  border-color: var(--primary);
+  transform: scale(1.1);
+}
+
+.pin-dots.is-error .pin-dot {
+  border-color: var(--danger);
+  background: var(--danger);
+}
+
+.pin-dots.is-shake {
+  animation: pin-shake 0.36s ease;
+}
+
+@keyframes pin-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(5px); }
+}
+
+.pin-error {
+  min-height: 20px;
+  font-size: 0.82rem;
+  color: var(--danger);
+  margin-bottom: 12px;
+}
+
+.pin-keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.pin-key {
+  height: 60px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface-muted);
+  color: var(--text);
+  font-size: 1.45rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.1s ease, transform 0.08s ease, border-color 0.1s ease;
+}
+
+.pin-key:hover {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.pin-key:active {
+  transform: scale(0.95);
+  background: var(--primary);
+  color: #fff;
+}
+
+[data-theme="dark"] .pin-key:active {
+  color: #0d1915;
+}
+
+.pin-key-fn {
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: transparent;
+}
+
+.lock-footnote {
+  margin: 0;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+/* GitHub 云端同步状态与设置面板 */
+.sync-status-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.sync-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.sync-status-btn.is-synced .sync-dot {
+  background: var(--success);
+}
+
+.sync-status-btn.is-syncing .sync-dot {
+  background: var(--amber);
+}
+
+.sync-status-btn.is-error .sync-dot {
+  background: var(--danger);
+}
+
+.sync-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sync-panel .section-head {
+  margin-bottom: 0;
+}
+
+.sync-badge {
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--surface-muted);
+  color: var(--text-muted);
+}
+
+.sync-badge.is-synced {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.sync-badge.is-syncing {
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+
+.sync-badge.is-error {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.sync-form-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 10px;
+}
+
+.sync-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.sync-field input {
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  border-radius: var(--radius-sm);
+  padding: 7px 10px;
+  font-size: 0.88rem;
+}
+
+.sync-field input:focus {
+  outline: 2px solid var(--primary-soft);
+  border-color: var(--primary);
+}
+
+.sync-guide {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 0.8rem;
+  background: var(--surface-muted);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+}
+
+.sync-guide a {
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.sync-guide a:hover {
+  text-decoration: underline;
+}
+
+.sync-auto-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.86rem;
+  cursor: pointer;
+}
+
+.sync-status-text {
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+@media (max-width: 520px) {
+  .sync-form-grid {
+    grid-template-columns: 1fr;
+  }
+}

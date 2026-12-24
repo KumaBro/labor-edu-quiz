@@ -9,7 +9,46 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <div class="app-shell">
+    <!-- 数字键盘访问锁 -->
+    <div class="lock-screen" id="lock-screen" role="dialog" aria-modal="true" aria-labelledby="lock-title">
+      <div class="lock-card">
+        <div class="lock-brand">
+          <div class="lock-icon" aria-hidden="true">🔒</div>
+          <h1 id="lock-title">劳动教育刷题本</h1>
+          <p class="lock-sub">请输入 6 位数字密码解锁</p>
+        </div>
+
+        <div class="pin-dots" id="pin-dots" aria-label="已输入密码位数">
+          <span class="pin-dot"></span>
+          <span class="pin-dot"></span>
+          <span class="pin-dot"></span>
+          <span class="pin-dot"></span>
+          <span class="pin-dot"></span>
+          <span class="pin-dot"></span>
+        </div>
+
+        <div class="pin-error" id="pin-error" role="alert" aria-live="polite"></div>
+
+        <div class="pin-keypad" role="group" aria-label="数字密码键盘">
+          <button type="button" class="pin-key" data-pin-digit="1">1</button>
+          <button type="button" class="pin-key" data-pin-digit="2">2</button>
+          <button type="button" class="pin-key" data-pin-digit="3">3</button>
+          <button type="button" class="pin-key" data-pin-digit="4">4</button>
+          <button type="button" class="pin-key" data-pin-digit="5">5</button>
+          <button type="button" class="pin-key" data-pin-digit="6">6</button>
+          <button type="button" class="pin-key" data-pin-digit="7">7</button>
+          <button type="button" class="pin-key" data-pin-digit="8">8</button>
+          <button type="button" class="pin-key" data-pin-digit="9">9</button>
+          <button type="button" class="pin-key pin-key-fn" data-pin-action="clear">清空</button>
+          <button type="button" class="pin-key" data-pin-digit="0">0</button>
+          <button type="button" class="pin-key pin-key-fn" data-pin-action="backspace" aria-label="退格">⌫</button>
+        </div>
+
+        <p class="lock-footnote">支持直接按键盘数字键输入 · 验证通过后本机记住解锁状态</p>
+      </div>
+    </div>
+
+    <div class="app-shell" id="app-shell" hidden>
       <header class="topbar">
         <div class="topbar-inner">
           <div class="brand">
@@ -45,6 +84,10 @@
           </nav>
 
           <div class="topbar-actions">
+            <button type="button" class="btn btn-ghost btn-sm sync-status-btn" id="btn-sync-status" title="查看或配置 GitHub 私有仓库云端同步">
+              <span class="sync-dot" aria-hidden="true"></span>
+              <span id="sync-status-label">本地记忆</span>
+            </button>
             <button type="button" class="btn btn-outline btn-sm" id="btn-open-search-modal" title="快速搜索全部题目 (/ 或 Cmd+K)">
               搜题 <kbd>/</kbd>
             </button>
@@ -53,6 +96,9 @@
             </button>
             <button type="button" class="btn btn-ghost btn-sm" id="btn-theme-toggle" title="切换浅色/深色主题 (T)">
               深色
+            </button>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-lock-app" title="锁定刷题本并返回密码键盘">
+              锁定
             </button>
             <button type="button" class="btn btn-outline btn-sm" id="btn-open-data-modal">
               数据与设置
@@ -639,6 +685,55 @@
         </div>
 
         <div class="modal-body">
+          <div class="modal-action-group sync-panel" id="sync-panel">
+            <div class="section-head">
+              <h4>GitHub 私有仓库云端同步</h4>
+              <span class="sync-badge" id="sync-modal-badge">未配置</span>
+            </div>
+            <p class="muted">
+              将刷题记忆、错题本、笔记与闪卡曲线自动同步到你的私有仓库 <code>KumaBro/labor-edu-quiz-memory</code>（不会公开，也不会触发网页重新构建）。
+              Token 仅保存在当前浏览器本地，不会写入代码或备份文件。
+            </p>
+            <div class="sync-form-grid">
+              <label class="sync-field">
+                <span>仓库（owner/repo）</span>
+                <input type="text" id="sync-repo-input" placeholder="KumaBro/labor-edu-quiz-memory" autocomplete="off" />
+              </label>
+              <label class="sync-field">
+                <span>文件路径</span>
+                <input type="text" id="sync-path-input" placeholder="progress.json" autocomplete="off" />
+              </label>
+            </div>
+            <label class="sync-field">
+              <span>Fine-grained Token（仅需勾选该私有仓库的 Contents: Read and write）</span>
+              <input type="password" id="sync-token-input" placeholder="github_pat_..." autocomplete="off" />
+            </label>
+            <div class="sync-guide">
+              <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">
+                去 GitHub 创建 Fine-grained Token ↗
+              </a>
+              <span class="muted">Repository access 选 Only select repositories → <code>labor-edu-quiz-memory</code> → Permissions 选 Contents: Read and write</span>
+            </div>
+            <label class="sync-auto-row">
+              <input type="checkbox" id="sync-auto-toggle" checked />
+              <span>刷题、记笔记、背闪卡后自动同步到 GitHub 私有仓库</span>
+            </label>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary btn-sm" id="btn-sync-save-push">
+                保存并立即同步
+              </button>
+              <button type="button" class="btn btn-outline btn-sm" id="btn-sync-pull-now">
+                强制从云端拉取合并
+              </button>
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-sync-clear-token">
+                清除本机 Token
+              </button>
+            </div>
+            <div class="sync-status-text muted" id="sync-modal-status">当前使用浏览器本地记忆（配置 Token 后可跨设备云端同步）。</div>
+          </div>
+
+          <hr class="divider" />
+
           <div class="setting-row">
             <div>
               <div class="setting-title">单选/判断题点击选项即自动判题</div>

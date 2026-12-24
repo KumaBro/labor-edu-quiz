@@ -102,6 +102,7 @@
 
   const DEFAULT_STATE = {
     version: 1,
+    updatedAt: 0,
     settings: {
       mode: "unseen", // 'unseen' | 'wrong' | 'all'
       unitFilter: "all", // 'all' | '1' | '2' | '3' | '4'
@@ -421,10 +422,14 @@
     }
   }
 
-  function saveState() {
+  function saveState(skipCloudPush = false) {
     if (loadFailed) return;
     try {
+      state.updatedAt = Date.now();
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      if (!skipCloudPush) {
+        scheduleCloudPush();
+      }
     } catch (err) {
       showToast("本地存储写入失败：" + (err?.message || "空间不足"));
     }
@@ -4520,6 +4525,21 @@
     document.addEventListener("keydown", (e) => {
       if (e.repeat) return;
 
+      const lockScreenEl = $("#lock-screen");
+      if (lockScreenEl && !lockScreenEl.hidden) {
+        if (/^[0-9]$/.test(e.key)) {
+          e.preventDefault();
+          handlePinDigit(e.key);
+        } else if (e.key === "Backspace") {
+          e.preventDefault();
+          handlePinBackspace();
+        } else if (e.key === "Escape") {
+          e.preventDefault();
+          handlePinClear();
+        }
+        return;
+      }
+
       const activeTag = document.activeElement?.tagName;
       const inEditable = activeTag === "INPUT" || activeTag === "TEXTAREA" || activeTag === "SELECT";
 
@@ -4724,6 +4744,749 @@
     });
   }
 
+  // ========== 数字键盘密码锁与 GitHub 私有仓库云端同步 ==========
+  const PIN_SALT = "labor-edu-quiz-pin-v1:";
+  const PIN_HASH = "8ce20e92cfe5fa3e128469013bd8bccf1278167395556b1675b17f40e839487e";
+  const PIN_LEN = 6;
+  const UNLOCK_KEY = "labor_edu_unlock_v1";
+  const SYNC_CFG_KEY = "labor_edu_sync_cfg_v1";
+  const DEFAULT_SYNC_CFG = {
+    owner: "KumaBro",
+    repo: "labor-edu-quiz-memory",
+    branch: "main",
+    path: "progress.json",
+    token: "",
+    autoSync: true,
+    lastSyncAt: 0,
+    lastSha: "",
+  };
+
+  let pinBuffer = "";
+  let pinBusy = false;
+  let syncCfg = loadSyncCfg();
+  let syncStateLabel = "idle"; // 'idle' | 'syncing' | 'synced' | 'error'
+  let syncPushTimer = null;
+  let syncDirty = false;
+  let syncInFlight = false;
+  let appInitialized = false;
+
+  function sha256FallbackHex(str) {
+    const bytes = new TextEncoder().encode(str);
+    const bitLen = bytes.length * 8;
+    const paddedLen = Math.ceil((bytes.length + 9) / 64) * 64;
+    const data = new Uint8Array(paddedLen);
+    data.set(bytes);
+    data[bytes.length] = 0x80;
+    const dv = new DataView(data.buffer);
+    dv.setUint32(paddedLen - 8, Math.floor(bitLen / 0x100000000), false);
+    dv.setUint32(paddedLen - 4, bitLen >>> 0, false);
+
+    const K = [
+      0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+      0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+      0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+      0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+      0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+      0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+      0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+      0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2,
+    ];
+    let h0 = 0x6a09e667, h1 = 0xbb67ae85, h2 = 0x3c6ef372, h3 = 0xa54ff53a;
+    let h4 = 0x510e527f, h5 = 0x9b05688c, h6 = 0x1f83d9ab, h7 = 0x5be0cd19;
+    const rotr = (x, n) => (x >>> n) | (x << (32 - n));
+    const w = new Uint32Array(64);
+
+    for (let off = 0; off < paddedLen; off += 64) {
+      for (let i = 0; i < 16; i++) w[i] = dv.getUint32(off + i * 4, false);
+      for (let i = 16; i < 64; i++) {
+        const s0 = rotr(w[i - 15], 7) ^ rotr(w[i - 15], 18) ^ (w[i - 15] >>> 3);
+        const s1 = rotr(w[i - 2], 17) ^ rotr(w[i - 2], 19) ^ (w[i - 2] >>> 10);
+        w[i] = (w[i - 16] + s0 + w[i - 7] + s1) >>> 0;
+      }
+      let a = h0, b = h1, c = h2, d = h3, e = h4, f = h5, g = h6, h = h7;
+      for (let i = 0; i < 64; i++) {
+        const S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+        const ch = (e & f) ^ (~e & g);
+        const temp1 = (h + S1 + ch + K[i] + w[i]) >>> 0;
+        const S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+        const maj = (a & b) ^ (a & c) ^ (b & c);
+        const temp2 = (S0 + maj) >>> 0;
+        h = g; g = f; f = e; e = (d + temp1) >>> 0;
+        d = c; c = b; b = a; a = (temp1 + temp2) >>> 0;
+      }
+      h0 = (h0 + a) >>> 0; h1 = (h1 + b) >>> 0; h2 = (h2 + c) >>> 0; h3 = (h3 + d) >>> 0;
+      h4 = (h4 + e) >>> 0; h5 = (h5 + f) >>> 0; h6 = (h6 + g) >>> 0; h7 = (h7 + h) >>> 0;
+    }
+    return [h0, h1, h2, h3, h4, h5, h6, h7].map((x) => x.toString(16).padStart(8, "0")).join("");
+  }
+
+  async function sha256Hex(text) {
+    try {
+      if (window.crypto && window.crypto.subtle) {
+        const buf = await window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+        return Array.from(new Uint8Array(buf))
+          .map((b) => b.toString(16).padStart(2, "0"))
+          .join("");
+      }
+    } catch {
+      // Fall back to pure JS SHA-256 when subtle crypto is unavailable (e.g. file://)
+    }
+    return sha256FallbackHex(text);
+  }
+
+  function isSessionUnlocked() {
+    try {
+      const raw = localStorage.getItem(UNLOCK_KEY);
+      if (!raw) return false;
+      const parsed = JSON.parse(raw);
+      return Boolean(parsed && parsed.unlocked === true && parsed.hash === PIN_HASH);
+    } catch {
+      return false;
+    }
+  }
+
+  function renderPinDots(isError = false) {
+    const dotsWrap = $("#pin-dots");
+    if (!dotsWrap) return;
+    dotsWrap.classList.toggle("is-error", isError);
+    dotsWrap.querySelectorAll(".pin-dot").forEach((dot, idx) => {
+      dot.classList.toggle("is-filled", idx < pinBuffer.length);
+    });
+  }
+
+  function showLockScreen() {
+    pinBuffer = "";
+    pinBusy = false;
+    const lockEl = $("#lock-screen");
+    const appEl = $("#app-shell");
+    if (lockEl) lockEl.hidden = false;
+    if (appEl) appEl.hidden = true;
+    const errEl = $("#pin-error");
+    if (errEl) errEl.textContent = "";
+    renderPinDots(false);
+  }
+
+  function unlockAppUI() {
+    const lockEl = $("#lock-screen");
+    const appEl = $("#app-shell");
+    if (lockEl) lockEl.hidden = true;
+    if (appEl) appEl.hidden = false;
+    if (syncCfg.token && syncCfg.autoSync) {
+      pullAndMergeFromCloud(true);
+    }
+  }
+
+  async function verifyPinIfComplete() {
+    if (pinBuffer.length < PIN_LEN || pinBusy) return;
+    pinBusy = true;
+    const digest = await sha256Hex(PIN_SALT + pinBuffer);
+    if (digest === PIN_HASH) {
+      try {
+        localStorage.setItem(UNLOCK_KEY, JSON.stringify({ unlocked: true, hash: PIN_HASH }));
+      } catch {
+        // ignore storage quota errors
+      }
+      pinBuffer = "";
+      pinBusy = false;
+      renderPinDots(false);
+      const errEl = $("#pin-error");
+      if (errEl) errEl.textContent = "";
+      unlockAppUI();
+      showToast("已解锁");
+      return;
+    }
+
+    const errEl = $("#pin-error");
+    if (errEl) errEl.textContent = "密码错误，请重新输入";
+    const dotsWrap = $("#pin-dots");
+    renderPinDots(true);
+    if (dotsWrap) {
+      dotsWrap.classList.remove("is-shake");
+      void dotsWrap.offsetWidth;
+      dotsWrap.classList.add("is-shake");
+    }
+    setTimeout(() => {
+      pinBuffer = "";
+      pinBusy = false;
+      renderPinDots(false);
+    }, 360);
+  }
+
+  function handlePinDigit(digit) {
+    if (pinBusy || pinBuffer.length >= PIN_LEN) return;
+    const errEl = $("#pin-error");
+    if (errEl) errEl.textContent = "";
+    pinBuffer += digit;
+    renderPinDots(false);
+    if (pinBuffer.length === PIN_LEN) {
+      verifyPinIfComplete();
+    }
+  }
+
+  function handlePinBackspace() {
+    if (pinBusy || pinBuffer.length === 0) return;
+    pinBuffer = pinBuffer.slice(0, -1);
+    renderPinDots(false);
+  }
+
+  function handlePinClear() {
+    if (pinBusy) return;
+    pinBuffer = "";
+    const errEl = $("#pin-error");
+    if (errEl) errEl.textContent = "";
+    renderPinDots(false);
+  }
+
+  function loadSyncCfg() {
+    try {
+      const raw = localStorage.getItem(SYNC_CFG_KEY);
+      if (!raw) return { ...DEFAULT_SYNC_CFG };
+      const parsed = JSON.parse(raw);
+      return {
+        ...DEFAULT_SYNC_CFG,
+        ...(parsed && typeof parsed === "object" ? parsed : {}),
+      };
+    } catch {
+      return { ...DEFAULT_SYNC_CFG };
+    }
+  }
+
+  function saveSyncCfg() {
+    try {
+      localStorage.setItem(SYNC_CFG_KEY, JSON.stringify(syncCfg));
+    } catch {
+      // ignore storage errors
+    }
+  }
+
+  function utf8ToBase64(str) {
+    const bytes = new TextEncoder().encode(str);
+    let bin = "";
+    const chunk = 0x8000;
+    for (let i = 0; i < bytes.length; i += chunk) {
+      bin += String.fromCharCode(...bytes.subarray(i, i + chunk));
+    }
+    return btoa(bin);
+  }
+
+  function base64ToUtf8(b64) {
+    const clean = String(b64 || "").replace(/\s+/g, "");
+    const bin = atob(clean);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+
+  function updateSyncStatusUI(status, message) {
+    syncStateLabel = status;
+    const btn = $("#btn-sync-status");
+    const lbl = $("#sync-status-label");
+    const badge = $("#sync-modal-badge");
+    const txt = $("#sync-modal-status");
+    const hasToken = Boolean(syncCfg.token);
+
+    if (btn && lbl) {
+      btn.classList.remove("is-synced", "is-syncing", "is-error");
+      if (!hasToken) {
+        lbl.textContent = "本地记忆";
+      } else if (status === "syncing") {
+        btn.classList.add("is-syncing");
+        lbl.textContent = "同步中…";
+      } else if (status === "error") {
+        btn.classList.add("is-error");
+        lbl.textContent = "同步失败";
+      } else if (syncCfg.lastSyncAt > 0) {
+        btn.classList.add("is-synced");
+        lbl.textContent = "云端已同步";
+      } else {
+        lbl.textContent = "待同步";
+      }
+    }
+
+    if (badge) {
+      badge.classList.remove("is-synced", "is-syncing", "is-error");
+      if (!hasToken) {
+        badge.textContent = "未配置";
+      } else if (status === "syncing") {
+        badge.classList.add("is-syncing");
+        badge.textContent = "同步中…";
+      } else if (status === "error") {
+        badge.classList.add("is-error");
+        badge.textContent = "同步失败";
+      } else if (syncCfg.lastSyncAt > 0) {
+        badge.classList.add("is-synced");
+        badge.textContent = "已同步";
+      } else {
+        badge.textContent = "已配置";
+      }
+    }
+
+    if (txt) {
+      if (message) {
+        txt.textContent = message;
+      } else if (!hasToken) {
+        txt.textContent = "当前使用浏览器本地记忆（配置 Token 后可跨设备云端同步）。";
+      } else if (syncCfg.lastSyncAt > 0) {
+        txt.textContent = `上次同步时间：${formatTime(syncCfg.lastSyncAt)} · 目标 ${syncCfg.owner}/${syncCfg.repo}/${syncCfg.path}`;
+      } else {
+        txt.textContent = `已配置目标 ${syncCfg.owner}/${syncCfg.repo}/${syncCfg.path}，等待首次同步。`;
+      }
+    }
+  }
+
+  function populateSyncModalFields() {
+    const repoEl = $("#sync-repo-input");
+    const pathEl = $("#sync-path-input");
+    const tokEl = $("#sync-token-input");
+    const autoEl = $("#sync-auto-toggle");
+    if (repoEl) repoEl.value = `${syncCfg.owner}/${syncCfg.repo}`;
+    if (pathEl) pathEl.value = syncCfg.path || "progress.json";
+    if (tokEl) tokEl.value = syncCfg.token || "";
+    if (autoEl) autoEl.checked = syncCfg.autoSync !== false;
+    updateSyncStatusUI(syncStateLabel);
+  }
+
+  function parseRepoInput(raw) {
+    const cleaned = String(raw || "").trim().replace(/^https?:\/\/github\.com\//i, "").replace(/\.git$/i, "").replace(/^\/+|\/+$/g, "");
+    const parts = cleaned.split("/");
+    if (parts.length !== 2 || !parts[0] || !parts[1]) return null;
+    return { owner: parts[0].trim(), repo: parts[1].trim() };
+  }
+
+  function mergeQuizStates(localSt, remoteSt) {
+    const base = cloneDefaultState();
+    const l = localSt && typeof localSt === "object" ? localSt : base;
+    const r = remoteSt && typeof remoteSt === "object" ? remoteSt : base;
+    const lUpdated = Number(l.updatedAt || 0);
+    const rUpdated = Number(r.updatedAt || 0);
+
+    const mergedRecords = {};
+    const allQids = new Set([...Object.keys(l.records || {}), ...Object.keys(r.records || {})]);
+    for (const qid of allQids) {
+      const lr = l.records?.[qid];
+      const rr = r.records?.[qid];
+      if (!lr && rr) {
+        mergedRecords[qid] = JSON.parse(JSON.stringify(rr));
+        continue;
+      }
+      if (lr && !rr) {
+        mergedRecords[qid] = JSON.parse(JSON.stringify(lr));
+        continue;
+      }
+      const histMap = new Map();
+      for (const h of [...(lr.history || []), ...(rr.history || [])]) {
+        if (!h) continue;
+        const key = `${h.at || 0}|${h.chosen || ""}|${h.correct ? 1 : 0}`;
+        if (!histMap.has(key)) histMap.set(key, { ...h });
+      }
+      const rec = createEmptyRecord();
+      rec.history = Array.from(histMap.values());
+      rec.everWrong = Boolean(lr.everWrong || rr.everWrong);
+
+      const lLast = Number(lr.lastAnsweredAt || 0);
+      const rLast = Number(rr.lastAnsweredAt || 0);
+      if (lLast > rLast) {
+        rec.inWrongBook = Boolean(lr.inWrongBook);
+      } else if (rLast > lLast) {
+        rec.inWrongBook = Boolean(rr.inWrongBook);
+      } else {
+        rec.inWrongBook = lUpdated >= rUpdated ? Boolean(lr.inWrongBook) : Boolean(rr.inWrongBook);
+      }
+
+      const ln = String(lr.note || "").trim();
+      const rn = String(rr.note || "").trim();
+      if (ln && rn && ln !== rn) {
+        rec.note = lUpdated >= rUpdated ? ln : rn;
+      } else {
+        rec.note = ln || rn;
+      }
+      recomputeRecordFromHistory(rec);
+      mergedRecords[qid] = rec;
+    }
+
+    const logMap = new Map();
+    for (const it of [...(l.recentLog || []), ...(r.recentLog || [])]) {
+      if (!it) continue;
+      const key = `${it.at || 0}|${it.qid || ""}|${it.chosen || ""}`;
+      if (!logMap.has(key)) logMap.set(key, { ...it });
+    }
+    const mergedLog = Array.from(logMap.values())
+      .sort((a, b) => (b.at || 0) - (a.at || 0))
+      .slice(0, 300);
+
+    const sessMap = new Map();
+    for (const s of [...(l.sessions || []), ...(r.sessions || [])]) {
+      if (!s || !s.id) continue;
+      if (!sessMap.has(s.id)) {
+        sessMap.set(s.id, { ...s, entries: Array.isArray(s.entries) ? s.entries.slice() : [] });
+      } else {
+        const cur = sessMap.get(s.id);
+        const eMap = new Map();
+        for (const e of [...(cur.entries || []), ...(s.entries || [])]) {
+          if (!e) continue;
+          const ek = `${e.at || 0}|${e.qid || ""}|${e.chosen || ""}`;
+          if (!eMap.has(ek)) eMap.set(ek, { ...e });
+        }
+        cur.entries = Array.from(eMap.values()).sort((a, b) => (a.at || 0) - (b.at || 0));
+        cur.startedAt = Math.min(cur.startedAt || Infinity, s.startedAt || Infinity);
+        if (!Number.isFinite(cur.startedAt)) cur.startedAt = 0;
+        cur.endedAt = Math.max(cur.endedAt || 0, s.endedAt || 0);
+        cur.closed = Boolean(cur.closed && s.closed);
+      }
+    }
+    const mergedSessions = Array.from(sessMap.values()).sort((a, b) => (a.startedAt || 0) - (b.startedAt || 0));
+
+    const mergedSrs = {};
+    const allSrsKeys = new Set([...Object.keys(l.srs || {}), ...Object.keys(r.srs || {})]);
+    for (const qid of allSrsKeys) {
+      const lc = l.srs?.[qid];
+      const rc = r.srs?.[qid];
+      if (!lc && rc) {
+        mergedSrs[qid] = { ...rc };
+      } else if (lc && !rc) {
+        mergedSrs[qid] = { ...lc };
+      } else {
+        const lRev = Number(lc.totalReviews || 0);
+        const rRev = Number(rc.totalReviews || 0);
+        if (lRev > rRev) mergedSrs[qid] = { ...lc };
+        else if (rRev > lRev) mergedSrs[qid] = { ...rc };
+        else mergedSrs[qid] = Number(lc.lastReviewAt || 0) >= Number(rc.lastReviewAt || 0) ? { ...lc } : { ...rc };
+      }
+    }
+
+    const la = l.ankiStats || base.ankiStats;
+    const ra = r.ankiStats || base.ankiStats;
+    const today = getTodayKey();
+    let todayCount = 0;
+    if (la.todayDate === today) todayCount = Math.max(todayCount, Number(la.todayCount || 0));
+    if (ra.todayDate === today) todayCount = Math.max(todayCount, Number(ra.todayCount || 0));
+
+    const merged = {
+      ...base,
+      updatedAt: Math.max(lUpdated, rUpdated, Date.now()),
+      settings: {
+        ...base.settings,
+        ...(rUpdated > lUpdated ? r.settings || {} : l.settings || {}),
+      },
+      records: mergedRecords,
+      recentLog: mergedLog,
+      sessions: mergedSessions,
+      activeSessionId: rUpdated > lUpdated ? r.activeSessionId || null : l.activeSessionId || null,
+      srs: mergedSrs,
+      ankiStats: {
+        todayDate: today,
+        todayCount,
+        totalReviews: Math.max(Number(la.totalReviews || 0), Number(ra.totalReviews || 0)),
+      },
+    };
+    migrateDuplicateRecords(merged);
+    return merged;
+  }
+
+  function hasNewDataCompared(merged, other) {
+    const o = other && typeof other === "object" ? other : {};
+    if (Object.keys(merged.records || {}).length !== Object.keys(o.records || {}).length) return true;
+    for (const [qid, rec] of Object.entries(merged.records || {})) {
+      const or = o.records?.[qid];
+      if (!or) return true;
+      if ((rec.attempts || 0) !== (or.attempts || 0)) return true;
+      if (Boolean(rec.inWrongBook) !== Boolean(or.inWrongBook)) return true;
+      if (String(rec.note || "") !== String(or.note || "")) return true;
+    }
+    if (Object.keys(merged.srs || {}).length !== Object.keys(o.srs || {}).length) return true;
+    if ((merged.ankiStats?.totalReviews || 0) !== (o.ankiStats?.totalReviews || 0)) return true;
+    if ((merged.sessions?.length || 0) !== (o.sessions?.length || 0)) return true;
+    return false;
+  }
+
+  function buildContentsUrl() {
+    const encodedPath = String(syncCfg.path || "progress.json")
+      .split("/")
+      .map(encodeURIComponent)
+      .join("/");
+    return `https://api.github.com/repos/${encodeURIComponent(syncCfg.owner)}/${encodeURIComponent(
+      syncCfg.repo
+    )}/contents/${encodedPath}`;
+  }
+
+  function ghHeaders() {
+    return {
+      Accept: "application/vnd.github+json",
+      Authorization: `Bearer ${syncCfg.token}`,
+      "Content-Type": "application/json",
+    };
+  }
+
+  async function fetchRemoteProgress() {
+    const url = `${buildContentsUrl()}?ref=${encodeURIComponent(syncCfg.branch || "main")}&_t=${Date.now()}`;
+    const res = await fetch(url, { headers: ghHeaders(), cache: "no-store" });
+    if (res.status === 404) {
+      return { exists: false, sha: "", data: null };
+    }
+    if (!res.ok) {
+      const errText = await res.text().catch(() => "");
+      throw new Error(`HTTP ${res.status}${errText ? ": " + errText.slice(0, 120) : ""}`);
+    }
+    const json = await res.json();
+    const rawText = base64ToUtf8(json.content || "");
+    const parsed = rawText.trim() ? JSON.parse(rawText) : null;
+    return { exists: true, sha: json.sha || "", data: parsed };
+  }
+
+  async function putRemoteProgress(dataObj, sha) {
+    const payload = {
+      version: 1,
+      updatedAt: dataObj.updatedAt || Date.now(),
+      settings: dataObj.settings || {},
+      records: dataObj.records || {},
+      recentLog: dataObj.recentLog || [],
+      sessions: dataObj.sessions || [],
+      activeSessionId: dataObj.activeSessionId || null,
+      srs: dataObj.srs || {},
+      ankiStats: dataObj.ankiStats || { todayDate: "", todayCount: 0, totalReviews: 0 },
+    };
+    const body = {
+      message: `Sync quiz progress (${new Date().toISOString().slice(0, 19).replace("T", " ")})`,
+      branch: syncCfg.branch || "main",
+      content: utf8ToBase64(JSON.stringify(payload, null, 2) + "\n"),
+    };
+    if (sha) body.sha = sha;
+
+    const res = await fetch(buildContentsUrl(), {
+      method: "PUT",
+      headers: ghHeaders(),
+      body: JSON.stringify(body),
+    });
+    if (!res.ok) {
+      const err = new Error(`HTTP ${res.status}`);
+      err.status = res.status;
+      throw err;
+    }
+    const out = await res.json();
+    return out?.content?.sha || "";
+  }
+
+  function applyMergedStateToUI(merged) {
+    state = merged;
+    saveState(true);
+    applyTheme();
+    populateDynamicBankLabels();
+    updateHeaderAndBanner();
+    buildQueue(true);
+    if (activeView === "practice") renderPractice();
+    else if (activeView === "wrongbook") renderWrongBook();
+    else if (activeView === "anki") renderAnki();
+    else if (activeView === "stats") renderStats();
+    else if (activeView === "bank") renderBank();
+  }
+
+  async function pullAndMergeFromCloud(quiet = false) {
+    if (!syncCfg.token || syncInFlight) return false;
+    syncInFlight = true;
+    updateSyncStatusUI("syncing", "正在从私有仓库拉取并合并进度…");
+    try {
+      const remote = await fetchRemoteProgress();
+      syncCfg.lastSha = remote.sha || "";
+      if (remote.exists && remote.data && typeof remote.data === "object") {
+        const merged = mergeQuizStates(state, remote.data);
+        const needApplyLocal = hasNewDataCompared(merged, state);
+        const needPushRemote = hasNewDataCompared(merged, remote.data);
+        if (needApplyLocal) {
+          applyMergedStateToUI(merged);
+        }
+        if (needPushRemote) {
+          const newSha = await putRemoteProgress(merged, remote.sha);
+          syncCfg.lastSha = newSha;
+        }
+      } else {
+        const newSha = await putRemoteProgress(state, "");
+        syncCfg.lastSha = newSha;
+      }
+      syncCfg.lastSyncAt = Date.now();
+      syncDirty = false;
+      saveSyncCfg();
+      updateSyncStatusUI("synced");
+      if (!quiet) showToast("已与 GitHub 私有仓库完成双向合并同步");
+      return true;
+    } catch (err) {
+      console.error("[cloud pull failed]", err);
+      updateSyncStatusUI("error", `同步失败：${err?.message || "网络或 Token 权限错误"}`);
+      if (!quiet) showToast("云端同步失败：" + (err?.message || "请检查 Token 权限"));
+      return false;
+    } finally {
+      syncInFlight = false;
+    }
+  }
+
+  async function pushToCloud(quiet = true, retried = false) {
+    if (!syncCfg.token || syncInFlight) return false;
+    syncInFlight = true;
+    updateSyncStatusUI("syncing", "正在同步刷题记录到私有仓库…");
+    try {
+      let sha = syncCfg.lastSha || "";
+      if (!sha) {
+        const remote = await fetchRemoteProgress();
+        sha = remote.sha || "";
+        if (remote.exists && remote.data && hasNewDataCompared(remote.data, state)) {
+          const merged = mergeQuizStates(state, remote.data);
+          applyMergedStateToUI(merged);
+        }
+      }
+      const newSha = await putRemoteProgress(state, sha);
+      syncCfg.lastSha = newSha;
+      syncCfg.lastSyncAt = Date.now();
+      syncDirty = false;
+      saveSyncCfg();
+      updateSyncStatusUI("synced");
+      if (!quiet) showToast("已同步到 GitHub 私有仓库");
+      return true;
+    } catch (err) {
+      if (err && err.status === 409 && !retried) {
+        syncInFlight = false;
+        try {
+          const remote = await fetchRemoteProgress();
+          const merged = remote.data ? mergeQuizStates(state, remote.data) : state;
+          applyMergedStateToUI(merged);
+          syncCfg.lastSha = remote.sha || "";
+          return await pushToCloud(quiet, true);
+        } catch (retryErr) {
+          console.error("[cloud conflict retry failed]", retryErr);
+          updateSyncStatusUI("error", `冲突重试失败：${retryErr?.message || "未知错误"}`);
+          return false;
+        }
+      }
+      console.error("[cloud push failed]", err);
+      updateSyncStatusUI("error", `同步失败：${err?.message || "网络或 Token 权限错误"}`);
+      if (!quiet) showToast("云端同步失败：" + (err?.message || "请检查 Token 权限"));
+      return false;
+    } finally {
+      syncInFlight = false;
+    }
+  }
+
+  function scheduleCloudPush() {
+    if (!appInitialized || !syncCfg.token || syncCfg.autoSync === false) return;
+    syncDirty = true;
+    if (syncPushTimer) clearTimeout(syncPushTimer);
+    syncPushTimer = setTimeout(() => {
+      syncPushTimer = null;
+      if (syncDirty) pushToCloud(true);
+    }, 2500);
+  }
+
+  function bindLockAndSyncEvents() {
+    document.querySelectorAll("[data-pin-digit]").forEach((btn) => {
+      btn.addEventListener("click", () => handlePinDigit(btn.dataset.pinDigit));
+    });
+    const clearBtn = document.querySelector('[data-pin-action="clear"]');
+    if (clearBtn) clearBtn.addEventListener("click", handlePinClear);
+    const backBtn = document.querySelector('[data-pin-action="backspace"]');
+    if (backBtn) backBtn.addEventListener("click", handlePinBackspace);
+
+    const lockBtn = $("#btn-lock-app");
+    if (lockBtn) {
+      lockBtn.addEventListener("click", () => {
+        try {
+          localStorage.removeItem(UNLOCK_KEY);
+        } catch {
+          // ignore
+        }
+        showLockScreen();
+      });
+    }
+
+    const syncStatusBtn = $("#btn-sync-status");
+    if (syncStatusBtn) {
+      syncStatusBtn.addEventListener("click", () => {
+        $("#shortcut-modal").hidden = true;
+        $("#search-modal").hidden = true;
+        $("#wb-import-modal").hidden = true;
+        $("#setting-auto-submit").checked = Boolean(state.settings.autoSubmitSingle);
+        $("#setting-shuffle-options").checked = Boolean(state.settings.shuffleOptions);
+        populateSyncModalFields();
+        $("#data-modal").hidden = false;
+        const panel = $("#sync-panel");
+        if (panel) panel.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
+
+    const origDataModalBtn = $("#btn-open-data-modal");
+    if (origDataModalBtn) {
+      origDataModalBtn.addEventListener("click", populateSyncModalFields);
+    }
+
+    const savePushBtn = $("#btn-sync-save-push");
+    if (savePushBtn) {
+      savePushBtn.addEventListener("click", async () => {
+        const parsedRepo = parseRepoInput($("#sync-repo-input").value);
+        if (!parsedRepo) {
+          updateSyncStatusUI("error", "仓库格式错误，请填写 owner/repo（例如 KumaBro/labor-edu-quiz-memory）");
+          return;
+        }
+        const pathVal = String($("#sync-path-input").value || "").trim().replace(/^\/+/, "") || "progress.json";
+        const tokenVal = String($("#sync-token-input").value || "").trim();
+        const autoVal = Boolean($("#sync-auto-toggle").checked);
+        syncCfg = {
+          ...syncCfg,
+          owner: parsedRepo.owner,
+          repo: parsedRepo.repo,
+          path: pathVal,
+          token: tokenVal,
+          autoSync: autoVal,
+          lastSha: "",
+        };
+        saveSyncCfg();
+        if (!tokenVal) {
+          updateSyncStatusUI("idle", "已清除 Token，当前使用浏览器本地记忆。");
+          showToast("已保存设置（未填写 Token，仅本地记忆）");
+          return;
+        }
+        await pullAndMergeFromCloud(false);
+      });
+    }
+
+    const pullBtn = $("#btn-sync-pull-now");
+    if (pullBtn) {
+      pullBtn.addEventListener("click", async () => {
+        const parsedRepo = parseRepoInput($("#sync-repo-input").value);
+        const tokenVal = String($("#sync-token-input").value || "").trim();
+        if (!parsedRepo || !tokenVal) {
+          updateSyncStatusUI("error", "请先填写仓库地址和 Fine-grained Token。");
+          return;
+        }
+        syncCfg.owner = parsedRepo.owner;
+        syncCfg.repo = parsedRepo.repo;
+        syncCfg.path = String($("#sync-path-input").value || "").trim().replace(/^\/+/, "") || "progress.json";
+        syncCfg.token = tokenVal;
+        syncCfg.lastSha = "";
+        saveSyncCfg();
+        await pullAndMergeFromCloud(false);
+      });
+    }
+
+    const clearTokBtn = $("#btn-sync-clear-token");
+    if (clearTokBtn) {
+      clearTokBtn.addEventListener("click", () => {
+        syncCfg.token = "";
+        syncCfg.lastSha = "";
+        syncCfg.lastSyncAt = 0;
+        saveSyncCfg();
+        populateSyncModalFields();
+        showToast("已清除本机保存的 GitHub Token");
+      });
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "hidden" && syncDirty && syncCfg.token && syncCfg.autoSync !== false) {
+        if (syncPushTimer) {
+          clearTimeout(syncPushTimer);
+          syncPushTimer = null;
+        }
+        pushToCloud(true);
+      }
+    });
+  }
+
   function init() {
     state = loadState();
     applyTheme();
@@ -4731,7 +5494,17 @@
     updateHeaderAndBanner();
     buildQueue(false);
     bindEvents();
+    bindLockAndSyncEvents();
     renderPractice();
+    populateSyncModalFields();
+    appInitialized = true;
+
+    if (isSessionUnlocked()) {
+      unlockAppUI();
+    } else {
+      showLockScreen();
+    }
+
     if (loadFailed) {
       showToast("读取本地存储异常，已暂停自动保存以保护原数据不被覆盖");
     } else if (initialMigrationCount > 0) {
