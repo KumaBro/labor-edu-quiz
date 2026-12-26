@@ -2,7 +2,7 @@
 <html lang="zh-CN" data-theme="light">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <meta name="robots" content="noindex, nofollow" />
     <title>劳动教育 · 带记忆刷题本</title>
@@ -68,7 +68,7 @@
               刷题
             </button>
             <button type="button" class="nav-tab" data-view="wrongbook">
-              错题本
+              错题<span class="desktop-only">本</span>
               <span class="badge-count" id="nav-wrong-badge">0</span>
             </button>
             <button type="button" class="nav-tab" data-view="anki">
@@ -89,7 +89,7 @@
               <span id="sync-status-label">本地记忆</span>
             </button>
             <button type="button" class="btn btn-outline btn-sm" id="btn-open-search-modal" title="快速搜索全部题目 (/ 或 Cmd+K)">
-              搜题 <kbd>/</kbd>
+              搜题 <kbd class="desktop-only">/</kbd>
             </button>
             <button type="button" class="btn btn-ghost btn-sm" id="btn-open-shortcut-modal" title="查看快捷键 (?)">
               快捷键 ?
@@ -101,7 +101,8 @@
               锁定
             </button>
             <button type="button" class="btn btn-outline btn-sm" id="btn-open-data-modal">
-              数据与设置
+              <span class="sync-dot mobile-only-dot" id="mobile-sync-dot" aria-hidden="true"></span>
+              <span class="desktop-only">数据与</span>设置
             </button>
           </div>
         </div>
@@ -110,14 +111,35 @@
       <main class="main-content">
         <!-- 视图 1：刷题 -->
         <section class="view is-active" id="view-practice" aria-label="刷题模式">
-          <div class="control-bar">
-            <div class="segmented" role="group" aria-label="刷题模式">
-              <button type="button" class="seg-btn is-active" data-mode="unseen">仅刷未做新题</button>
-              <button type="button" class="seg-btn" data-mode="wrong">错题本专刷</button>
-              <button type="button" class="seg-btn" data-mode="all">全题库重刷</button>
+          <div class="control-bar" id="practice-control-bar">
+            <div class="control-bar-top">
+              <div class="segmented" role="group" aria-label="刷题模式">
+                <button type="button" class="seg-btn is-active" data-mode="unseen">
+                  <span class="desktop-only">仅刷</span>未做<span class="desktop-only">新题</span>
+                </button>
+                <button type="button" class="seg-btn" data-mode="wrong">
+                  错题<span class="desktop-only">本专刷</span>
+                </button>
+                <button type="button" class="seg-btn" data-mode="all">
+                  全<span class="desktop-only">题库重刷</span><span class="mobile-only-inline">部</span>
+                </button>
+              </div>
+
+              <div class="mobile-control-right">
+                <span class="queue-counter mobile-queue-pill" id="mobile-queue-pill">未刷 221 题</span>
+                <button
+                  type="button"
+                  class="btn btn-outline btn-sm mobile-filter-toggle"
+                  id="btn-mobile-filters"
+                  aria-expanded="false"
+                  aria-controls="practice-control-filters"
+                >
+                  筛选 ▾
+                </button>
+              </div>
             </div>
 
-            <div class="control-filters">
+            <div class="control-filters" id="practice-control-filters">
               <label class="select-wrap">
                 <span>单元</span>
                 <select id="practice-unit-filter">
@@ -287,6 +309,34 @@
               <p id="empty-desc"></p>
               <div class="empty-stats-row" id="empty-stats-row"></div>
               <div class="empty-actions" id="empty-actions"></div>
+            </div>
+          </div>
+
+          <div class="mobile-practice-dock" id="mobile-practice-dock" hidden>
+            <div class="mobile-dock-status" id="mobile-dock-status" hidden>
+              <span class="mobile-dock-result" id="mobile-dock-result"></span>
+              <div class="mobile-dock-status-actions">
+                <button type="button" class="btn btn-outline btn-xs btn-mark-equivalent" id="btn-mobile-mark-eq" hidden>
+                  改判对
+                </button>
+                <button type="button" class="btn btn-ghost btn-xs" id="btn-mobile-toggle-detail">
+                  详情 ▴
+                </button>
+              </div>
+            </div>
+            <div class="mobile-dock-actions">
+              <button type="button" class="btn btn-outline mobile-dock-btn" id="btn-mobile-prev">
+                ← 上一题
+              </button>
+              <button type="button" class="btn btn-outline mobile-dock-btn" id="btn-mobile-giveup" hidden>
+                不会
+              </button>
+              <button type="button" class="btn btn-outline mobile-dock-btn" id="btn-mobile-wb" hidden>
+                加错题
+              </button>
+              <button type="button" class="btn btn-primary mobile-dock-primary" id="btn-mobile-primary">
+                轻点选项作答
+              </button>
             </div>
           </div>
         </section>

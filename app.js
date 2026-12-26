@@ -141,6 +141,7 @@
   let blankInputValues = [];
   let submittedThisTurn = false;
   let lastTurnResult = null;
+  let mobileDetailOpen = false;
   let randomSeedCache = [];
   let reviewCursor = null; // null=正常刷题态；数字=正在回看 state.recentLog[reviewCursor]
   let practiceOptionTurnSeq = 0;
@@ -968,8 +969,10 @@
     }
 
     const info = $("#practice-queue-info");
+    const mobilePill = $("#mobile-queue-pill");
     if (singlePracticeMode && currentQid) {
       info.textContent = "单题重练模式";
+      if (mobilePill) mobilePill.textContent = "单题重练";
       return;
     }
 
@@ -993,6 +996,10 @@
       if (r && !r.inWrongBook) displayCount = Math.max(0, queue.length - 1);
     }
     info.textContent = `${modeLabel} ${displayCount} 题`;
+    if (mobilePill) {
+      const shortLabel = state.settings.mode === "wrong" ? "错题" : state.settings.mode === "all" ? "共" : "未刷";
+      mobilePill.textContent = `${shortLabel} ${displayCount} 题`;
+    }
   }
 
   function getReviewStartCursor() {
@@ -1014,6 +1021,12 @@
     return currentQid;
   }
 
+  function resetMobileScrollTop() {
+    if (window.innerWidth <= 720) {
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+  }
+
   function goToPrevQuestion() {
     if (state.recentLog.length === 0) {
       showToast("暂无可回看的上一题记录");
@@ -1033,6 +1046,8 @@
       }
       reviewCursor += 1;
     }
+    mobileDetailOpen = false;
+    resetMobileScrollTop();
     renderPractice();
   }
 
@@ -1044,12 +1059,16 @@
     } else {
       reviewCursor = null;
     }
+    mobileDetailOpen = false;
+    resetMobileScrollTop();
     renderPractice();
   }
 
   function exitReviewMode() {
     if (reviewCursor === null) return;
     reviewCursor = null;
+    mobileDetailOpen = false;
+    resetMobileScrollTop();
     renderPractice();
   }
 
@@ -1069,6 +1088,8 @@
     if (!isReviewing && (!currentQid || !QUESTION_MAP.has(currentQid))) {
       card.hidden = true;
       empty.hidden = false;
+      const mobileDock = $("#mobile-practice-dock");
+      if (mobileDock) mobileDock.hidden = true;
       renderPracticeEmptyState();
       return;
     }
@@ -1214,10 +1235,11 @@
         } else {
           input.addEventListener("input", () => {
             blankInputValues[idx] = input.value;
+            const hasVal = blankInputValues.some((v) => String(v || "").trim().length > 0);
             const submitBtn = $("#btn-submit-answer");
-            if (submitBtn) {
-              submitBtn.disabled = !blankInputValues.some((v) => String(v || "").trim().length > 0);
-            }
+            if (submitBtn) submitBtn.disabled = !hasVal;
+            const mobilePrimary = $("#btn-mobile-primary");
+            if (mobilePrimary && !submittedThisTurn) mobilePrimary.disabled = !hasVal;
           });
           input.addEventListener("keydown", (e) => {
             if (e.key === "Enter" && !e.isComposing) {
@@ -1367,14 +1389,119 @@
     }
 
     const fbPanel = $("#feedback-panel");
+    let turnRes = null;
     if (!showResultNow) {
       fbPanel.hidden = true;
+      mobileDetailOpen = false;
     } else {
       fbPanel.hidden = false;
-      const turnRes = isReviewing
+      turnRes = isReviewing
         ? { chosen: reviewItem.chosen, correct: reviewItem.correct }
         : lastTurnResult;
       renderFeedback(q, turnRes, isReviewing, canGoPrev, displayOptions);
+    }
+    renderMobilePracticeDock(q, showResultNow, turnRes, isReviewing, canGoPrev, displayOptions);
+  }
+
+  function renderMobilePracticeDock(q, showResultNow, turnRes, isReviewing, canGoPrev, displayOptions) {
+    const dock = $("#mobile-practice-dock");
+    if (!dock) return;
+    const card = $("#question-card");
+    const statusBar = $("#mobile-dock-status");
+    const resultEl = $("#mobile-dock-result");
+    const markEqBtn = $("#btn-mobile-mark-eq");
+    const toggleDetailBtn = $("#btn-mobile-toggle-detail");
+    const prevBtn = $("#btn-mobile-prev");
+    const giveUpBtn = $("#btn-mobile-giveup");
+    const wbBtn = $("#btn-mobile-wb");
+    const primaryBtn = $("#btn-mobile-primary");
+
+    dock.hidden = false;
+    if (prevBtn) prevBtn.disabled = !canGoPrev;
+    if (card) card.classList.toggle("is-mobile-detail-open", Boolean(showResultNow && mobileDetailOpen));
+
+    if (!showResultNow) {
+      if (statusBar) statusBar.hidden = true;
+      if (wbBtn) wbBtn.hidden = true;
+      if (markEqBtn) markEqBtn.hidden = true;
+
+      if (q.type === "blank") {
+        if (giveUpBtn) giveUpBtn.hidden = false;
+        const hasVal = blankInputValues.some((v) => String(v || "").trim().length > 0);
+        if (primaryBtn) {
+          primaryBtn.textContent = "提交答案";
+          primaryBtn.disabled = !hasVal;
+        }
+      } else {
+        if (giveUpBtn) giveUpBtn.hidden = true;
+        const needManual = q.type === "multi" || !state.settings.autoSubmitSingle;
+        if (primaryBtn) {
+          if (needManual) {
+            primaryBtn.textContent = selectedKeys.size > 0 ? `提交答案 (${selectedKeys.size})` : "提交答案";
+            primaryBtn.disabled = selectedKeys.size === 0;
+          } else {
+            primaryBtn.textContent = "轻点选项作答";
+            primaryBtn.disabled = true;
+          }
+        }
+      }
+      return;
+    }
+
+    // 已判题或历史回看状态
+    if (giveUpBtn) giveUpBtn.hidden = true;
+    const rec = ensureRecord(q.id);
+    const isShuffled =
+      !isReviewing &&
+      canShuffleQuestionOptions(q) &&
+      Array.isArray(displayOptions) &&
+      displayOptions.some((o) => o.displayKey !== o.origKey);
+    const dispAns = isShuffled
+      ? mapOrigChoiceToDisplayKeys(q, displayOptions, q.answer)
+      : formatShortAnswer(q, q.answer);
+
+    if (statusBar) {
+      statusBar.hidden = false;
+      statusBar.className = `mobile-dock-status ${turnRes?.correct ? "is-correct" : "is-wrong"}`;
+    }
+    if (resultEl) {
+      if (turnRes?.correct) {
+        resultEl.textContent = turnRes.overridden
+          ? "✓ 已改判为对"
+          : isReviewing
+            ? "✓ 当时答对"
+            : "✓ 回答正确";
+      } else {
+        resultEl.textContent = `✕ ${isReviewing ? "当时答错" : "答错"} · 正确：${dispAns}`;
+      }
+    }
+    if (markEqBtn) {
+      markEqBtn.hidden = !(
+        !isReviewing &&
+        q.type === "blank" &&
+        turnRes &&
+        !turnRes.correct &&
+        turnRes.chosen &&
+        turnRes.chosen !== "（未作答）"
+      );
+    }
+    if (toggleDetailBtn) {
+      toggleDetailBtn.textContent = mobileDetailOpen ? "收起 ▾" : "详情/笔记 ▴";
+    }
+    if (wbBtn) {
+      wbBtn.hidden = false;
+      wbBtn.textContent = rec.inWrongBook ? "已掌握" : "加错题";
+    }
+    if (primaryBtn) {
+      primaryBtn.disabled = false;
+      if (isReviewing) {
+        const minCursor = getReviewStartCursor();
+        primaryBtn.textContent = reviewCursor > minCursor ? "较近一题 →" : "回当前题 →";
+      } else if (singlePracticeMode) {
+        primaryBtn.textContent = "继续刷题 →";
+      } else {
+        primaryBtn.textContent = "下一题 →";
+      }
     }
   }
 
@@ -1777,6 +1904,8 @@
   function advanceToNextQuestion() {
     if (!currentQid) return;
     const prevQid = currentQid;
+    mobileDetailOpen = false;
+    resetMobileScrollTop();
 
     resetPracticeOptionCache();
 
@@ -4058,6 +4187,57 @@
     $("#btn-submit-answer").addEventListener("click", submitCurrentAnswer);
     $("#btn-give-up-blank").addEventListener("click", () => submitBlankAnswer(true));
     $("#btn-mark-equivalent").addEventListener("click", overrideBlankAsCorrect);
+
+    const mobileFilterBtn = $("#btn-mobile-filters");
+    if (mobileFilterBtn) {
+      mobileFilterBtn.addEventListener("click", () => {
+        const bar = $("#practice-control-bar");
+        if (!bar) return;
+        const open = bar.classList.toggle("is-filters-open");
+        mobileFilterBtn.setAttribute("aria-expanded", String(open));
+        mobileFilterBtn.textContent = open ? "收起 ▴" : "筛选 ▾";
+      });
+    }
+    const mobilePrevBtn = $("#btn-mobile-prev");
+    if (mobilePrevBtn) mobilePrevBtn.addEventListener("click", goToPrevQuestion);
+    const mobileGiveUpBtn = $("#btn-mobile-giveup");
+    if (mobileGiveUpBtn) mobileGiveUpBtn.addEventListener("click", () => submitBlankAnswer(true));
+    const mobileMarkEqBtn = $("#btn-mobile-mark-eq");
+    if (mobileMarkEqBtn) mobileMarkEqBtn.addEventListener("click", overrideBlankAsCorrect);
+    const mobileWbBtn = $("#btn-mobile-wb");
+    if (mobileWbBtn) {
+      mobileWbBtn.addEventListener("click", () => {
+        const t = $("#btn-toggle-wrongbook");
+        if (t) t.click();
+      });
+    }
+    const mobileToggleDetailBtn = $("#btn-mobile-toggle-detail");
+    if (mobileToggleDetailBtn) {
+      mobileToggleDetailBtn.addEventListener("click", () => {
+        mobileDetailOpen = !mobileDetailOpen;
+        const card = $("#question-card");
+        if (card) card.classList.toggle("is-mobile-detail-open", mobileDetailOpen);
+        mobileToggleDetailBtn.textContent = mobileDetailOpen ? "收起 ▾" : "详情/笔记 ▴";
+        if (mobileDetailOpen) {
+          const fb = $("#feedback-panel");
+          if (fb) fb.scrollIntoView({ behavior: "smooth", block: "start" });
+        } else {
+          resetMobileScrollTop();
+        }
+      });
+    }
+    const mobilePrimaryBtn = $("#btn-mobile-primary");
+    if (mobilePrimaryBtn) {
+      mobilePrimaryBtn.addEventListener("click", () => {
+        if (reviewCursor !== null) {
+          goForwardFromReview();
+        } else if (submittedThisTurn) {
+          advanceToNextQuestion();
+        } else {
+          submitCurrentAnswer();
+        }
+      });
+    }
     $("#btn-next-question").addEventListener("click", () => {
       if (reviewCursor !== null) {
         goForwardFromReview();
@@ -5000,6 +5180,16 @@
         lbl.textContent = "云端已同步";
       } else {
         lbl.textContent = "待同步";
+      }
+    }
+
+    const mobileDot = $("#mobile-sync-dot");
+    if (mobileDot) {
+      mobileDot.classList.remove("is-synced", "is-syncing", "is-error");
+      if (hasToken) {
+        if (status === "syncing") mobileDot.classList.add("is-syncing");
+        else if (status === "error") mobileDot.classList.add("is-error");
+        else if (syncCfg.lastSyncAt > 0) mobileDot.classList.add("is-synced");
       }
     }
 
