@@ -2640,11 +2640,12 @@ mark.hl {
     background: var(--danger);
   }
 
-  /* 极简紧凑两行顶栏，严禁任何按钮文字竖排折行 */
+  /* 极简紧凑两行顶栏（严格 2 行，<=78px），严禁任何按钮文字竖排折行 */
   .topbar-inner {
-    padding: 6px 10px;
-    gap: 6px 8px;
+    padding: 5px 10px;
+    gap: 5px 6px;
     align-items: center;
+    flex-wrap: wrap;
   }
 
   .brand {
@@ -2654,15 +2655,14 @@ mark.hl {
   }
 
   .brand-title-row {
-    gap: 6px;
+    gap: 5px;
     flex-wrap: nowrap;
   }
 
   .brand h1 {
-    font-size: 0.94rem;
+    font-size: 0.92rem;
     white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    flex-shrink: 0;
   }
 
   .progress-pill {
@@ -2677,7 +2677,7 @@ mark.hl {
   }
 
   .topbar-actions {
-    gap: 4px;
+    gap: 3px;
     flex-shrink: 0;
     flex-wrap: nowrap;
   }
@@ -2688,49 +2688,49 @@ mark.hl {
   }
 
   .topbar-actions .btn {
-    padding: 4px 7px;
-    font-size: 0.76rem;
+    padding: 4px 6px;
+    font-size: 0.74rem;
     line-height: 1.2;
     white-space: nowrap;
     flex-shrink: 0;
-    gap: 4px;
+    gap: 3px;
   }
 
   .nav-tabs {
     order: 3;
     width: 100%;
-    padding: 3px;
+    padding: 2px;
     gap: 2px;
-    border-radius: 9px;
+    border-radius: 8px;
   }
 
   .nav-tab {
     flex: 1 1 0;
     min-width: 0;
     justify-content: center;
-    padding: 5px 2px;
-    font-size: 0.78rem;
+    padding: 4px 2px;
+    font-size: 0.76rem;
     gap: 3px;
     white-space: nowrap;
   }
 
   .badge-count {
-    min-width: 16px;
-    height: 16px;
+    min-width: 15px;
+    height: 15px;
     padding: 0 4px;
-    font-size: 0.66rem;
+    font-size: 0.64rem;
   }
 
   /* 主体与刷题控制条 */
   .main-content {
-    padding: 8px 10px calc(108px + env(safe-area-inset-bottom));
+    padding: 7px 10px calc(104px + env(safe-area-inset-bottom));
   }
 
   .control-bar {
     flex-direction: column;
     align-items: stretch;
-    gap: 6px;
-    margin-bottom: 8px;
+    gap: 5px;
+    margin-bottom: 6px;
   }
 
   .control-bar-top {
@@ -2807,10 +2807,10 @@ mark.hl {
     display: none;
   }
 
-  /* 一屏免滑题卡 */
+  /* 一屏免滑题卡（适配 iPhone Safari 上下工具栏展开后 ~580–660px 可见高度） */
   .question-card,
   .empty-card {
-    padding: 12px 13px;
+    padding: 10px 12px;
     border-radius: 12px;
     box-shadow: var(--shadow-sm);
   }
@@ -2826,8 +2826,8 @@ mark.hl {
   }
 
   .q-meta {
-    margin-bottom: 8px;
-    gap: 5px;
+    margin-bottom: 6px;
+    gap: 4px;
   }
 
   .q-meta-left {
@@ -2861,31 +2861,31 @@ mark.hl {
   }
 
   .q-stem {
-    margin: 0 0 10px;
-    font-size: 0.98rem;
-    line-height: 1.46;
+    margin: 0 0 8px;
+    font-size: 0.95rem;
+    line-height: 1.44;
   }
 
   .options-list {
-    gap: 7px;
+    gap: 6px;
   }
 
   .option-btn {
-    padding: 9px 11px;
-    gap: 9px;
+    padding: 8px 10px;
+    gap: 8px;
     border-radius: 9px;
   }
 
   .option-key {
-    width: 24px;
-    height: 24px;
+    width: 23px;
+    height: 23px;
     border-radius: 6px;
-    font-size: 0.8rem;
+    font-size: 0.78rem;
   }
 
   .option-text {
-    font-size: 0.9rem;
-    line-height: 1.4;
+    font-size: 0.88rem;
+    line-height: 1.38;
     padding-top: 1px;
   }
 
